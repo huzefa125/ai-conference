@@ -30,7 +30,7 @@ export default async function ContactPage() {
             <div className="flex flex-col">
               <span className="font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">{hero.eyebrow}</span>
               <h1 className="mt-4 text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl md:text-6xl">
-                Let&rsquo;s move science forward, <span className="text-primary">together.</span>
+                Let&rsquo;s move care forward, <span className="text-primary">together.</span>
               </h1>
               <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">{hero.text}</p>
 
@@ -100,7 +100,7 @@ export default async function ContactPage() {
                 Hyderabad, <span className="text-primary">from anywhere.</span>
               </h2>
               <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Researchers fly in from every continent. Hyderabad has direct international connections, and the team
+                Delegates fly in from every continent. Hyderabad has direct international connections, and the team
                 can send invitation letters for visa applications.
               </p>
 
@@ -120,7 +120,7 @@ export default async function ContactPage() {
 
               <Link
                 href="/#travel"
-                className="mt-8 inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 rounded-full"
+                className="atlas-btn mt-8 inline-flex"
               >
                 Plan your trip
                 <ArrowRightIcon weight="bold" size={16} />

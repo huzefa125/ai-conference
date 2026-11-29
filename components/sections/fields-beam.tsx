@@ -2,16 +2,16 @@
 
 import * as React from "react";
 import { useReducedMotion } from "motion/react";
-import { Atom, ChartSpline, Dna, Earth, Landmark, Users, type LucideIcon } from "lucide-react";
+import { Activity, HeartHandshake, Microscope, MonitorSmartphone, Stethoscope, Users, type LucideIcon } from "lucide-react";
 import { AnimatedBeam } from "@/components/ui/animated-beam";
 
 // The five tracks, in the same order as the tracks section.
 const FIELDS: { label: string; icon: LucideIcon }[] = [
-  { label: "Life Sciences", icon: Dna },
-  { label: "Physical Sciences", icon: Atom },
-  { label: "Earth & Climate", icon: Earth },
-  { label: "Data & Methods", icon: ChartSpline },
-  { label: "Science & Society", icon: Landmark },
+  { label: "Clinical Medicine", icon: Stethoscope },
+  { label: "Nursing & Midwifery", icon: HeartHandshake },
+  { label: "Public Health", icon: Activity },
+  { label: "Biomedical Research", icon: Microscope },
+  { label: "Digital Health", icon: MonitorSmartphone },
 ];
 
 // Beams bend toward the hub: top nodes curve down, bottom nodes curve up.
@@ -73,11 +73,11 @@ export default function FieldsBeam({ id = "fields" }: { id?: string }) {
         <div className="mx-auto max-w-2xl text-center">
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">One programme</span>
           <h2 className="mt-3 font-heading text-3xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-4xl md:text-5xl">
-            Five fields. <span className="text-primary">One room.</span>
+            Five disciplines. <span className="text-primary">One room.</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Biologists, physicists, earth scientists, statisticians and policy researchers share the same sessions,
-            so methods travel between fields and you leave with collaborators outside your own.
+            Clinicians, nurses and midwives, epidemiologists, lab researchers and digital-health teams share the same
+            sessions, so what one team learned on the ward, in the community or in the lab reaches the people who can use it.
           </p>
         </div>
 
@@ -96,7 +96,7 @@ export default function FieldsBeam({ id = "fields" }: { id?: string }) {
           <div className="relative z-10 flex flex-col items-center justify-center gap-2">
             <div
               ref={hubRef}
-              className="grid size-20 place-items-center rounded-full border-2 border-primary bg-card p-3 shadow-[0_12px_36px_-12px_rgba(0,82,255,0.55)] sm:size-28 sm:p-4"
+              className="grid size-20 place-items-center rounded-full border-2 border-primary bg-card p-3 sm:size-28 sm:p-4"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/atlas-logo.png" alt="Atlas Global" className="h-full w-full object-contain" />
@@ -108,7 +108,7 @@ export default function FieldsBeam({ id = "fields" }: { id?: string }) {
 
           {/* Right: you */}
           <div className="flex items-center">
-            <Node ref={youRef} label="You + 1,000 researchers" icon={Users} />
+            <Node ref={youRef} label="You + 1,000 colleagues" icon={Users} />
           </div>
 
           {FIELDS.map((f, i) => (

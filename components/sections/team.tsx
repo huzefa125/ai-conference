@@ -30,7 +30,7 @@ export default function Team({
       <div className="relative z-10">
         {/* Heading */}
         <div className="container mx-auto mb-12 flex max-w-3xl flex-col items-center px-4 text-center">
-          <span className="mb-6 grid h-12 w-12 place-items-center bg-primary text-primary-foreground shadow-[0_4px_20px_rgba(0,82,255,0.3)]">
+          <span className="mb-6 grid h-12 w-12 place-items-center bg-primary text-primary-foreground">
             <UsersThreeIcon weight="duotone" size={26} />
           </span>
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">

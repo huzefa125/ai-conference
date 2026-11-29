@@ -135,7 +135,7 @@ export default async function AboutPage() {
             <p className="text-sm text-foreground sm:text-base">Have something specific to teach? The call for speakers is open.</p>
             <Link
               href="/#cfp"
-              className="inline-flex shrink-0 items-center gap-2 bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 rounded-full"
+              className="atlas-btn inline-flex shrink-0"
             >
               Submit a proposal
               <ArrowRightIcon weight="bold" size={16} />

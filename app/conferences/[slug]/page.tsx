@@ -115,8 +115,8 @@ function Button({ href, children, variant = "primary" }: { href: string; childre
       href={href}
       className={
         variant === "primary"
-          ? "inline-flex items-center justify-center gap-2 bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-[0_4px_20px_rgba(0,82,255,0.28)] transition-colors hover:bg-primary/90"
-          : "inline-flex items-center justify-center gap-2 border border-foreground px-6 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background"
+          ? "atlas-btn inline-flex"
+          : "atlas-btn atlas-btn--outline inline-flex"
       }
     >
       {children}
@@ -164,7 +164,7 @@ function Hero({ c, group, icon: Icon, concluded }: { c: ConferencePage; group: s
               </span>
             </div>
 
-            <h1 className="mt-6 font-heading text-[clamp(1.8rem,5.2vw,3.25rem)] font-semibold leading-[1.02] tracking-[-0.02em] text-foreground">
+            <h1 className="mt-6 font-heading text-[clamp(2.3rem,6.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.02em] text-foreground">
               {c.name}
             </h1>
             <p className={`${DISPLAY_FONT} mt-5 max-w-xl text-balance text-[1.15rem] font-semibold leading-[1.35] text-tertiary-strong sm:text-[1.35rem]`}>
@@ -190,7 +190,7 @@ function Hero({ c, group, icon: Icon, concluded }: { c: ConferencePage; group: s
             </div>
           </div>
 
-          <figure className="relative h-[60vw] max-h-[460px] overflow-hidden bg-[var(--atlas-navy)] lg:h-[460px]">
+          <figure className="relative h-[60vw] max-h-[460px] overflow-hidden rounded-3xl bg-[var(--atlas-navy)] lg:h-[460px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={c.image} alt="Delegates at an Atlas conference session" className="absolute inset-0 h-full w-full object-cover" />
             <div aria-hidden className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/60 to-transparent" />

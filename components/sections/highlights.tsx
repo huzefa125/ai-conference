@@ -18,7 +18,7 @@ export function StickyFeatureSection({
   id = "days",
   className = "",
   features: featuresProp,
-  title = "YOUR THREE DAYS",
+  title = "Your three days",
   subtitle = "From the main stage to the workshop floor, here is how the days run.",
 }: StickyFeatureSectionProps) {
   const content = useContent();

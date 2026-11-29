@@ -63,9 +63,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Atlas Global Summit 2026 | Science & Research Conference, Hyderabad",
+  title: "Atlas Global Summit 2026 | Medical & Health Sciences Conference, Hyderabad",
   description:
-    "Join 1,000+ researchers and scientists at Atlas Global 2026: three days of talks, workshops and poster sessions across five research tracks. Live in Hyderabad, India and streaming worldwide.",
+    "Join 1,000+ clinicians, nurses, midwives, public-health professionals and biomedical researchers at Atlas Global 2026: three days of talks, workshops and poster sessions across five tracks. Live in Hyderabad, India and streaming worldwide.",
   icons: {
     icon: "/atlas-logo.png",
     apple: "/atlas-logo.png",

@@ -83,7 +83,7 @@ const Blog = ({ id = "blog" }: { id?: string }) => {
           <div className="flex justify-center">
             <Link
               href="/blog"
-              className="group inline-flex items-center gap-2 border border-foreground px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background rounded-full"
+              className="atlas-btn atlas-btn--outline group inline-flex"
             >
               View all posts
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

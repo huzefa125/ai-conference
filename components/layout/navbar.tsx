@@ -214,7 +214,7 @@ export function Navbar({
             <Link href={ctaHref}>
               <Button
                 variant="default"
-                className={`rounded-full hidden md:inline-flex bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_4px_14px_rgba(0,82,255,0.25)] hover:shadow-[0_6px_20px_rgba(0,82,255,0.35)] transition-all ${ctaButton.className ||""}`}
+                className={`atlas-btn hidden md:inline-flex ${ctaButton.className ||""}`}
               >
                 {ctaButton.text || "Get tickets"} <ArrowRight className="ml-1 w-4 h-4" />
               </Button>
@@ -223,7 +223,7 @@ export function Navbar({
             <Button
               variant="default"
               onClick={ctaButton.onClick}
-              className={`rounded-full hidden md:inline-flex bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_4px_14px_rgba(0,82,255,0.25)] hover:shadow-[0_6px_20px_rgba(0,82,255,0.35)] transition-all ${ctaButton.className ||""}`}
+              className={`atlas-btn hidden md:inline-flex ${ctaButton.className ||""}`}
             >
               {ctaButton.text || "Get tickets"} <ArrowRight className="ml-1 w-4 h-4" />
             </Button>
@@ -289,7 +289,7 @@ export function Navbar({
                     <Link
                       href={ctaHref}
                       onClick={close}
-                      className="flex w-full items-center justify-center gap-2 bg-primary py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+                      className="atlas-btn flex w-full"
                     >
                       {ctaButton.text || "Get tickets"} <ArrowRight className="w-4 h-4" />
                     </Link>
@@ -299,7 +299,7 @@ export function Navbar({
                         close();
                         ctaButton.onClick?.();
                       }}
-                      className="w-full cursor-pointer rounded-full bg-primary hover:bg-primary/90 text-primary-foreground flex items-center justify-center gap-2"
+                      className="atlas-btn flex w-full"
                     >
                       {ctaButton.text || "Get tickets"} <ArrowRight className="w-4 h-4" />
                     </Button>

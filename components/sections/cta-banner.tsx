@@ -25,7 +25,7 @@ export default function CtaBanner({
     <section id={id} className="w-full py-12 md:py-16">
       <div className="container mx-auto px-4">
         {/* Solid cobalt card, white text */}
-        <div className="bg-primary px-6 py-14 text-center text-primary-foreground shadow-[0_18px_44px_-20px_rgba(0,82,255,0.55)] sm:px-12 md:py-20">
+        <div className="bg-primary px-6 py-14 text-center text-primary-foreground sm:px-12 md:py-20">
 
           {/* Centred: eyebrow, heading, text, then buttons, as one balanced block */}
           <div className="mx-auto flex max-w-3xl flex-col items-center">
@@ -41,14 +41,14 @@ export default function CtaBanner({
             <div className="mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
               <a
                 href={primary.href}
-                className="inline-flex items-center justify-center gap-2 bg-white px-7 py-3.5 text-sm font-semibold text-primary transition-colors hover:bg-white/90 rounded-full"
+                className="atlas-btn atlas-btn--light inline-flex"
               >
                 {primary.label}
                 <ArrowRightIcon weight="bold" size={16} />
               </a>
               <a
                 href={secondary.href}
-                className="inline-flex items-center justify-center border border-white/50 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10 rounded-full"
+                className="atlas-btn atlas-btn--ghost inline-flex"
               >
                 {secondary.label}
               </a>

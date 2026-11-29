@@ -41,15 +41,15 @@ function Line({ children, delay, reduce }: { children: React.ReactNode; delay: n
 function Digit({ value, delay, reduce }: { value: number; delay: number; reduce: boolean }) {
   const reel = [...Array.from({ length: 10 }, (_, i) => i), ...Array.from({ length: value + 1 }, (_, i) => i)];
   return (
-    <span className="inline-block h-[0.92em] overflow-hidden align-top">
+    <span className="inline-block h-[1em] overflow-hidden align-top">
       <motion.span
         className="flex flex-col items-center tabular-nums"
         initial={reduce ? false : { y: 0 }}
-        animate={{ y: `-${(reel.length - 1) * 0.92}em` }}
+        animate={{ y: `-${(reel.length - 1)}em` }}
         transition={{ duration: 1.5, delay, ease: [0.65, 0, 0.15, 1] }}
       >
         {reel.map((n, i) => (
-          <span key={i} className="block h-[0.92em] leading-[0.92]">
+          <span key={i} className="block h-[1em] leading-none">
             {n}
           </span>
         ))}
@@ -123,7 +123,7 @@ function HeroVideo({ reduce }: { reduce: boolean }) {
 
   return (
     <motion.div
-      className="relative h-full w-full overflow-hidden bg-[var(--atlas-navy)]"
+      className="relative h-full w-full overflow-hidden rounded-3xl bg-[var(--atlas-navy)]"
       initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
       animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
       transition={{ duration: 1.1, delay: 0.2, ease: EASE }}
@@ -145,7 +145,7 @@ function HeroVideo({ reduce }: { reduce: boolean }) {
 
       {/* Caption */}
       <div className="absolute inset-x-5 bottom-5 flex items-center justify-between font-mono text-[12px] uppercase tracking-widest text-white">
-        <span>Five fields · One room</span>
+        <span>Five disciplines · One room</span>
         <span className="text-white/70">Hyderabad 2026</span>
       </div>
     </motion.div>
@@ -179,13 +179,15 @@ export default function AtlasHero() {
       <div className="container mx-auto grid min-h-0 flex-1 gap-8 px-4 pb-8 pt-4 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:pb-10">
         {/* Left: type */}
         <div className="relative isolate flex min-h-0 flex-col justify-center">
-          <h1 className="font-heading text-[clamp(2.1rem,9.5vw,4.25rem)] font-semibold lg:text-[clamp(2.6rem,min(4.6vw,8.2vh),5.5rem)] leading-[0.98] tracking-[-0.02em] text-foreground">
-            <Line delay={0.05} reduce={reduce}>Atlas</Line>
-            <Line delay={0.15} reduce={reduce}>Global</Line>
+          <h1 className="font-heading text-[clamp(2.3rem,10vw,4.5rem)] font-bold lg:text-[clamp(3rem,min(4.9vw,10vh),6rem)] leading-[0.98] tracking-[-0.02em] text-foreground">
+            <Line delay={0.05} reduce={reduce}>Atlas Conference</Line>
+            <Line delay={0.15} reduce={reduce}>Global Summit</Line>
             <Line delay={0.25} reduce={reduce}>
-              Summit{" "}
-              <span className="text-primary" aria-label="2026">
-                <span aria-hidden className="inline-flex tracking-normal">
+              {/* Odometer roll. The reels are hidden from copy, selection and screen readers; the sr-only "2026"
+                  is what gets copied and read, so the text stays clean. */}
+              <span className="text-primary">
+                <span className="sr-only">2026</span>
+                <span aria-hidden className="inline-flex select-none">
                   {[2, 0, 2, 6].map((d, i) => (
                     <Digit key={i} value={d} delay={0.45 + i * 0.1} reduce={reduce} />
                   ))}
@@ -200,7 +202,7 @@ export default function AtlasHero() {
               initial={reduce ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
               animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
               transition={{ duration: 0.8, delay: 0.7, ease: EASE }}
-              className="flex shrink-0 flex-col justify-between bg-primary px-5 py-4 text-white sm:w-52"
+              className="flex shrink-0 flex-col justify-between rounded-2xl bg-primary px-5 py-4 text-white sm:w-52"
             >
               <p className="font-mono text-[12px] font-semibold uppercase tracking-widest text-white/80">18–20 Nov 2026</p>
               <p className="mt-2 font-heading text-[1.7rem] font-bold leading-none tracking-tight">Hyderabad</p>
@@ -210,7 +212,7 @@ export default function AtlasHero() {
             {/* Copy + speakers */}
             <div className="flex flex-col justify-between gap-4">
               <motion.p {...rise(0.85)} className={`${DISPLAY_FONT} max-w-sm text-balance text-[1.2rem] font-semibold leading-[1.3] text-tertiary-strong sm:text-[1.35rem]`}>
-                Three days of practical talks, hands-on workshops and the people doing the research.
+                Three days of practical talks, hands-on workshops and the people delivering and studying care.
               </motion.p>
 
               <motion.div {...rise(1)}>

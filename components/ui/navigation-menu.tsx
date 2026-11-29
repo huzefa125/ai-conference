@@ -35,7 +35,7 @@ function NavigationMenuItem({ className, ...props }: React.ComponentProps<typeof
 }
 
 const navigationMenuTriggerStyle = cva(
-  'group inline-flex h-10 w-max items-center justify-center rounded-lg bg-transparent px-4 py-2 text-sm font-mono font-bold tracking-wide text-foreground hover:text-primary hover:bg-secondary/60 focus:bg-secondary/60 focus:text-primary disabled:pointer-events-none disabled:opacity-50 data-[popup-open]:text-primary data-[popup-open]:bg-secondary/60 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary',
+  'group inline-flex h-10 w-max items-center justify-center rounded-lg bg-transparent px-4 py-2 text-[15px] font-medium text-foreground hover:text-primary hover:bg-secondary/60 focus:bg-secondary/60 focus:text-primary disabled:pointer-events-none disabled:opacity-50 data-[popup-open]:text-primary data-[popup-open]:bg-secondary/60 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary',
 );
 
 function NavigationMenuTrigger({

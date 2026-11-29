@@ -24,7 +24,7 @@ export default async function HowItWorks({ id = "how-it-works" }: { id?: string 
           </div>
           <a
             href={cta.href}
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            className="atlas-btn inline-flex"
           >
             {cta.label}
             <ArrowRight className="h-5 w-5" aria-hidden />

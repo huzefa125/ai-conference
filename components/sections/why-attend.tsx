@@ -34,7 +34,7 @@ export default function WhyAttend({ id = "why", className = "" }: { id?: string;
 
             <a
               href="#tickets"
-              className="mt-8 inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground shadow-[0_4px_20px_rgba(0,82,255,0.3)] transition-all hover:bg-primary/90 hover:shadow-[0_6px_28px_rgba(0,82,255,0.45)] rounded-full"
+              className="atlas-btn mt-8 inline-flex"
             >
               Get your ticket
               <ArrowRightIcon weight="bold" size={16} />

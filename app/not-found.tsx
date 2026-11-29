@@ -20,7 +20,7 @@ export default function NotFound() {
             </p>
             <Link
               href="/"
-              className="group mt-8 inline-flex items-center gap-2 bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 rounded-full"
+              className="atlas-btn group mt-8 inline-flex"
             >
               <ArrowLeftIcon size={14} className="transition-transform group-hover:-translate-x-0.5" />
               Back to home

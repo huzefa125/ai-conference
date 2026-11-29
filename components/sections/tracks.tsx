@@ -4,10 +4,11 @@ import * as React from "react";
 import { clsx } from "clsx";
 import { motion } from "framer-motion";
 import {
-  DnaIcon,
-  AtomIcon,
-  GlobeHemisphereWestIcon,
+  StethoscopeIcon,
+  FirstAidKitIcon,
   ChartLineIcon,
+  MicroscopeIcon,
+  DevicesIcon,
   UsersThreeIcon,
   type IconProps,
 } from "@phosphor-icons/react";
@@ -34,53 +35,53 @@ export interface FUIBentoGridDarkProps {
 
 const DEFAULT_TRACKS: BentoTrackItem[] = [
   {
-    id: "life-sciences",
-    eyebrow: "Biology & Biomedicine",
-    title: "Life Sciences",
+    id: "clinical-medicine",
+    eyebrow: "Diagnosis & Treatment",
+    title: "Clinical Medicine",
     description:
-      "Genomics, cell and molecular biology, ecology and plant science, with a focus on lab methods, reagents and results that replicate.",
-    audience: "Biologists, lab leads, postdocs and PhD researchers",
-    icon: DnaIcon,
+      "Case-based talks from the wards and clinics: diagnosis, treatment and follow-up, where guidelines fitted real patients and where they did not.",
+    audience: "Doctors, consultants, residents and specialist clinicians",
+    icon: StethoscopeIcon,
     colSpan: "sm:col-span-1 lg:col-span-2",
   },
   {
-    id: "physical-sciences",
-    eyebrow: "Physics, Chemistry & Materials",
-    title: "Physical Sciences",
+    id: "nursing-midwifery",
+    eyebrow: "Care at the Bedside",
+    title: "Nursing & Midwifery",
     description:
-      "Experimental and theoretical work in physics, chemistry and materials: instruments, measurement, shared facilities and what broke along the way.",
-    audience: "Physicists, chemists, materials scientists, instrument specialists",
-    icon: AtomIcon,
+      "Nurse- and midwife-led care, safe staffing, maternity and discharge practice: what the evidence showed and how teams changed the way they work.",
+    audience: "Nurses, midwives, nurse researchers and ward and unit leads",
+    icon: FirstAidKitIcon,
     colSpan: "sm:col-span-1 lg:col-span-2",
   },
   {
-    id: "earth-climate",
-    eyebrow: "Fieldwork & Observation",
-    title: "Earth & Climate",
+    id: "public-health",
+    eyebrow: "Populations & Prevention",
+    title: "Public Health & Epidemiology",
     description:
-      "Climate, hydrology, oceans, soils and air quality: fieldwork, long-term monitoring, sensor networks and working with messy environmental records.",
-    audience: "Earth and environmental scientists, field researchers, monitoring teams",
-    icon: GlobeHemisphereWestIcon,
-    colSpan: "sm:col-span-1 lg:col-span-2",
-  },
-  {
-    id: "data-methods",
-    eyebrow: "Statistics & Reproducibility",
-    title: "Data & Methods",
-    description:
-      "Study design, statistics, research software and data management: the practical work of making results others can check and reuse.",
-    audience: "Statisticians, research software engineers, data stewards, method-minded researchers",
+      "Surveillance, screening, outbreaks and prevention: study design in the community, messy population data and programmes that did or did not reach people.",
+    audience: "Epidemiologists, public-health officers, programme managers, community health teams",
     icon: ChartLineIcon,
+    colSpan: "sm:col-span-1 lg:col-span-2",
+  },
+  {
+    id: "biomedical-research",
+    eyebrow: "Lab to Clinic",
+    title: "Biomedical Research",
+    description:
+      "Translational and laboratory work: biomarkers, assays, reagent validation and trial protocols, with a focus on results that replicate.",
+    audience: "Biomedical scientists, lab leads, trialists, postdocs and PhD researchers",
+    icon: MicroscopeIcon,
     colSpan: "sm:col-span-1 lg:col-span-3",
   },
   {
-    id: "science-society",
-    eyebrow: "Funding, Policy & Open Science",
-    title: "Science & Society",
+    id: "digital-health",
+    eyebrow: "Records, Tools & Data",
+    title: "Digital Health & Data",
     description:
-      "How research gets funded, published, shared and used: open data, peer review, research careers, policy advice and public engagement.",
-    audience: "Research leaders, funders, science policy staff, communicators",
-    icon: UsersThreeIcon,
+      "Electronic records, telehealth, clinical decision support and prediction models: how they were evaluated, who they helped and who they missed.",
+    audience: "Clinical informaticians, health data analysts, digital-health leads, statisticians",
+    icon: DevicesIcon,
     colSpan: "sm:col-span-2 lg:col-span-3",
   },
 ];
@@ -151,8 +152,8 @@ export function BentoCard({
 export default function FUIBentoGridDark({
   id = "tracks",
   className = "",
-  sectionTitle = "TRACKS",
-  sectionSubtitle = "Five tracks for researchers working at the bench, in the field and on the data.",
+  sectionTitle = "Tracks",
+  sectionSubtitle = "Five tracks for people delivering and studying care: on the wards, in the community, in the lab and on the data.",
   tracks = DEFAULT_TRACKS,
 }: FUIBentoGridDarkProps) {
   return (

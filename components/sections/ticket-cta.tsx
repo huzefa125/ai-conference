@@ -98,7 +98,7 @@ export default function TicketCta({
                     {perforated ? (
                       <a
                         href={c.cta.href}
-                        className="mt-6 inline-flex items-center gap-2 bg-card px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary rounded-full"
+                        className="atlas-btn atlas-btn--light mt-6 inline-flex"
                       >
                         {c.cta.label}
                         <ArrowUpRightIcon weight="bold" size={14} />
@@ -117,7 +117,7 @@ export default function TicketCta({
                         )}
                         <a
                           href={c.cta.href}
-                          className="inline-flex items-center gap-2 bg-foreground px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-foreground/85 rounded-full"
+                          className="atlas-btn inline-flex"
                         >
                           {c.cta.label}
                           <ArrowUpRightIcon weight="bold" size={14} />

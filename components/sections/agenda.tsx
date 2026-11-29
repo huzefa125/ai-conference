@@ -35,7 +35,7 @@ export default function Agenda({
   id = "agenda",
   className = "",
   days: daysProp,
-  title = "AGENDA",
+  title = "Agenda",
   subtitle = "Three days, five tracks. Pick a day, then filter by the track you care about.",
 }: AgendaProps) {
   const { agenda, trackLabels: TRACK_LABELS } = useContent();
@@ -166,7 +166,7 @@ export default function Agenda({
               <motion.div className="absolute inset-x-0 top-0 w-px origin-top bg-primary" style={{ height: dotTop }} />
               {/* the travelling dot */}
               <motion.div
-                className="absolute left-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-card bg-primary shadow-[0_0_0_4px_rgba(0,82,255,0.25)]"
+                className="absolute left-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-card bg-primary"
                 style={{ top: dotTop }}
               />
             </div>

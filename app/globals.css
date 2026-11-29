@@ -37,9 +37,9 @@
 
   /* Signal Cyan. --tertiary is the pure cyan (decoration, and anything on dark blocks);
      --tertiary-ink / --tertiary-strong are the same cyan deepened toward the ink for text on white. */
-  --tertiary: #00b8d9;
-  --tertiary-ink: color-mix(in srgb, #00b8d9 64%, #0a0f1c);
-  --tertiary-strong: color-mix(in srgb, #00b8d9 64%, #0a0f1c);
+  --tertiary: #0052ff; /* accent decoration: electric blue */
+  --tertiary-ink: #0052ff; /* section labels */
+  --tertiary-strong: #0b1a3a; /* deep navy: big numbers, icons, accent lines */
 
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
@@ -52,14 +52,14 @@
 
   /* Brand tokens */
   --atlas-blue: #0052ff;
-  --atlas-cyan: #00b8d9;
+  --atlas-cyan: color-mix(in srgb, #0052ff 42%, #ffffff);
   --atlas-ink: #0a0f1c;
-  --atlas-navy: #070b14; /* Midnight Obsidian: dark blocks (name kept for existing classes) */
+  --atlas-navy: #0b1a3a; /* Midnight Obsidian: dark blocks (name kept for existing classes) */
   --atlas-surface: #f7f7f4;
   --atlas-border: rgba(10, 15, 28, 0.08);
 
   --shadow-subtle: 0 1px 2px rgba(10, 15, 28, 0.04), 0 8px 24px -8px rgba(10, 15, 28, 0.06);
-  --shadow-hover: 0 4px 6px -1px rgba(10, 15, 28, 0.06), 0 20px 35px -10px rgba(0, 82, 255, 0.14);
+  --shadow-hover: 0 1px 2px rgba(10, 15, 28, 0.05), 0 12px 28px -16px rgba(10, 15, 28, 0.18);
 }
 
 @theme inline {
@@ -128,6 +128,14 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.035em;
 }
 
+/* Strong editorial headings: display and section titles bold, card titles semibold. */
+h1, h2 {
+  font-weight: 700;
+}
+h3 {
+  font-weight: 600;
+}
+
 /* Never fake bold or italic on the display font: only its real weights are used. */
 h1, h2, h3, h4, h5, h6, .font-heading {
   font-synthesis-weight: none;
@@ -154,3 +162,49 @@ button, a, input, select, textarea {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
+
+/* One button style for the whole site, modelled on "Meet the speakers": blue pill, small bold
+   uppercase mono label, navy fill sliding in on hover. Display, width and margins stay with each
+   button's own utilities, so "hidden md:inline-flex" or "w-full" keep working.
+   .atlas-btn--outline: dark outline on light bands · --light: white on the blue banner ·
+   --ghost: white outline on the blue banner. */
+.atlas-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: auto;
+  border: 1px solid var(--primary);
+  border-radius: 9999px;
+  padding: 0.8rem 1.4rem;
+  background: var(--primary);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.atlas-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--atlas-navy);
+  transform: translateX(-101%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.atlas-btn:hover::before { transform: translateX(0); }
+.atlas-btn:hover { border-color: var(--atlas-navy); color: #fff; }
+.atlas-btn svg { width: 1rem; height: 1rem; flex-shrink: 0; margin: 0; transition: transform 0.3s ease; }
+.atlas-btn:hover svg { transform: translateX(4px); }
+.atlas-btn--outline { background: transparent; color: var(--foreground); border-color: currentColor; }
+.atlas-btn--light { background: #fff; color: var(--primary); border-color: #fff; }
+.atlas-btn--ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.55); }
+.atlas-btn--ghost:hover { border-color: #fff; }

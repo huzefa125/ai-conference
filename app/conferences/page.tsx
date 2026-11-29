@@ -23,7 +23,7 @@ export default async function ConferencesPage() {
               Our <span className="text-primary">events</span>
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Practical science conferences for the people doing the research. Start with our flagship in Hyderabad.
+              Practical medical and health-sciences conferences for the people delivering and studying care. Start with our flagship in Hyderabad.
             </p>
           </div>
 
@@ -48,10 +48,10 @@ export default async function ConferencesPage() {
                 </p>
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/#tickets" className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 rounded-full">
+                <Link href="/#tickets" className="atlas-btn inline-flex">
                   Get tickets <ArrowRightIcon size={14} />
                 </Link>
-                <Link href="/#agenda" className="inline-flex items-center gap-2 border border-foreground px-5 py-3 text-sm font-semibold text-foreground hover:bg-foreground hover:text-background rounded-full">
+                <Link href="/#agenda" className="atlas-btn atlas-btn--outline inline-flex">
                   View agenda
                 </Link>
               </div>

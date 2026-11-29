@@ -25,11 +25,11 @@ export const orderField = defineField({
 });
 
 export const TRACK_OPTIONS = [
-  { title: "Life Sciences", value: "life-sciences" },
-  { title: "Physical Sciences", value: "physical-sciences" },
-  { title: "Earth & Climate", value: "earth-climate" },
-  { title: "Data & Methods", value: "data-methods" },
-  { title: "Science & Society", value: "science-society" },
+  { title: "Clinical Medicine", value: "clinical-medicine" },
+  { title: "Nursing & Midwifery", value: "nursing-midwifery" },
+  { title: "Public Health & Epidemiology", value: "public-health" },
+  { title: "Biomedical Research", value: "biomedical-research" },
+  { title: "Digital Health & Data", value: "digital-health" },
 ];
 
 /** Dropdown of the icons the site can render (see lib/icons.ts). */

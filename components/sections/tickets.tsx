@@ -20,7 +20,7 @@ export default function Tickets({
   id = "tickets",
   className = "",
   tickets: ticketsProp,
-  title = "TICKETS",
+  title = "Tickets",
   subtitle = "Choose how you attend. Every pass includes the full program for your access level.",
 }: TicketsProps) {
   const content = useContent();
@@ -97,7 +97,7 @@ function TicketCard({ ticket: t, index }: { ticket: Ticket; index: number }) {
       className={clsx(
         "h-full transition-transform duration-300 hover:-translate-y-1",
         t.featured
-          ? "drop-shadow-[0_22px_34px_rgba(0,82,255,0.35)] lg:-translate-y-3 lg:hover:-translate-y-4"
+          ? "drop- lg:-translate-y-3 lg:hover:-translate-y-4"
           : "drop-shadow-[0_18px_28px_rgba(10,15,28,0.14)]",
       )}
     >

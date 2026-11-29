@@ -1,87 +1,131 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { clsx } from "clsx";
-import { ArrowRightIcon } from "@phosphor-icons/react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight } from "lucide-react";
 import { iconFor } from "@/lib/icons";
 import { useContent } from "@/components/providers/content-provider";
+import type { SponsorSlot } from "@/lib/data/site";
 
-export default function Sponsors({ id = "sponsors", className = "" }: { id?: string; className?: string }) {
-  const { sponsors: SPONSORS } = useContent();
+const EDGE_FADE =
+  "[-webkit-mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)] [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]";
+
+/** One scrolling strip. The list is doubled and slid by -50%, so it loops without a seam. */
+function Strip({
+  slots,
+  big,
+  reverse,
+  reduce,
+}: {
+  slots: SponsorSlot[];
+  big?: boolean;
+  reverse?: boolean;
+  reduce: boolean | null;
+}) {
+  // Short lists are repeated so one copy is always wider than the screen.
+  const base = slots.length ? Array.from({ length: Math.ceil(8 / slots.length) }, () => slots).flat() : [];
+  const items = reduce ? slots : [...base, ...base];
   return (
-    <section id={id} className={clsx("w-full py-12 md:py-16", className)}>
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-            SPONSORS
-          </h2>
-          <p className="mt-4 text-base sm:text-lg leading-relaxed text-balance text-muted-foreground">
-            The companies backing Atlas Global 2026.
-          </p>
-        </div>
-
-        <div className="mx-auto mt-12 max-w-5xl space-y-10">
-          {SPONSORS.map((group, gi) => (
-            <div key={group.tier}>
-              <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">
-                {group.tier}
-              </p>
-              <div
+    <div className={clsx("overflow-hidden", EDGE_FADE)}>
+      <ul
+        className={clsx(
+          "flex w-max items-center hover:[animation-play-state:paused]",
+          reduce ? "mx-auto flex-wrap justify-center" : "animate-marquee",
+          !reduce && (big ? "[animation-duration:45s]" : "[animation-duration:38s]"),
+          !reduce && reverse && "[animation-direction:reverse]"
+        )}
+      >
+        {items.map((s, i) => (
+          <li
+            key={`${s.name}-${i}`}
+            aria-hidden={(!reduce && i >= base.length) || undefined}
+            className={clsx(
+              "group flex shrink-0 items-center",
+              s.logo ? (big ? "pr-4 sm:pr-6" : "pr-3 sm:pr-4") : big ? "gap-4 pr-8 sm:gap-5 sm:pr-12" : "gap-3 pr-6 sm:pr-10"
+            )}
+          >
+            {s.logo ? (
+              <span
                 className={clsx(
-                  "grid gap-4",
-                  gi === 0 ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
+                  "flex items-center justify-center rounded-2xl border border-border bg-white transition-colors group-hover:border-primary",
+                  big ? "h-24 w-56 px-6 sm:h-32 sm:w-80 sm:px-8" : "h-16 w-36 px-4 sm:h-20 sm:w-44"
                 )}
               >
-                {group.slots.map((s, i) => {
-                  const Icon = s.icon ? iconFor(s.icon) : undefined;
-                  return (
-                    <div
-                      key={`${group.tier}-${i}`}
-                      className={clsx(
-                        "group flex items-center justify-center gap-3 border border-border bg-card px-4 text-foreground transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:text-foreground hover:shadow-[var(--shadow-hover)]",
-                        gi === 0 ? "h-36 sm:h-40" : "h-24 sm:h-28"
-                      )}
-                    >
-                      {s.logo ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={s.logo} alt={s.name} className="max-h-14 w-auto object-contain grayscale transition group-hover:grayscale-0" />
-                      ) : (
-                        <>
-                          {Icon && (
-                            <Icon
-                              weight="duotone"
-                              size={gi === 0 ? 44 : 30}
-                              className="shrink-0 text-tertiary-strong/70 transition-colors group-hover:text-tertiary-strong"
-                            />
-                          )}
-                          <span
-                            className={clsx(
-                              "font-bold tracking-tight",
-                              gi === 0 ? "text-2xl" : "text-base"
-                            )}
-                          >
-                            {s.name}
-                          </span>
-                        </>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={s.logo} alt={s.name} className="max-h-[75%] max-w-full object-contain" />
+              </span>
+            ) : (
+              <>
+                {s.icon && (
+                  <span className="text-primary">
+                    {React.createElement(iconFor(s.icon), { weight: "duotone", size: big ? 40 : 24 })}
+                  </span>
+                )}
+                <span
+                  className={clsx(
+                    "whitespace-nowrap tracking-tight transition-colors group-hover:text-primary",
+                    big
+                      ? "text-[clamp(2rem,6vw,4.5rem)] font-bold leading-none text-foreground"
+                      : "text-xl font-semibold text-muted-foreground sm:text-2xl"
+                  )}
+                >
+                  {s.name}
+                </span>
+              </>
+            )}
+            {/* Divider dot between names (logo tiles separate themselves) */}
+            {!s.logo && <span
+              aria-hidden
+              className={clsx("shrink-0 rounded-full bg-primary/30", big ? "ml-4 h-3 w-3 sm:ml-7" : "ml-3 h-2 w-2 sm:ml-6")}
+            />}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
-        <div className="mt-10 text-center">
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 border-2 border-border bg-card px-6 py-3.5 text-sm font-medium text-foreground transition-all hover:border-primary/50 hover:bg-secondary rounded-full"
-          >
-            Become a sponsor
-            <ArrowRightIcon weight="bold" size={16} />
-          </a>
-        </div>
+/**
+ * Sponsors: short centered heading, then two strips drifting in opposite directions:
+ * headline partners in large type, other partners smaller underneath. Hover pauses a strip.
+ */
+export default function Sponsors({ id = "sponsors", className = "" }: { id?: string; className?: string }) {
+  const { sponsors: SPONSORS } = useContent();
+  const reduce = useReducedMotion();
+  const [headline, ...rest] = SPONSORS;
+  const partners = rest.flatMap((g) => g.slots);
+
+  const enter = (delay = 0) => ({
+    initial: reduce ? false : { opacity: 0, y: 16 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.4 },
+    transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const },
+  });
+
+  return (
+    <section id={id} className={clsx("w-full overflow-hidden py-16 md:py-24", className)}>
+      <div className="container mx-auto px-4 text-center">
+        <motion.p {...enter()} className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-tertiary-ink">
+          Sponsors &amp; partners
+        </motion.p>
+        <motion.h2 {...enter(0.08)} className="mx-auto mt-4 max-w-3xl text-3xl tracking-tight text-foreground sm:text-4xl md:text-5xl">
+          The organisations backing <span className="whitespace-nowrap text-primary">better care</span>
+        </motion.h2>
       </div>
+
+      <motion.div {...enter(0.16)} className="mt-12 space-y-4 md:mt-16 md:space-y-6">
+        {headline && <Strip slots={headline.slots} big reduce={reduce} />}
+        {partners.length > 0 && <Strip slots={partners} reverse reduce={reduce} />}
+      </motion.div>
+
+      <motion.div {...enter(0.24)} className="mt-12 text-center md:mt-16">
+        <Link href="/contact?topic=Sponsorship" className="atlas-btn inline-flex">
+          Become a sponsor
+          <ArrowRight />
+        </Link>
+      </motion.div>
     </section>
   );
 }

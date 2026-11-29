@@ -29,7 +29,7 @@ export default function Faq({ id = "faq", className = "" }: { id?: string; class
           <p className="text-base text-foreground">Still have a question? The team replies within one business day.</p>
           <Link
             href="/contact"
-            className="inline-flex shrink-0 items-center gap-2 bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 rounded-full"
+            className="atlas-btn inline-flex shrink-0"
           >
             Contact the team
             <ArrowRightIcon weight="bold" size={14} />

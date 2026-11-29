@@ -74,7 +74,7 @@ export function WordmarkFooter({
           {cta && (
             <a
               href={cta.href}
-              className="mt-6 flex w-fit items-center gap-2 bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+              className="atlas-btn mt-6 flex w-fit"
             >
               {cta.label}
               <span aria-hidden>→</span>

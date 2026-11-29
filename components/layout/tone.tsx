@@ -12,8 +12,8 @@ import type { CSSProperties, ReactNode } from "react";
  *   text is white, secondary text and accents are the pure Signal Cyan.
  */
 const COBALT = "#0052ff";
-const CYAN = "#00b8d9";
-const OBSIDIAN = "#070b14";
+const CYAN = "color-mix(in srgb, #0052ff 42%, #ffffff)"; // light electric blue for labels/accents on navy
+const OBSIDIAN = "#0b1a3a"; // deep navy
 
 const TONES: Record<"white" | "dark", CSSProperties> = {
   white: {

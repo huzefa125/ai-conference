@@ -20,10 +20,11 @@ export const TICKETS: Ticket[] = [
     price: 149,
     priceNote: "per person",
     features: [
-      "Live stream of the plenary talks",
+      "Live stream of the plenary and grand-rounds talks",
       "Session recordings for 90 days",
       "Slides and e-posters",
       "Attendee Q&A chat",
+      "Certificate of attendance for sessions watched live",
     ],
     cta: "Get virtual pass",
     href: "#register",
@@ -36,10 +37,11 @@ export const TICKETS: Ticket[] = [
     priceNote: "per person",
     features: [
       "All sessions across five tracks",
-      "Workshops and lab sessions",
+      "Case-based workshops and skills sessions",
       "Lunch and refreshments, all days",
       "Poster sessions and networking evenings",
       "Session recordings for one year",
+      "Certificate of attendance listing contact hours",
     ],
     cta: "Get full access",
     href: "#register",
@@ -47,8 +49,8 @@ export const TICKETS: Ticket[] = [
   },
   {
     id: "team",
-    name: "Lab & Group",
-    tagline: "For labs and departments sending five or more people.",
+    name: "Team & Department",
+    tagline: "For wards, departments and hospitals sending five or more people.",
     price: null,
     priceNote: "volume pricing",
     features: [

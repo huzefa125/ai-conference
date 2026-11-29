@@ -21,7 +21,7 @@ export default function CallForSpeakers({ id = "cfp", className = "" }: { id?: s
             <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
               <a
                 href={CFP.href}
-                className="inline-flex items-center justify-center gap-2 bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground shadow-[0_4px_20px_rgba(0,82,255,0.3)] transition-all hover:bg-primary/90 hover:shadow-[0_6px_28px_rgba(0,82,255,0.45)] rounded-full"
+                className="atlas-btn inline-flex"
               >
                 {CFP.cta}
                 <ArrowRightIcon weight="bold" size={16} />

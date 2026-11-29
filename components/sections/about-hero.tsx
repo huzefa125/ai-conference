@@ -56,7 +56,7 @@ export default function AboutHero({ eyebrow, lines, note, text, stats, image, ca
             {eyebrow}
           </motion.span>
 
-          <h1 className="mt-4 font-heading text-[clamp(1.9rem,9vw,3.9rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-foreground lg:text-[clamp(2.4rem,min(4.2vw,7.6vh),4.9rem)]">
+          <h1 className="mt-4 font-heading text-[clamp(2.6rem,11.5vw,5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-foreground lg:text-[clamp(3.2rem,min(5.6vw,10vh),6.5rem)]">
             {lines.map((l, i) => (
               <Line key={l} delay={0.05 + i * 0.1} reduce={reduce}>
                 <span className={i === lines.length - 1 ? "text-primary" : undefined}>{l}</span>
@@ -78,7 +78,7 @@ export default function AboutHero({ eyebrow, lines, note, text, stats, image, ca
               animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
               transition={{ duration: 0.8, delay: 0.6, ease: EASE }}
               // Sized by its content so "1,000+" never clips.
-              className="grid shrink-0 grid-cols-3 bg-primary text-white sm:w-auto"
+              className="grid shrink-0 grid-cols-3 overflow-hidden rounded-2xl bg-primary text-white sm:w-auto"
             >
               {stats.map((s, i) => (
                 <div key={s.label} className={`whitespace-nowrap px-5 py-5 ${i > 0 ? "border-l border-white/20" : ""}`}>
@@ -108,7 +108,7 @@ export default function AboutHero({ eyebrow, lines, note, text, stats, image, ca
 
         {/* Right: photo fills the column height, wipes up on load */}
         <motion.figure
-          className="relative h-[60vw] max-h-[480px] min-h-0 overflow-hidden bg-[var(--atlas-navy)] lg:h-full lg:max-h-none"
+          className="relative h-[60vw] max-h-[480px] min-h-0 overflow-hidden rounded-3xl bg-[var(--atlas-navy)] lg:h-full lg:max-h-none"
           initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
           animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
           transition={{ duration: 1.1, delay: 0.2, ease: EASE }}

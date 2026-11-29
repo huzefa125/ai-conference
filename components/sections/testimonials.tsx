@@ -48,7 +48,7 @@ export default async function TestimonialsMarquee({
   id = "reviews",
   className = "",
   reviews: reviewsProp,
-  title = "WHAT ATTENDEES SAY",
+  title = "What attendees say",
   subtitle = "Notes from the people who have been in the room.",
 }: TestimonialsMarqueeProps) {
   const reviews = reviewsProp ?? (await getContent()).reviews;

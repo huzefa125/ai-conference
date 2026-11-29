@@ -19,8 +19,8 @@ export default function Speakers({
   id = "speakers",
   className = "",
   speakers: speakersProp,
-  title = "SPEAKERS",
-  subtitle = "Researchers, lab leads and field scientists who share how the work was actually done.",
+  title = "Speakers",
+  subtitle = "Clinicians, nurses, midwives and researchers who share what the evidence showed and what changed practice.",
 }: SpeakersProps) {
   const content = useContent();
   const speakers = speakersProp ?? content.speakers;
@@ -60,7 +60,7 @@ function SpeakerCard({ speaker: s, index }: { speaker: Speaker; index: number })
       transition={{ duration: 0.45, delay: (index % 4) * 0.07 }}
       // Hover/focus: the 1px border lifts to Hyper Cobalt, the card rises slightly, the portrait warms to colour.
       tabIndex={0}
-      className="group flex w-[72%] shrink-0 snap-center flex-col outline-none md:w-auto md:shrink border border-border bg-card shadow-[var(--shadow-subtle)] transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-primary focus-visible:-translate-y-1 focus-visible:border-primary focus-visible:shadow-[var(--shadow-hover)] hover:shadow-[var(--shadow-hover)] rounded-2xl"
+      className="group flex w-[72%] shrink-0 snap-center flex-col overflow-hidden rounded-2xl outline-none md:w-auto md:shrink border border-border bg-card shadow-[var(--shadow-subtle)] transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-primary focus-visible:-translate-y-1 focus-visible:border-primary focus-visible:shadow-[var(--shadow-hover)] hover:shadow-[var(--shadow-hover)] rounded-2xl"
     >
       {/* Photo */}
       <div className="relative aspect-[4/5] overflow-hidden bg-muted">

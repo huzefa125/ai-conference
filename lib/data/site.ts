@@ -3,9 +3,9 @@
 
 export const VENUE = {
   eyebrow: "Atlas Global 2026",
-  title: "THREE DAYS IN HYDERABAD",
+  title: "Three days in Hyderabad",
   intro:
-    "Atlas Global brings researchers from the life sciences, physical sciences, earth and climate science, data and methods, and science and society together for three days of talks, workshops and poster sessions on how the work actually gets done.",
+    "Atlas Global brings clinicians, nurses, midwives, public-health professionals, biomedical researchers and digital-health teams together for three days of talks, workshops and poster sessions on what the evidence showed and what changed practice.",
   image:
     "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1400&q=80&fit=crop",
   details: [
@@ -25,38 +25,41 @@ export interface SponsorSlot {
   name: string;
   icon?: string; // placeholder mark (icon key); swap for `logo` when real
   logo?: string; // path under /public, e.g. "/sponsors/acme.svg"
+  sector?: string; // one-line descriptor shown on headline cards
 }
 
-// FICTIONAL placeholder companies. Not real sponsors; replace with confirmed sponsors and their logos.
+// Collaborators listed on precisionglobalconferences.com (logos copied into /public/sponsors/precision).
+// Group 0 shows as the large top strip, the rest as the smaller strip underneath.
 export const SPONSORS: { tier: string; slots: SponsorSlot[] }[] = [
   {
     tier: "Headline partners",
     slots: [
-      { name: "Nimbus Instruments", icon: "Cloud" },
-      { name: "Quantora", icon: "Atom" },
-      { name: "Helix Biosciences", icon: "Dna" },
+      { name: "Capstone Vital Care", sector: "Infusion services", logo: "/sponsors/precision/collab-6.jpg" },
+      { name: "Advanced Infusion Care", sector: "Infusion care", logo: "/sponsors/precision/collab-7.png" },
+      { name: "Firefly Technologies", sector: "Technology", logo: "/sponsors/precision/collab-8.jpg" },
     ],
   },
   {
     tier: "Partners",
     slots: [
-      { name: "Brightpath", icon: "SunHorizon" },
-      { name: "Orbital", icon: "Planet" },
-      { name: "Stratus Labs", icon: "Flask" },
-      { name: "Kestrel", icon: "Bird" },
-      { name: "Meridian", icon: "GlobeHemisphereWest" },
-      { name: "Vantage", icon: "Mountains" },
+      { name: "10times", logo: "/sponsors/precision/collab-2.png" },
+      { name: "All Conference Alert", logo: "/sponsors/precision/collab-1.png" },
+      { name: "Conference Alert", logo: "/sponsors/precision/collab-9.png" },
+      { name: "Conference in Europe", logo: "/sponsors/precision/collab-11.png" },
+      { name: "Eventida", logo: "/sponsors/precision/collab-3.png" },
+      { name: "Kind Congress", logo: "/sponsors/precision/collab-4.png" },
+      { name: "Conference Locate", logo: "/sponsors/precision/collab-5.png" },
     ],
   },
 ];
 
 export const WHY_ATTEND = [
-  { icon: "ChalkboardTeacher", title: "Hear it from the bench", text: "Talks from the people who ran the experiments and the fieldwork: methods, data and what failed, not just the headline result." },
-  { icon: "Wrench", title: "Hands-on workshops", text: "Work through real methods problems, from study design to reproducible analysis, in small sessions with a facilitator." },
-  { icon: "Target", title: "Five focused tracks", text: "Life Sciences, Physical Sciences, Earth & Climate, Data & Methods, and Science & Society. Pick yours or move between them." },
-  { icon: "Users", title: "Meet collaborators", text: "Poster sessions, shared lunches and evenings with researchers from other labs, fields and countries." },
-  { icon: "Broadcast", title: "Attend from anywhere", text: "A live stream and recordings for people who cannot travel to Hyderabad." },
-  { icon: "Notebook", title: "Take it back to the lab", text: "Slides, posters, links to code and data, and recordings so your group can revisit what mattered." },
+  { icon: "ChalkboardTeacher", title: "Hear it from the bedside", text: "Talks from the people who delivered the care and ran the studies: what the evidence showed, what changed practice and what didn't work." },
+  { icon: "Wrench", title: "Hands-on workshops", text: "Work through real problems, from appraising a trial to running a quality-improvement cycle, in small sessions with a facilitator." },
+  { icon: "Target", title: "Five focused tracks", text: "Clinical Medicine, Nursing & Midwifery, Public Health & Epidemiology, Biomedical Research, and Digital Health & Data. Pick yours or move between them." },
+  { icon: "Users", title: "Meet your peers", text: "Poster sessions, shared lunches and evenings with colleagues from other hospitals, disciplines and countries." },
+  { icon: "Broadcast", title: "Attend from anywhere", text: "A live stream and recordings for people who cannot leave the rota or travel to Hyderabad." },
+  { icon: "Notebook", title: "Take it back to your team", text: "Slides, posters, protocols, recordings and a certificate of attendance listing contact hours you can submit to your licensing body." },
 ];
 
 // Stock photos (Unsplash) as stand-ins. They are NOT from Atlas Global; replace with photos from your own events.
@@ -77,7 +80,7 @@ export const FAQS = [
   },
   {
     q: "Who is the conference for?",
-    a: "Researchers at every career stage, from PhD students to principal investigators, plus research engineers, lab managers, funders and science communicators. Each of the five tracks lists the audience it is built for.",
+    a: "Clinicians, nurses, midwives, allied health professionals, public-health teams, biomedical researchers and digital-health teams at every career stage, from students and trainees to consultants and principal investigators. Each of the five tracks lists the audience it is built for.",
   },
   {
     q: "Can I attend online?",
@@ -89,17 +92,21 @@ export const FAQS = [
   },
   {
     q: "Do you offer group or company rates?",
-    a: "Yes. The Team pass covers labs, departments and groups of five or more. Contact us for volume pricing and invoicing.",
+    a: "Yes. The Team pass covers wards, departments, practices, research groups and groups of five or more. Contact us for volume pricing and invoicing.",
   },
   {
     q: "How do I present a talk or poster, or become a sponsor?",
-    a: "Talks and posters go through the open call: send a short proposal or abstract for one of the five tracks. For sponsorship, get in touch through the contact details below and we will reply with next steps.",
+    a: "Clinical studies, case reports, quality-improvement projects and posters go through the open call: send a short abstract for one of the five tracks. For sponsorship, get in touch through the contact details below and we will reply with next steps.",
+  },
+  {
+    q: "Will I get a certificate for my professional development?",
+    a: "Every in-person and virtual attendee receives a certificate of attendance listing the sessions and contact hours, which you can submit to your licensing or registration body. The summit is not itself accredited, so check what your body accepts.",
   },
 ];
 
 export const FOOTER = {
   brand: "Atlas Conferences & Events",
-  blurb: "Atlas Global 2026. Nov 18–20, Hyderabad, India.",
+  blurb: "Atlas Global 2026, the medical and health-sciences summit. Nov 18–20, Hyderabad, India.",
   email: "hello@atlas-global.example", // PLACEHOLDER: replace with the real contact email
   columns: [
     {
@@ -159,7 +166,7 @@ export const TRAVEL = [
   {
     icon: "Wheelchair",
     title: "Access and visas",
-    text: "Tell us about accessibility needs when you register. Visa invitation letters are available to registered attendees on request.",
+    text: "Tell us about accessibility needs when you register. Visa invitation letters and letters for study leave are available to registered attendees on request.",
   },
 ];
 
@@ -217,10 +224,10 @@ export const TRAVEL_FACTS = [
 ] as const;
 
 export const CFP = {
-  title: "SPEAK AT ATLAS GLOBAL",
-  text: "We are looking for researchers with work to share: a method, a dataset, a result that held up or one that didn't. Submit a talk proposal or a poster abstract, tell us what other researchers will take away, and we will take it from there.",
+  title: "Speak at Atlas Global",
+  text: "We are looking for clinicians, nurses, midwives, public-health teams and researchers with work to share: a clinical study, a case report, a quality-improvement project, a result that held up or one that didn't. Submit a talk proposal or a poster abstract, tell us what colleagues will take back to practice, and we will take it from there.",
   steps: [
-    { label: "Submit", text: "Send a talk proposal or poster abstract for one of the five tracks." },
+    { label: "Submit", text: "Send an abstract for a talk or poster (clinical study, case report or quality-improvement project) for one of the five tracks." },
     { label: "Review", text: "The programme committee reads every submission." },
     { label: "Confirm", text: "Accepted speakers get a slot and presenters a poster board, plus logistics support." },
   ],
@@ -232,8 +239,8 @@ export const CFP = {
 // Stock photos (Unsplash) as stand-ins. They are NOT from Atlas Global; replace with photos from your own events.
 export const EXPERIENCE = [
   { id: "stage", url: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1000&q=80&fit=crop", title: "Main stage", description: "Keynotes and panels" },
-  { id: "talks", url: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1000&q=80&fit=crop", title: "Live sessions", description: "Talks from researchers" },
-  { id: "workshops", url: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=1000&q=80&fit=crop", title: "Workshops", description: "Hands-on methods sessions" },
+  { id: "talks", url: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1000&q=80&fit=crop", title: "Live sessions", description: "Talks from clinicians and researchers" },
+  { id: "workshops", url: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=1000&q=80&fit=crop", title: "Workshops", description: "Hands-on clinical and methods sessions" },
   { id: "network", url: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=1000&q=80&fit=crop", title: "Networking", description: "Evenings with peers" },
   { id: "hall", url: "https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1000&q=80&fit=crop", title: "The venue", description: "Three days in Hyderabad" },
 ];

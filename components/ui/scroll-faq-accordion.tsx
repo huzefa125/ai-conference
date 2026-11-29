@@ -62,7 +62,7 @@ export default function ScrollFaqAccordion({ items, className }: { items: FaqIte
                   aria-hidden={!isOpen}
                 >
                   <div className="ml-8 mt-3 flex justify-end sm:ml-24">
-                    <p className="max-w-xl rounded-2xl rounded-br-sm bg-primary px-5 py-3.5 text-base leading-relaxed text-primary-foreground shadow-[0_10px_30px_-14px_rgba(0,82,255,0.6)]">
+                    <p className="max-w-xl rounded-2xl rounded-br-sm bg-primary px-5 py-3.5 text-base leading-relaxed text-primary-foreground">
                       {item.a}
                     </p>
                   </div>

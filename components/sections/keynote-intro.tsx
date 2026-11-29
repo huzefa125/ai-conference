@@ -10,7 +10,8 @@ import { useContent } from "@/components/providers/content-provider";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 // The statement, word by word. PILL_WORD is set in a blue pill with the animated blob gif beside it.
-const WORDS = "Every keynote comes from people doing the research, not just presenting the results.".split(" ");
+const WORDS =
+  "Every keynote comes from people doing the research, not just presenting the results: clinicians, nurses and scientists who changed practice on the ward, in the community and in the lab, and will tell you what worked.".split(" ");
 const PILL_WORD = "research";
 
 
@@ -129,11 +130,10 @@ export default function KeynoteIntro({ id = "overview" }: { id?: string }) {
           <motion.div {...enter(0.7)} className="mt-7">
             <Link
               href="/#speakers"
-              className="group relative inline-flex items-center gap-2 overflow-hidden bg-primary px-5 py-3 font-mono text-xs font-bold uppercase tracking-widest text-white rounded-full"
+              className="atlas-btn group inline-flex"
             >
-              <span className="absolute inset-0 -translate-x-full bg-[var(--atlas-navy)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0" />
-              <span className="relative">Meet the speakers</span>
-              <ArrowRight className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              Meet the speakers
+              <ArrowRight />
             </Link>
           </motion.div>
 
