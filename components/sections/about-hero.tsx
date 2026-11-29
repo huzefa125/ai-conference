@@ -52,7 +52,7 @@ export default function AboutHero({ eyebrow, lines, note, text, stats, image, ca
         {/* Left: type */}
         <div className="relative isolate flex min-h-0 flex-col justify-center">
 
-          <motion.span {...rise(0)} className="font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">
+          <motion.span {...rise(0)} className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">
             {eyebrow}
           </motion.span>
 

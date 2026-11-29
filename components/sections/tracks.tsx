@@ -126,7 +126,7 @@ export function BentoCard({
           </span>
         </div>
 
-        <p className="mt-5 font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">
+        <p className="atlas-eyebrow mt-5 font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">
           {eyebrow}
         </p>
 

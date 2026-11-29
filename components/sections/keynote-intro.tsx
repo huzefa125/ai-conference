@@ -93,7 +93,7 @@ export default function KeynoteIntro({ id = "overview" }: { id?: string }) {
 
         {/* Copy */}
         <div className="relative">
-          <motion.p {...enter(0.1)} className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-tertiary-ink">
+          <motion.p {...enter(0.1)} className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-[0.22em] text-tertiary-ink">
             Keynote speakers
           </motion.p>
 

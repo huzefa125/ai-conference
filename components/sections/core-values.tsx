@@ -27,7 +27,7 @@ export default function CoreValues({ id = "values", eyebrow, intro, note, values
           {/* Header: title left, intro + accent line right */}
           <div className="grid grid-cols-[minmax(0,1fr)] items-end gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
             <div className="min-w-0">
-              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">{eyebrow}</span>
+              <span className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">{eyebrow}</span>
               <h2 className="mt-4 font-heading text-[clamp(2.2rem,9vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-foreground">
                 Our core
                 <br />

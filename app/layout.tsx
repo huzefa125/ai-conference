@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Mono, Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { getContent } from "@/lib/content";
@@ -9,10 +9,12 @@ import { ContentProvider } from "@/components/providers/content-provider";
 // if anything would need to render per request.
 export const ensureStatic = "navigation";
 
-const inter = Inter({
+// Body text. IBM Plex is not a variable font, so the weights in use are listed.
+const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-plex-sans",
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 const jakarta = Plus_Jakarta_Sans({
@@ -22,10 +24,12 @@ const jakarta = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const mono = JetBrains_Mono({
+// Small labels, meta and the shared button.
+const mono = IBM_Plex_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 // Optional display font, currently unused: Franie by ThatThatType, Regular to Black. To change it, swap the files here.
@@ -81,7 +85,7 @@ export default async function RootLayout({
   return (
     // suppressHydrationWarning: browser extensions add attributes (e.g. inline styles) to <html> before
     // React loads. It only covers this element's own attributes, not the page inside it.
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${jakarta.variable} ${mono.variable} ${display.variable} ${serif.variable} scroll-smooth`}>
+    <html lang="en" suppressHydrationWarning className={`${plexSans.variable} ${jakarta.variable} ${mono.variable} ${display.variable} ${serif.variable} scroll-smooth`}>
       <body className="min-h-screen bg-[#FFFFFF] text-[#0a0f1c] antialiased font-sans selection:bg-[#0052ff] selection:text-[#FFFFFF]">
         <ContentProvider value={content}>{children}</ContentProvider>
       </body>

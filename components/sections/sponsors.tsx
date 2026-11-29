@@ -107,7 +107,7 @@ export default function Sponsors({ id = "sponsors", className = "" }: { id?: str
   return (
     <section id={id} className={clsx("w-full overflow-hidden py-16 md:py-24", className)}>
       <div className="container mx-auto px-4 text-center">
-        <motion.p {...enter()} className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-tertiary-ink">
+        <motion.p {...enter()} className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-[0.22em] text-tertiary-ink">
           Sponsors &amp; partners
         </motion.p>
         <motion.h2 {...enter(0.08)} className="mx-auto mt-4 max-w-3xl text-3xl tracking-tight text-foreground sm:text-4xl md:text-5xl">

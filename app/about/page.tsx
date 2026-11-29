@@ -51,7 +51,7 @@ export default async function AboutPage() {
         <div className="container mx-auto px-4">
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
             <div>
-              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">Our story</span>
+              <span className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">Our story</span>
               <h2 className="mt-3 text-3xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-4xl md:text-5xl">
                 {story.title}
               </h2>

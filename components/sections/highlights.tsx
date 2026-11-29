@@ -53,7 +53,7 @@ export function StickyFeatureSection({
               style={{ top: `calc(5.5rem + ${i * 14}px)` }}
             >
               <div className="flex flex-col justify-center">
-                <span className="font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">{f.eyebrow}</span>
+                <span className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">{f.eyebrow}</span>
                 <h3 className="mt-3 text-3xl font-bold leading-tight text-foreground">{f.title}</h3>
                 <p className="mt-4 text-base leading-relaxed text-foreground">{f.description}</p>
               </div>

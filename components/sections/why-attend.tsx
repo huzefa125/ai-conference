@@ -15,7 +15,7 @@ export default function WhyAttend({ id = "why", className = "" }: { id?: string;
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] lg:gap-16">
           {/* Left: sticky intro */}
           <div className="relative isolate lg:sticky lg:top-28 lg:self-start">
-            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">Why attend</span>
+            <span className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">Why attend</span>
             <h2 className="mt-3 text-3xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-4xl md:text-5xl">
               Six reasons to be in the room
             </h2>

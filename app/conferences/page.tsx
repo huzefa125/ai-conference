@@ -18,7 +18,7 @@ export default async function ConferencesPage() {
       <section className="w-full py-12 md:py-16">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">Conferences</span>
+            <span className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">Conferences</span>
             <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl md:text-6xl">
               Our <span className="text-primary">events</span>
             </h1>

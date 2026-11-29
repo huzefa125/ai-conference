@@ -249,7 +249,7 @@ export default function Travel({ id = "travel", className = "" }: { id?: string;
       <div className="container mx-auto px-4">
         <div className="mb-10 flex flex-col justify-between gap-4 md:mb-14 md:flex-row md:items-end">
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-tertiary-ink">Travel</p>
+            <p className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-[0.22em] text-tertiary-ink">Travel</p>
             <h2 className="mt-3 font-heading text-4xl font-semibold tracking-tight text-foreground sm:text-5xl md:text-6xl">
               Plan your trip
             </h2>

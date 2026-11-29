@@ -28,7 +28,7 @@ export default async function ContactPage() {
           <div className="mx-auto grid max-w-6xl gap-14 border border-primary/15 bg-primary/[0.04] px-6 py-12 sm:px-10 md:px-16 md:py-20 lg:grid-cols-2 lg:gap-20">
             {/* Left: headline + socials */}
             <div className="flex flex-col">
-              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">{hero.eyebrow}</span>
+              <span className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">{hero.eyebrow}</span>
               <h1 className="mt-4 text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl md:text-6xl">
                 Let&rsquo;s move care forward, <span className="text-primary">together.</span>
               </h1>
@@ -95,7 +95,7 @@ export default async function ContactPage() {
         <div className="container mx-auto px-4">
           <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
             <div>
-              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">Find us</span>
+              <span className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">Find us</span>
               <h2 className="mt-3 font-heading text-3xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-4xl md:text-5xl">
                 Hyderabad, <span className="text-primary">from anywhere.</span>
               </h2>

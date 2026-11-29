@@ -42,7 +42,7 @@ export default function Speakers({
           ))}
         </div>
 
-        <p className="mt-8 text-center font-mono text-sm text-muted-foreground">
+        <p className="atlas-note mt-8 text-center font-mono text-sm text-muted-foreground">
           More speakers are added as they confirm.
         </p>
       </div>

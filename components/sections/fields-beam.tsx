@@ -71,7 +71,7 @@ export default function FieldsBeam({ id = "fields" }: { id?: string }) {
     <section id={id} className="w-full py-14 md:py-20">
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">One programme</span>
+          <span className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">One programme</span>
           <h2 className="mt-3 font-heading text-3xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-4xl md:text-5xl">
             Five disciplines. <span className="text-primary">One room.</span>
           </h2>

@@ -19,7 +19,7 @@ export default async function BlogPage() {
       <section className="w-full py-12 md:py-16">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">Blog</span>
+            <span className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">Blog</span>
             <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl md:text-6xl">
               News &amp; <span className="text-primary">insights</span>
             </h1>

@@ -59,7 +59,7 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
               <ArrowLeftIcon size={14} className="transition-transform group-hover:-translate-x-0.5" />
               All posts
             </Link>
-            <span className="mt-8 block font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">{post.category}</span>
+            <span className="atlas-eyebrow mt-8 block font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">{post.category}</span>
             <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl md:text-5xl">{post.title}</h1>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">{post.excerpt}</p>
             <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-border py-4 text-sm">

@@ -100,7 +100,7 @@ async function ConferenceContent({ params }: { params: PageProps<"/conferences/[
 function SectionHead({ eyebrow, title, text }: { eyebrow: string; title: ReactNode; text?: string }) {
   return (
     <div className="max-w-3xl">
-      <p className="font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">{eyebrow}</p>
+      <p className="atlas-eyebrow font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">{eyebrow}</p>
       <h2 className="mt-3 font-heading text-3xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-4xl md:text-5xl">
         {title}
       </h2>
@@ -227,7 +227,7 @@ function ConcludedBody({ c }: { c: ConferencePage }) {
       <section id="recap" className="w-full scroll-mt-24 py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">Edition recap</p>
+            <p className="atlas-eyebrow font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">Edition recap</p>
             <h2 className="mt-3 font-heading text-3xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-4xl">
               Thank you for <span className="text-primary">joining us.</span>
             </h2>
@@ -390,7 +390,7 @@ function TakePart() {
     <section className="w-full py-16 md:py-20">
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">Next edition</p>
+          <p className="atlas-eyebrow font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">Next edition</p>
           <h2 className="mt-3 font-heading text-3xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-4xl md:text-5xl">
             Be part of the <span className="text-primary">next one.</span>
           </h2>
@@ -427,7 +427,7 @@ function RelatedConferences({ current }: { current: string }) {
       <div className="container mx-auto px-4">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">Explore more</p>
+            <p className="atlas-eyebrow font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">Explore more</p>
             <h2 id="related-heading" className="mt-3 font-heading text-3xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-4xl">
               Other conferences
             </h2>
