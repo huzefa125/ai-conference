@@ -10,10 +10,7 @@ import {
   Brain,
   ArrowUpRight,
   Check,
-  Handshake,
-  Mic,
-  Presentation,
-  CircleCheck,
+  UserRound,
   HeartPulse,
   Ribbon,
   Stethoscope,
@@ -22,35 +19,33 @@ import {
 import PageShell from "@/components/layout/page-shell";
 import Tone from "@/components/layout/tone";
 import CtaBanner from "@/components/sections/cta-banner";
-import ScrollFaqAccordion from "@/components/ui/scroll-faq-accordion";
-import { WordsReveal } from "@/components/ui/words-reveal";
-import {
-  PUBLISHED_CONFERENCES,
-  getPublishedConference,
-  groupOf,
-  type ConferencePage,
-  type GroupIcon,
-} from "@/lib/data/conference-pages";
-import { ABSTRACTS, FAQS, ORGANIZER, REGISTRATION } from "@/lib/data/conference-common";
+import Faq from "@/components/sections/faq";
+import { getContent } from "@/lib/content";
+import type { Conference, GroupIcon } from "@/lib/data/conference-pages";
+import type { ConferenceSettings } from "@/lib/data/conference-settings";
+import { ORGANIZER } from "@/lib/data/conference-common";
 
 /*
  * Conference detail page, in the same design language as the home page (cobalt, cyan, obsidian,
  * bold uppercase headings, mono labels, hairline borders).
  *
- * Two modes, from `status` in lib/data/conference-pages.ts:
- * - "concluded": a past edition. Recap, highlights, programme, who attended, resources on request and a
- *   "next edition" call to action. No registration or abstract submission.
- * - "upcoming" (default): registration, abstract submission and FAQ.
+ * One template for every conference: same sections, same order. `status` only changes a few words.
+ * All content comes from Sanity (Conference documents + Conference settings), with lib/data as fallback.
  * Unknown facts (dates, city, fees, speakers) are never invented: they read "to be added/announced".
  */
 
-export function generateStaticParams() {
-  return PUBLISHED_CONFERENCES.map((c) => ({ slug: c.slug }));
+/** Published conferences, in Sanity order. */
+async function publishedConferences() {
+  return (await getContent()).conferences.filter((c) => c.published);
+}
+
+export async function generateStaticParams() {
+  return (await publishedConferences()).map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata(props: PageProps<"/conferences/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
-  const c = getPublishedConference(slug);
+  const c = (await publishedConferences()).find((x) => x.slug === slug);
   if (!c) return { title: `Conference not found | ${ORGANIZER}` };
   return { title: c.seo.title, description: c.seo.description, keywords: c.seo.keywords };
 }
@@ -82,15 +77,17 @@ export default function ConferencePageRoute(props: PageProps<"/conferences/[slug
 
 async function ConferenceContent({ params }: { params: PageProps<"/conferences/[slug]">["params"] }) {
   const { slug } = await params;
-  const c = getPublishedConference(slug);
+  const { conferences, conferenceSettings } = await getContent();
+  const all = conferences.filter((x) => x.published);
+  const c = all.find((x) => x.slug === slug);
   if (!c) notFound();
-  const group = groupOf(c.slug);
   const concluded = c.status === "concluded";
 
   return (
     <>
-      <Hero c={c} group={group.title} icon={ICONS[group.icon]} concluded={concluded} />
-      {concluded ? <ConcludedBody c={c} /> : <UpcomingBody c={c} />}
+      <Hero c={c} group={c.group} icon={ICONS[c.groupIcon] ?? Stethoscope} concluded={concluded} />
+      <ConferenceBody c={c} concluded={concluded} settings={conferenceSettings} all={all} />
+      <EventSchema c={c} />
     </>
   );
 }
@@ -127,7 +124,7 @@ function Button({ href, children, variant = "primary" }: { href: string; childre
 
 /* Hero ---------------------------------------------------------------------------------------------- */
 
-function Hero({ c, group, icon: Icon, concluded }: { c: ConferencePage; group: string; icon: LucideIcon; concluded: boolean }) {
+function Hero({ c, group, icon: Icon, concluded }: { c: Conference; group: string; icon: LucideIcon; concluded: boolean }) {
   const meta = [
     { label: "Status", value: concluded ? "Concluded" : "Abstracts open" },
     { label: concluded ? "Held" : "Dates", value: c.dates || (concluded ? "Dates to be added" : "To be announced") },
@@ -148,16 +145,6 @@ function Hero({ c, group, icon: Icon, concluded }: { c: ConferencePage; group: s
         <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 py-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14 lg:py-12">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-3">
-              <span
-                className={
-                  concluded
-                    ? "inline-flex items-center gap-1.5 bg-[var(--atlas-navy)] px-3 py-1.5 font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary"
-                    : "inline-flex items-center gap-1.5 bg-primary px-3 py-1.5 font-mono text-[12px] font-semibold uppercase tracking-widest text-primary-foreground"
-                }
-              >
-                {concluded ? <CircleCheck aria-hidden className="h-3.5 w-3.5" /> : <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-tertiary" />}
-                {concluded ? "Concluded" : "Upcoming"}
-              </span>
               <span className="inline-flex items-center gap-2 font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">
                 <Icon aria-hidden className="h-4 w-4" />
                 {c.field} · Hybrid conference
@@ -172,21 +159,10 @@ function Hero({ c, group, icon: Icon, concluded }: { c: ConferencePage; group: s
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              {concluded ? (
-                <>
-                  <Button href={NOTIFY}>Get notified about the next edition</Button>
-                  <Button href="#recap" variant="outline">
-                    View the recap
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Button href={REGISTER}>Register</Button>
-                  <Button href={SUBMIT} variant="outline">
-                    Submit abstract
-                  </Button>
-                </>
-              )}
+              <Button href={concluded ? NOTIFY : REGISTER}>{concluded ? "Get notified" : "Register"}</Button>
+              <Button href="#programme" variant="outline">
+                View programme
+              </Button>
             </div>
           </div>
 
@@ -195,8 +171,8 @@ function Hero({ c, group, icon: Icon, concluded }: { c: ConferencePage; group: s
             <img src={c.image} alt="Delegates at an Atlas conference session" className="absolute inset-0 h-full w-full object-cover" />
             <div aria-hidden className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/60 to-transparent" />
             <figcaption className="absolute inset-x-5 bottom-5 flex items-center justify-between font-mono text-[12px] uppercase tracking-widest text-white">
-              <span>{concluded ? "Edition recap" : "Abstract submissions open"}</span>
-              <span className="text-tertiary">{c.shortName}</span>
+              <span>{concluded ? "Edition concluded" : "Abstract submissions open"}</span>
+              <span className="text-white/70">{c.shortName}</span>
             </figcaption>
           </figure>
         </div>
@@ -218,69 +194,28 @@ function Hero({ c, group, icon: Icon, concluded }: { c: ConferencePage; group: s
   );
 }
 
-/* Concluded edition --------------------------------------------------------------------------------- */
 
-function ConcludedBody({ c }: { c: ConferencePage }) {
+/* One template for every conference ----------------------------------------------------------------
+ * Every page has the same sections in the same order; only the data changes. The status only swaps a
+ * few words (badge, button labels, short notes), never the layout. */
+
+function ConferenceBody({ c, concluded, settings, all }: { c: Conference; concluded: boolean; settings: ConferenceSettings; all: Conference[] }) {
+  const { abstracts: ABSTRACTS, registration: REGISTRATION, faqs: FAQS } = settings;
   return (
     <>
-      {/* Recap: one compact block (no filler stats, stock photos or on-request cards) */}
-      <section id="recap" className="w-full scroll-mt-24 py-16 md:py-24">
+      {/* 1. About + why attend */}
+      <section id="about" className="w-full scroll-mt-24 py-16 md:py-24">
         <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="atlas-eyebrow font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">Edition recap</p>
-            <h2 className="mt-3 font-heading text-3xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-4xl">
-              Thank you for <span className="text-primary">joining us.</span>
-            </h2>
-            {/* Words rise in once when the section appears (always ends fully sharp) */}
-            <span aria-hidden className="mx-auto mt-6 block h-1 w-14 bg-tertiary" />
-            <div className="mt-6">
-              <WordsReveal
-                className="text-balance text-xl font-medium leading-[1.55] text-foreground sm:text-2xl sm:leading-[1.55]"
-                text={`The ${c.name} has concluded. Thank you to every speaker, delegate, session chair and partner who took part, in the room and online.`}
-                highlight={["Thank you"]}
-              />
-            </div>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{c.about}</p>
-          </div>
-        </div>
-      </section>
-
-      <Tone tone="white">
-        <Programme c={c} eyebrow="What was covered" title="The programme" />
-      </Tone>
-
-      <TakePart />
-      <Tone tone="white">
-        <RelatedConferences current={c.slug} />
-      </Tone>
-
-      <CtaBanner
-        id="next-edition"
-        eyebrow={`${c.field} · Next edition`}
-        title="The next edition is being planned."
-        text="Leave your details and we will tell you as soon as dates, venue and the call for abstracts are announced."
-        primary={{ label: "Get notified", href: NOTIFY }}
-        secondary={{ label: "Contact the team", href: "/contact" }}
-      />
-    </>
-  );
-}
-
-/* Upcoming edition ---------------------------------------------------------------------------------- */
-
-function UpcomingBody({ c }: { c: ConferencePage }) {
-  return (
-    <>
-      <section className="w-full py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
-            <SectionHead eyebrow="About the conference" title={<>Why it <span className="text-primary">matters.</span></>} />
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
+            <h2 className="font-heading text-3xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-4xl lg:sticky lg:top-28 lg:self-start">About the conference</h2>
             <div>
               <p className="text-lg leading-relaxed text-foreground">{c.about}</p>
-              <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+
+              <h3 className="mt-12 border-t border-border pt-8 font-heading text-xl font-semibold text-foreground">Why attend</h3>
+              <ul className="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-2">
                 {c.whyAttend.map((w) => (
-                  <li key={w} className="flex items-start gap-3 text-base leading-relaxed text-foreground">
-                    <Check aria-hidden className="mt-1 h-4 w-4 shrink-0 text-tertiary-strong" strokeWidth={2.5} />
+                  <li key={w} className="flex items-start gap-3 text-base leading-relaxed text-muted-foreground">
+                    <Check aria-hidden className="mt-1 h-4 w-4 shrink-0 text-primary" strokeWidth={2} />
                     <span>{w}</span>
                   </li>
                 ))}
@@ -290,137 +225,147 @@ function UpcomingBody({ c }: { c: ConferencePage }) {
         </div>
       </section>
 
-      <Programme c={c} eyebrow="Scientific programme" title="Scientific sessions" />
-
+      {/* 2. Scientific sessions */}
       <Tone tone="white">
-        <section className="w-full py-16 md:py-20">
+        <Programme c={c} eyebrow="Scientific programme" title="Scientific sessions" />
+      </Tone>
+
+      {/* 3. Who should attend */}
+      <section className="w-full py-16 md:py-20">
+        <div className="container mx-auto px-4">
+          <SectionHead eyebrow="Who should attend" title="Built for your role" />
+        </div>
+        <div className="mt-10 space-y-4">
+          <RoleMarquee roles={c.whoShouldAttend} />
+          <RoleMarquee roles={[...c.whoShouldAttend].reverse()} reverse />
+        </div>
+      </section>
+
+      {/* 4. Call for abstracts */}
+      <Tone tone="white">
+        <section id="abstracts" className="w-full scroll-mt-24 py-16 md:py-20">
           <div className="container mx-auto px-4">
-            <SectionHead eyebrow="Who should attend" title="Built for your role" />
-            <ul className="mt-10 flex flex-wrap gap-2.5">
-              {c.whoShouldAttend.map((r) => (
-                <li key={r} className="border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground rounded-2xl">
-                  {r}
+            <SectionHead
+              eyebrow="Call for abstracts"
+              title="Submit your abstract"
+              text={
+                concluded
+                  ? "The call for abstracts reopens with the next edition. Register your interest and we will tell you when it opens."
+                  : ABSTRACTS.why
+              }
+            />
+            <ul className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+              {ABSTRACTS.categories.map((r) => (
+                <li key={r.category} className="bg-card p-6">
+                  <p className="font-heading text-lg font-semibold text-foreground">{r.category}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{r.format}</p>
+                  <p className="mt-3 font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">{r.duration}</p>
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-      </Tone>
-
-      {/* Abstracts + registration */}
-      <section id="abstracts" className="w-full scroll-mt-24 py-16 md:py-20">
-        <div className="container mx-auto px-4">
-          <SectionHead eyebrow="Call for abstracts" title="Submit your abstract" text={ABSTRACTS.why} />
-          <ul className="mt-10 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3 rounded-2xl overflow-hidden">
-            {ABSTRACTS.categories.map((r) => (
-              <li key={r.category} className="bg-card p-6">
-                <p className="font-heading text-lg font-bold text-foreground">{r.category}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{r.format}</p>
-                <p className="mt-3 font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">{r.duration}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8">
-            <Button href={SUBMIT}>Submit abstract</Button>
-          </div>
-        </div>
-      </section>
-
-      <Tone tone="white">
-        <section id="registration" className="w-full scroll-mt-24 py-16 md:py-20">
-          <div className="container mx-auto px-4">
-            <SectionHead eyebrow="Registration" title="Registration" text="Fees and deadlines are announced with the programme." />
-            <div className="mt-10 grid gap-px border border-border bg-border md:grid-cols-2 rounded-2xl overflow-hidden">
-              {[
-                { title: "In person", items: REGISTRATION.inPerson },
-                { title: "Virtual", items: REGISTRATION.virtual },
-              ].map((b) => (
-                <div key={b.title} className="bg-card p-7">
-                  <h3 className="font-heading text-xl font-bold text-foreground">{b.title}</h3>
-                  <ul className="mt-4 space-y-2.5">
-                    {b.items.map((it) => (
-                      <li key={it} className="flex items-start gap-3 text-base text-foreground">
-                        <Check aria-hidden className="mt-1 h-4 w-4 shrink-0 text-tertiary-strong" strokeWidth={2.5} />
-                        {it}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
             <div className="mt-8">
-              <Button href={REGISTER}>Register</Button>
+              <Button href={SUBMIT}>{concluded ? "Register interest" : "Submit abstract"}</Button>
             </div>
           </div>
         </section>
       </Tone>
 
-      <section className="w-full py-16 md:py-20">
+      {/* 5. Registration */}
+      <section id="registration" className="w-full scroll-mt-24 py-16 md:py-20">
         <div className="container mx-auto px-4">
-          <SectionHead eyebrow="Questions" title="FAQ" />
-          <ScrollFaqAccordion items={FAQS} className="mt-10 max-w-3xl" />
+          <SectionHead
+            eyebrow="Registration"
+            title="Registration"
+            text={
+              concluded
+                ? "Fees and deadlines for the next edition are announced with its programme."
+                : "Fees and deadlines are announced with the programme."
+            }
+          />
+          <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2">
+            {[
+              { title: "In person", items: REGISTRATION.inPerson },
+              { title: "Virtual", items: REGISTRATION.virtual },
+            ].map((blk) => (
+              <div key={blk.title} className="bg-card p-7">
+                <h3 className="font-heading text-xl font-semibold text-foreground">{blk.title}</h3>
+                <ul className="mt-4 space-y-2.5">
+                  {blk.items.map((it) => (
+                    <li key={it} className="flex items-start gap-3 text-base text-foreground">
+                      <Check aria-hidden className="mt-1 h-4 w-4 shrink-0 text-tertiary-strong" strokeWidth={2.5} />
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8">
+            <Button href={concluded ? NOTIFY : REGISTER}>{concluded ? "Get notified" : "Register"}</Button>
+          </div>
         </div>
       </section>
 
+      {/* 6. FAQ: the same component and layout as the home page, with this conference's questions */}
       <Tone tone="white">
-        <RelatedConferences current={c.slug} />
+        <Faq id="faq" items={FAQS} className="scroll-mt-24" />
       </Tone>
 
+      {/* 7. Other conferences */}
+      <RelatedConferences current={c} all={all} />
+
+      {/* 8. Closing call to action */}
       <CtaBanner
         id="register"
-        eyebrow={`${c.field} · ${c.dates || "Dates to be announced"}`}
-        title={`Present your work at the ${c.name}.`}
-        text="Submit an abstract or register your place, in person or online."
-        primary={{ label: "Register", href: REGISTER }}
+        eyebrow={`${c.field} · ${concluded ? "Next edition" : c.dates || "Dates to be announced"}`}
+        title={concluded ? "Be part of the next edition" : `Present your work at the ${c.name}`}
+        text={
+          concluded
+            ? "Leave your details and we will tell you when dates, venue and the call for abstracts are announced."
+            : "Submit an abstract or register your place, in person or online."
+        }
+        primary={concluded ? { label: "Get notified", href: NOTIFY } : { label: "Register", href: REGISTER }}
         secondary={{ label: "Submit abstract", href: SUBMIT }}
       />
     </>
   );
 }
 
-/* Be part of the next edition (concluded) ---------------------------------------------------------- */
+/* Roles marquee --------------------------------------------------------------------------------------- */
 
-function TakePart() {
-  const ways = [
-    { icon: Mic, title: "Speak", text: "Propose a talk, workshop or symposium for the next edition's programme.", cta: "Propose a talk", href: contactLink("Speaking") },
-    { icon: Presentation, title: "Present a poster", text: "Share your research as an oral or poster presentation once the call for abstracts opens.", cta: "Register interest", href: SUBMIT },
-    { icon: Handshake, title: "Sponsor or exhibit", text: "Put your organisation in front of the clinicians, researchers and educators who attend.", cta: "Ask about sponsorship", href: contactLink("Sponsorship") },
-  ];
+function RoleMarquee({ roles, reverse = false }: { roles: string[]; reverse?: boolean }) {
+  // Repeat short lists so one copy is always wider than the screen, then double it for a seamless loop.
+  const base = roles.length ? Array.from({ length: Math.ceil(12 / roles.length) }, () => roles).flat() : [];
   return (
-    <section className="w-full py-16 md:py-20">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="atlas-eyebrow font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">Next edition</p>
-          <h2 className="mt-3 font-heading text-3xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-4xl md:text-5xl">
-            Be part of the <span className="text-primary">next one.</span>
-          </h2>
-          <span aria-hidden className="mx-auto mt-6 block h-1 w-14 bg-tertiary" />
-        </div>
-        <ul className="mt-12 grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-3 rounded-2xl overflow-hidden">
-          {ways.map(({ icon: WIcon, title, text, cta, href }) => (
-            <li key={title} className="group relative flex flex-col bg-card p-7 text-center sm:p-9">
-              <span aria-hidden className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-tertiary transition-transform duration-300 group-hover:scale-x-100" />
-              <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-tertiary/10 text-tertiary-strong transition-colors group-hover:bg-tertiary-strong group-hover:text-white">
-                <WIcon aria-hidden className="h-6 w-6" />
-              </span>
-              <h3 className="mt-5 font-heading text-xl font-bold text-foreground">{title}</h3>
-              <p className="mt-2 flex-1 text-base leading-relaxed text-muted-foreground">{text}</p>
-              <Link href={href} className="mt-6 inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-primary hover:text-tertiary-strong">
-                {cta}
-                <ArrowRight aria-hidden className="h-4 w-4" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <div className="overflow-hidden [-webkit-mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)] [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
+      <ul
+        className={`flex w-max animate-marquee [animation-duration:50s] hover:[animation-play-state:paused] motion-reduce:animate-none ${reverse ? "[animation-direction:reverse]" : ""}`}
+      >
+        {[...base, ...base].map((r, i) => (
+          <li
+            key={i}
+            aria-hidden={i >= base.length || undefined}
+            className="mr-3 flex shrink-0 items-center gap-3 rounded-full border border-border bg-card py-3 pl-3 pr-6 text-base font-medium text-foreground"
+          >
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-primary/10 text-primary">
+              <UserRound aria-hidden className="h-4 w-4" />
+            </span>
+            {r}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
 /* Interlinking: other conferences (both modes) ------------------------------------------------------ */
 
-function RelatedConferences({ current }: { current: string }) {
-  const others = PUBLISHED_CONFERENCES.filter((x) => x.slug !== current);
+function RelatedConferences({ current, all }: { current: Conference; all: Conference[] }) {
+  // Same field group first, then the rest; three cards at most.
+  const others = all
+    .filter((x) => x.slug !== current.slug)
+    .sort((x, y) => Number(y.group === current.group) - Number(x.group === current.group))
+    .slice(0, 3);
   if (!others.length) return null;
   return (
     <section aria-labelledby="related-heading" className="w-full py-16 md:py-20">
@@ -437,10 +382,9 @@ function RelatedConferences({ current }: { current: string }) {
             <ArrowRight aria-hidden className="h-4 w-4" />
           </Link>
         </div>
-        <ul className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <ul className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {others.map((o) => {
-            const OIcon = ICONS[groupOf(o.slug).icon];
-            const concluded = o.status === "concluded";
+            const OIcon = ICONS[o.groupIcon] ?? Stethoscope;
             return (
               <li key={o.slug}>
                 <Link
@@ -451,15 +395,6 @@ function RelatedConferences({ current }: { current: string }) {
                     <span className="inline-flex items-center gap-2 font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">
                       <OIcon aria-hidden className="h-4 w-4" />
                       {o.field}
-                    </span>
-                    <span
-                      className={
-                        concluded
-                          ? "font-mono text-[12px] font-semibold uppercase tracking-widest text-muted-foreground"
-                          : "bg-primary px-2 py-0.5 font-mono text-[12px] font-semibold uppercase tracking-widest text-primary-foreground"
-                      }
-                    >
-                      {concluded ? "Concluded" : "Upcoming"}
                     </span>
                   </div>
                   <h3 className="mt-4 font-heading text-xl font-bold leading-snug text-foreground transition-colors group-hover:text-primary sm:text-2xl">{o.name}</h3>
@@ -480,7 +415,7 @@ function RelatedConferences({ current }: { current: string }) {
 
 /* Programme (both modes) ---------------------------------------------------------------------------- */
 
-function Programme({ c, eyebrow, title }: { c: ConferencePage; eyebrow: string; title: string }) {
+function Programme({ c, eyebrow, title }: { c: Conference; eyebrow: string; title: string }) {
   return (
     <section id="programme" className="w-full scroll-mt-24 py-16 md:py-20">
       <div className="container mx-auto px-4">
@@ -504,4 +439,24 @@ function Programme({ c, eyebrow, title }: { c: ConferencePage; eyebrow: string; 
       </div>
     </section>
   );
+}
+
+/* Structured data ----------------------------------------------------------------------------------- */
+
+function EventSchema({ c }: { c: Conference }) {
+  // Event rich results need a start date and a place. Nothing is invented: until the data has
+  // dates and a city, no Event markup is output.
+  if (!c.dates || !c.city) return null;
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: c.name,
+    description: c.seo.description,
+    startDate: c.dates,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode",
+    location: { "@type": "Place", name: c.city, address: c.city },
+    organizer: { "@type": "Organization", name: ORGANIZER },
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }

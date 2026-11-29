@@ -46,8 +46,16 @@ export const QUERY = /* groq */ `{
   "posts": *[_type == "post" && defined(slug.current)] | order(date desc){
     "slug": slug.current, title, excerpt, category, date, readTime, author{name, role}, ${img("image")}, body
   },
-  "conferences": *[_type == "conference"] | order(order asc, _createdAt asc){
-    "slug": slug.current, name, city, dates, status, summary, ${img("image")}, href
+  "conferences": *[_type == "conference" && defined(slug.current)] | order(order asc, _createdAt asc){
+    "slug": slug.current, published, status, name, shortName, field, group, groupIcon, tagline, dates, city, format,
+    ${img("image")}, seo{title, description, keywords}, about, whyAttend, whoShouldAttend, sessions[]{title, text}, order
+  },
+  "conferenceSettings": *[_id == "conferenceSettings"][0]{
+    flagship{label, name, summary, dates, city, href, ${img("image")}},
+    intro{title, text},
+    abstracts{why, categories[]{category, format, duration}},
+    registration{inPerson, virtual},
+    faqs[]{q, a}
   },
   "highlights": *[_type == "highlight"] | order(order asc, _createdAt asc){
     eyebrow, title, description, "imageUrl": coalesce(image.asset->url, imageUrl), bgColor
@@ -167,7 +175,15 @@ export function buildContent(raw: Record<string, unknown>): SiteContent {
     tickets: merge(L.tickets, raw.tickets).map((t) => ({ ...t, price: t.price ?? null })),
     reviews: merge(L.reviews, raw.reviews),
     posts: merge(L.posts, posts),
-    conferences: merge(L.conferences, raw.conferences),
+    // Each Sanity conference is filled from its local twin (same slug), so an empty field never blanks a page.
+    conferences: merge(
+      L.conferences,
+      (raw.conferences as { slug: string }[] | undefined)?.map((r) => {
+        const local = L.conferences.find((l) => l.slug === r.slug);
+        return local ? merge(local, r) : r;
+      }),
+    ),
+    conferenceSettings: merge(L.conferenceSettings, raw.conferenceSettings),
     highlights: merge(L.highlights, raw.highlights),
     // leadSegments (the pill sentence) stays in code; everything else on the page is editable.
     about: merge(L.about, raw.about),

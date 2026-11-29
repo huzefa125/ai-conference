@@ -300,3 +300,79 @@ export const contactPage = defineType({
   ],
   preview: { prepare: () => ({ title: "Contact page" }) },
 });
+
+/** Shared content for the conference pages and the /conferences listing. */
+export const conferenceSettings = defineType({
+  name: "conferenceSettings",
+  title: "Conference settings",
+  type: "document",
+  fields: [
+    defineField({
+      name: "flagship",
+      title: "Flagship event card",
+      type: "object",
+      description: "The featured event in the menu and at the top of /conferences.",
+      fields: [
+        defineField({ name: "label", type: "string", initialValue: "Flagship" }),
+        defineField({ name: "name", type: "string" }),
+        defineField({ name: "summary", type: "text", rows: 3 }),
+        defineField({ name: "dates", type: "string" }),
+        defineField({ name: "city", type: "string" }),
+        defineField({ name: "href", title: "Link", type: "string" }),
+        ...imageFields("image", "Image"),
+      ],
+    }),
+    defineField({
+      name: "intro",
+      title: "Conferences page intro",
+      type: "object",
+      fields: [defineField({ name: "title", type: "string" }), defineField({ name: "text", type: "text", rows: 3 })],
+    }),
+    defineField({
+      name: "abstracts",
+      title: "Call for abstracts",
+      type: "object",
+      fields: [
+        defineField({ name: "why", title: "Intro", type: "text", rows: 3 }),
+        defineField({
+          name: "categories",
+          type: "array",
+          of: [
+            defineArrayMember({
+              type: "object",
+              name: "abstractCategory",
+              fields: [
+                defineField({ name: "category", type: "string" }),
+                defineField({ name: "format", type: "string" }),
+                defineField({ name: "duration", type: "string" }),
+              ],
+              preview: { select: { title: "category", subtitle: "duration" } },
+            }),
+          ],
+        }),
+      ],
+    }),
+    defineField({
+      name: "registration",
+      type: "object",
+      fields: [
+        defineField({ name: "inPerson", title: "In person includes", type: "array", of: [{ type: "string" }] }),
+        defineField({ name: "virtual", title: "Virtual includes", type: "array", of: [{ type: "string" }] }),
+      ],
+    }),
+    defineField({
+      name: "faqs",
+      title: "Conference FAQs",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "conferenceFaq",
+          fields: [defineField({ name: "q", title: "Question", type: "string" }), defineField({ name: "a", title: "Answer", type: "text", rows: 3 })],
+          preview: { select: { title: "q" } },
+        }),
+      ],
+    }),
+  ],
+  preview: { prepare: () => ({ title: "Conference settings" }) },
+});

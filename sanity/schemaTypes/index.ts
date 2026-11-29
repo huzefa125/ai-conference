@@ -11,12 +11,13 @@ import {
   ticket,
   track,
 } from "./collections";
-import { aboutPage, contactPage, siteSettings } from "./singletons";
+import { aboutPage, conferenceSettings, contactPage, siteSettings } from "./singletons";
 
 export const schemaTypes = [
   siteSettings,
   aboutPage,
   contactPage,
+  conferenceSettings,
   speaker,
   agendaDay,
   track,
@@ -31,4 +32,4 @@ export const schemaTypes = [
 ];
 
 /** One-off documents: edited in place, never created or deleted from the Studio. */
-export const SINGLETONS = ["siteSettings", "aboutPage", "contactPage"] as const;
+export const SINGLETONS = ["siteSettings", "aboutPage", "contactPage", "conferenceSettings"] as const;

@@ -1,7 +1,8 @@
 // The documents the seed script writes, built from the local data files. Pure, so it can be tested offline.
 import { AGENDA, TRACK_LABELS } from "../lib/data/agenda";
 import { BLOG_POSTS } from "../lib/data/blog";
-import { CONFERENCES } from "../lib/data/conferences";
+import { LOCAL_CONFERENCES } from "../lib/data/conference-pages";
+import { CONFERENCE_SETTINGS } from "../lib/data/conference-settings";
 import { HOW_IT_WORKS } from "../lib/data/how-it-works";
 import { ABOUT, CONTACT } from "../lib/data/pages";
 import { CFP, EXPERIENCE, FAQS, FOOTER, SPONSORS, TRAVEL, VENUE, WHY_ATTEND } from "../lib/data/site";
@@ -125,14 +126,24 @@ export const SEED_DOCS: Doc[] = [
     imageUrl: image,
     body: body.map(block),
   })),
-  ...CONFERENCES.map(({ slug, image, ...c }, i) => ({
+  // Every conference page (published or not); the "published" flag decides what goes live.
+  ...LOCAL_CONFERENCES.map(({ slug, image, status, ...c }) => ({
     _id: `conference-${slug}`,
     _type: "conference",
     ...c,
+    status: status ?? "upcoming",
     slug: { _type: "slug", current: slug },
     imageUrl: image,
-    order: (i + 1) * 10,
   })),
+  {
+    _id: "conferenceSettings",
+    _type: "conferenceSettings",
+    flagship: (({ image, ...f }) => ({ ...f, imageUrl: image }))(CONFERENCE_SETTINGS.flagship),
+    intro: CONFERENCE_SETTINGS.intro,
+    abstracts: CONFERENCE_SETTINGS.abstracts,
+    registration: CONFERENCE_SETTINGS.registration,
+    faqs: CONFERENCE_SETTINGS.faqs,
+  },
   ...STICKY_FEATURES.map(({ imageUrl, ...h }, i) => ({ _id: `highlight-${i + 1}`, _type: "highlight", ...h, imageUrl, order: (i + 1) * 10 })),
   ...EXPERIENCE.map(({ id, url, ...g }, i) => ({ _id: `gallery-${id}`, _type: "galleryItem", ...g, imageUrl: url, order: (i + 1) * 10 })),
 ];

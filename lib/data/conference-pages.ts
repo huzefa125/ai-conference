@@ -36,7 +36,6 @@ export interface ConferencePage {
 export const CONFERENCE_PAGES: ConferencePage[] = [
   {
     slug: "nursing-science-practice",
-    status: "concluded",
     name: "Global Summit on Nursing Science & Practice",
     shortName: "Nursing Science",
     field: "Nursing",
@@ -923,7 +922,8 @@ export const getConferencePage = (slug: string) => CONFERENCE_PAGES.find((c) => 
  * Conferences that are live on the site (pages, navbar). The other entries stay in CONFERENCE_PAGES, unpublished:
  * add a slug here to publish it.
  */
-export const PUBLISHED_SLUGS = ["nursing-science-practice", "neurology-brain-disorders", "public-health-epidemiology"];
+// All 25 conferences are published (Sanity's "Published" switch is the live source; this is the fallback).
+export const PUBLISHED_SLUGS = CONFERENCE_PAGES.map((c) => c.slug);
 
 export const PUBLISHED_CONFERENCES: ConferencePage[] = PUBLISHED_SLUGS.map((s) => getConferencePage(s)).filter(
   (c): c is ConferencePage => Boolean(c),
@@ -998,3 +998,26 @@ export const conferenceMenu = () =>
       .filter((c): c is ConferencePage => Boolean(c))
       .map((c) => ({ label: c.shortName, href: `/conferences/${c.slug}` })),
   }));
+
+/** A conference as stored in Sanity: the page content plus its published flag, field group, icon and sort order. */
+export type Conference = ConferencePage & { published: boolean; group: string; groupIcon: GroupIcon; order: number };
+
+/** Built-in fallback for the Sanity conference documents (and what the seeder pushes). */
+export const LOCAL_CONFERENCES: Conference[] = CONFERENCE_PAGES.map((c, i) => {
+  const g = groupOf(c.slug);
+  return { ...c, published: PUBLISHED_SLUGS.includes(c.slug), group: g.title, groupIcon: g.icon, order: (i + 1) * 10 };
+});
+
+/** Anchor id for a field group on /conferences, e.g. "Brain & Mind" -> "brain-mind". */
+export const groupId = (title: string) => title.toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** Published conferences grouped by their field group, keeping the order of first appearance. */
+export function groupConferences<T extends { group: string; groupIcon: GroupIcon }>(list: T[]) {
+  const groups: { title: string; icon: GroupIcon; items: T[] }[] = [];
+  for (const c of list) {
+    const g = groups.find((x) => x.title === c.group);
+    if (g) g.items.push(c);
+    else groups.push({ title: c.group, icon: c.groupIcon, items: [c] });
+  }
+  return groups;
+}

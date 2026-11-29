@@ -165,28 +165,87 @@ export const post = defineType({
   preview: { select: { title: "title", subtitle: "date", media: "image" } },
 });
 
+const GROUP_ICONS = [
+  { title: "Stethoscope (nursing, clinical)", value: "stethoscope" },
+  { title: "Activity (public health)", value: "activity" },
+  { title: "Brain (neurology, mental health)", value: "brain" },
+  { title: "Ribbon (cancer, immunology)", value: "ribbon" },
+  { title: "Baby (women, children)", value: "baby" },
+  { title: "Heart pulse (cardiometabolic)", value: "heart-pulse" },
+];
+
+/** One conference page at /conferences/<slug>. Every page uses the same template; only this content changes. */
 export const conference = defineType({
   name: "conference",
   title: "Conference",
   type: "document",
+  groups: [
+    { name: "main", title: "Main", default: true },
+    { name: "content", title: "Page content" },
+    { name: "seo", title: "SEO" },
+  ],
   fields: [
-    defineField({ name: "name", type: "string", validation: (r) => r.required() }),
-    defineField({ name: "slug", type: "slug", options: { source: "name" }, validation: (r) => r.required() }),
-    defineField({ name: "city", type: "string" }),
-    defineField({ name: "dates", type: "string" }),
+    defineField({
+      name: "published",
+      title: "Published",
+      type: "boolean",
+      description: "Only published conferences get a page, a card on /conferences and a link in the menu.",
+      initialValue: false,
+      group: "main",
+    }),
+    defineField({ name: "name", type: "string", validation: (r) => r.required(), group: "main" }),
+    defineField({ name: "slug", type: "slug", options: { source: "name" }, validation: (r) => r.required(), group: "main" }),
+    defineField({ name: "shortName", title: "Short name", type: "string", description: "Shown on the hero photo, e.g. \"Nursing Science\".", group: "main" }),
+    defineField({ name: "field", type: "string", description: "Discipline label, e.g. \"Neurology\".", group: "main" }),
+    defineField({ name: "group", title: "Field group", type: "string", description: "Breadcrumb and grouping, e.g. \"Brain & Mind\".", group: "main" }),
+    defineField({ name: "groupIcon", title: "Group icon", type: "string", options: { list: GROUP_ICONS }, group: "main" }),
+    defineField({ name: "tagline", type: "string", group: "main" }),
+    defineField({ name: "dates", type: "string", description: "Leave empty until confirmed: the page shows \"To be announced\".", group: "main" }),
+    defineField({ name: "city", type: "string", description: "Leave empty until confirmed.", group: "main" }),
+    defineField({ name: "format", type: "string", initialValue: "Hybrid: in person and online", group: "main" }),
     defineField({
       name: "status",
       type: "string",
-      options: { list: ["Flagship", "Upcoming", "Coming soon"] },
-      initialValue: "Upcoming",
+      options: { list: [{ title: "Upcoming", value: "upcoming" }, { title: "Concluded", value: "concluded" }] },
+      initialValue: "upcoming",
+      group: "main",
     }),
-    defineField({ name: "summary", type: "text", rows: 3 }),
-    ...imageFields("image", "Image"),
-    defineField({ name: "href", title: "Link", type: "string" }),
-    orderField,
+    ...imageFields("image", "Hero image").map((f) => ({ ...f, group: "main" })),
+    defineField({ name: "about", type: "text", rows: 6, group: "content" }),
+    defineField({ name: "whyAttend", title: "Why attend", type: "array", of: [{ type: "string" }], group: "content" }),
+    defineField({ name: "whoShouldAttend", title: "Who should attend", type: "array", of: [{ type: "string" }], group: "content" }),
+    defineField({
+      name: "sessions",
+      title: "Scientific sessions",
+      type: "array",
+      group: "content",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "session",
+          fields: [defineField({ name: "title", type: "string" }), defineField({ name: "text", type: "text", rows: 2 })],
+          preview: { select: { title: "title", subtitle: "text" } },
+        }),
+      ],
+    }),
+    defineField({
+      name: "seo",
+      title: "SEO",
+      type: "object",
+      group: "seo",
+      fields: [
+        defineField({ name: "title", type: "string" }),
+        defineField({ name: "description", type: "text", rows: 3 }),
+        defineField({ name: "keywords", type: "array", of: [{ type: "string" }] }),
+      ],
+    }),
+    { ...orderField, group: "main" },
   ],
   orderings: ordered,
-  preview: { select: { title: "name", subtitle: "city", media: "image" } },
+  preview: {
+    select: { title: "name", field: "field", published: "published", media: "image" },
+    prepare: ({ title, field, published, media }) => ({ title, subtitle: `${field ?? ""}${published ? " · Published" : " · Draft"}`, media }),
+  },
 });
 
 export const highlight = defineType({

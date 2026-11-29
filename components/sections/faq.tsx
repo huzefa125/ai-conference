@@ -5,14 +5,16 @@ import Link from "next/link";
 import { clsx } from "clsx";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { useContent } from "@/components/providers/content-provider";
-import ScrollFaqAccordion from "@/components/ui/scroll-faq-accordion";
+import ScrollFaqAccordion, { type FaqItem } from "@/components/ui/scroll-faq-accordion";
 
 /**
  * FAQ in the chat style of ScrollFaqAccordion: question pills, answers open as cobalt bubbles while you scroll.
- * A contact prompt sits underneath for anything not covered. Used on the home and contact pages.
+ * A contact prompt sits underneath for anything not covered. Used on the home, contact and conference pages.
+ * Pass `items` to show a different set of questions (the conference pages do); otherwise the site FAQs.
  */
-export default function Faq({ id = "faq", className = "" }: { id?: string; className?: string }) {
-  const { faqs: FAQS } = useContent();
+export default function Faq({ id = "faq", className = "", items }: { id?: string; className?: string; items?: FaqItem[] }) {
+  const { faqs: siteFaqs } = useContent();
+  const FAQS = items ?? siteFaqs;
   return (
     <section id={id} className={clsx("w-full py-12 md:py-16", className)}>
       <div className="container mx-auto px-4">

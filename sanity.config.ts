@@ -10,6 +10,7 @@ const SINGLETON_TITLES: Record<(typeof SINGLETONS)[number], string> = {
   siteSettings: "Site settings",
   aboutPage: "About page",
   contactPage: "Contact page",
+  conferenceSettings: "Conference settings",
 };
 
 // Sidebar: the three one-off pages first, then every list.

@@ -4,7 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu, Sparkles, ChevronRight, MapPin } from "lucide-react";
+import { Activity, ArrowRight, Baby, Brain, ChevronDown, ChevronRight, HeartPulse, MapPin, Menu, Ribbon, Stethoscope, type LucideIcon } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,7 +19,16 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { useContent } from "@/components/providers/content-provider";
-import { PUBLISHED_CONFERENCES } from "@/lib/data/conference-pages";
+import { groupConferences, groupId, type GroupIcon } from "@/lib/data/conference-pages";
+
+const GROUP_ICONS: Record<GroupIcon, LucideIcon> = {
+  stethoscope: Stethoscope,
+  activity: Activity,
+  brain: Brain,
+  ribbon: Ribbon,
+  baby: Baby,
+  "heart-pulse": HeartPulse,
+};
 import { cn } from "@/lib/utils";
 
 export interface NavItem {
@@ -70,8 +79,11 @@ export function Navbar({
 }: NavbarProps) {
   const pathname = usePathname() ?? "/";
   const [mobileOpen, setMobileOpen] = React.useState(false);
-  const { conferences: CONFERENCES, posts } = useContent();
-  const FLAGSHIP = CONFERENCES[0];
+  const { conferences, conferenceSettings, posts } = useContent();
+  // From Sanity: the flagship card (Conference settings) and the published conference pages.
+  const FLAGSHIP = conferenceSettings.flagship;
+  const PUBLISHED_CONFERENCES = conferences.filter((c) => c.published);
+  const GROUPS = groupConferences(PUBLISHED_CONFERENCES);
   const LATEST_POSTS = posts.slice(0, 3);
   const ctaHref = ctaButton.href ?? (ctaButton.onClick ? undefined : "/#tickets");
   const color = (href: string) => (isActive(pathname, href) ? "text-primary" : "text-foreground");
@@ -120,10 +132,11 @@ export function Navbar({
               {/* Conferences dropdown */}
               <NavigationMenuItem>
                 <NavigationMenuTrigger className={cn(topItem, color("/conferences"))}>Conferences</NavigationMenuTrigger>
-                {/* Flagship card + the published conference pages (lib/data/conference-pages.ts PUBLISHED_SLUGS) */}
+                {/* All from Sanity. Flagship card + the field groups (earlier style). Hovering a group opens a
+                    small child menu with that group's conference pages (/conferences/<slug>). */}
                 <NavigationMenuContent>
-                  <ul className="grid gap-3 p-4 md:w-[480px] lg:w-[580px] lg:grid-cols-[.9fr_1fr]">
-                    <li className="row-span-4">
+                  <ul className="grid gap-2 p-4 md:w-[560px] lg:w-[min(960px,calc(100vw-4rem))] lg:grid-cols-[240px_1fr_1fr_1fr]">
+                    <li className="lg:row-span-3">
                       <NavigationMenuLink
                         render={
                           <Link
@@ -133,14 +146,10 @@ export function Navbar({
                         }
                       >
                         <div>
-                          <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-primary/15 px-2.5 py-1 font-mono text-[12px] font-bold uppercase text-primary">
-                            <Sparkles className="h-3 w-3" />
-                            <span>{FLAGSHIP.status}</span>
-                          </div>
                           <h4 className="text-base font-bold leading-snug text-foreground">{FLAGSHIP.name}</h4>
-                          <p className="mt-2 font-mono text-xs leading-relaxed text-muted-foreground">{FLAGSHIP.summary}</p>
+                          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{FLAGSHIP.summary}</p>
                         </div>
-                        <div className="flex items-center justify-between border-t border-border/60 pt-4 font-mono text-[12px] font-semibold text-primary">
+                        <div className="flex items-center justify-between border-t border-border/60 pt-4 text-xs font-semibold text-primary">
                           <span>{FLAGSHIP.dates}</span>
                           <span className="flex items-center gap-1">
                             {FLAGSHIP.city.split(",")[0]} <ChevronRight className="h-3 w-3" />
@@ -148,21 +157,54 @@ export function Navbar({
                         </div>
                       </NavigationMenuLink>
                     </li>
-                    {PUBLISHED_CONFERENCES.map((c) => (
-                      <ListItem key={c.slug} href={`/conferences/${c.slug}`} title={c.name}>
-                        {c.field} · Hybrid conference
-                      </ListItem>
+
+                    {GROUPS.map((g) => (
+                      <li key={g.title} className="group/item relative">
+                        <NavigationMenuLink
+                          className="flex-row items-center justify-between gap-2 rounded-lg p-3 group-hover/item:bg-accent"
+                          render={<Link href={`/conferences#${groupId(g.title)}`} />}
+                        >
+                          <span>
+                            <span className="block text-sm font-semibold leading-snug text-foreground">{g.title}</span>
+                            <span className="mt-1 block text-xs leading-snug text-muted-foreground">
+                              {g.items.length} {g.items.length === 1 ? "conference" : "conferences"}
+                            </span>
+                          </span>
+                          <ChevronRight aria-hidden className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                        </NavigationMenuLink>
+
+                        {/* Child menu: opens on hover / keyboard focus, just below the group.
+                            Padding (not margin) bridges the gap so the hover path is unbroken. */}
+                        <div className="invisible absolute left-3 top-full z-50 pt-1 opacity-0 transition-opacity duration-150 group-focus-within/item:visible group-focus-within/item:opacity-100 group-hover/item:visible group-hover/item:opacity-100">
+                          <ul className="w-[320px] rounded-xl border border-border bg-popover p-2 shadow-lg">
+                            {g.items.map((c) => (
+                              <li key={c.slug}>
+                                <NavigationMenuLink
+                                  className={cn(
+                                    "rounded-lg px-3 py-2.5 text-sm font-medium leading-snug text-foreground",
+                                    pathname === `/conferences/${c.slug}` && "bg-accent text-primary",
+                                  )}
+                                  render={<Link href={`/conferences/${c.slug}`} />}
+                                >
+                                  {c.name}
+                                </NavigationMenuLink>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </li>
                     ))}
-                    <li>
+
+                    <li className="lg:col-span-3">
                       <NavigationMenuLink
                         render={
                           <Link
                             href="/conferences"
-                            className="flex flex-row items-center gap-1.5 rounded-lg p-3 font-mono text-xs font-bold text-primary hover:bg-accent"
+                            className="flex flex-row items-center gap-1.5 rounded-lg p-3 text-sm font-semibold text-primary hover:bg-accent"
                           />
                         }
                       >
-                        All conferences <ArrowRight className="h-3.5 w-3.5 text-tertiary-strong" />
+                        All {PUBLISHED_CONFERENCES.length} conferences <ArrowRight className="h-3.5 w-3.5 text-tertiary-strong" />
                       </NavigationMenuLink>
                     </li>
                   </ul>
@@ -182,7 +224,7 @@ export function Navbar({
                     <li className="mt-1 border-t border-border/60 pt-1">
                       <NavigationMenuLink
                         render={
-                          <Link href="/blog" className="flex flex-row items-center gap-1.5 rounded-lg p-3 font-mono text-xs font-bold text-primary hover:bg-accent" />
+                          <Link href="/blog" className="flex flex-row items-center gap-1.5 rounded-lg p-3 text-sm font-semibold text-primary hover:bg-accent" />
                         }
                       >
                         All posts <ArrowRight className="h-3.5 w-3.5 text-tertiary-strong" />
@@ -249,23 +291,44 @@ export function Navbar({
                   <MobileLink href="/about" label="About" active={isActive(pathname, "/about")} onClick={close} />
 
                   <MobileGroup label="Conferences" href="/conferences" active={isActive(pathname, "/conferences")} onClick={close}>
-                    {[
-                      { key: FLAGSHIP.slug, href: FLAGSHIP.href, name: FLAGSHIP.name, sub: `${FLAGSHIP.city} · ${FLAGSHIP.dates}` },
-                      ...PUBLISHED_CONFERENCES.map((c) => ({ key: c.slug, href: `/conferences/${c.slug}`, name: c.name, sub: `${c.field} · Hybrid conference` })),
-                    ].map((c) => (
-                      <Link
-                        key={c.key}
-                        href={c.href}
-                        onClick={close}
-                        className="flex items-start gap-2 rounded-lg px-3 py-2 text-sm text-foreground hover:bg-secondary"
-                      >
-                        <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-tertiary-strong" />
-                        <span>
-                          {c.name}
-                          <span className="block text-xs text-muted-foreground">{c.sub}</span>
+                    <Link
+                      href={FLAGSHIP.href}
+                      onClick={close}
+                      className="flex items-start gap-2 rounded-lg px-3 py-2 text-sm text-foreground hover:bg-secondary"
+                    >
+                      <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-tertiary-strong" />
+                      <span>
+                        {FLAGSHIP.name}
+                        <span className="block text-xs text-muted-foreground">
+                          {FLAGSHIP.city} · {FLAGSHIP.dates}
                         </span>
-                      </Link>
-                    ))}
+                      </span>
+                    </Link>
+                    {GROUPS.map((g) => {
+                      const GIcon = GROUP_ICONS[g.icon] ?? Stethoscope;
+                      return (
+                        <details key={g.title} className="group">
+                          <summary className="flex cursor-pointer list-none items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-foreground hover:bg-secondary [&::-webkit-details-marker]:hidden">
+                            <GIcon className="h-3.5 w-3.5 shrink-0 text-primary" />
+                            {g.title}
+                            <span className="text-xs text-muted-foreground">{g.items.length}</span>
+                            <ChevronDown className="ml-auto h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" />
+                          </summary>
+                          <div className="mb-1 ml-5 border-l border-border pl-2">
+                            {g.items.map((c) => (
+                              <Link
+                                key={c.slug}
+                                href={`/conferences/${c.slug}`}
+                                onClick={close}
+                                className="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:bg-secondary hover:text-primary"
+                              >
+                                {c.shortName || c.field}
+                              </Link>
+                            ))}
+                          </div>
+                        </details>
+                      );
+                    })}
                   </MobileGroup>
 
                   <MobileGroup label="Blog" href="/blog" active={isActive(pathname, "/blog")} onClick={close}>
@@ -325,8 +388,8 @@ function ListItem({ title, children, href, ...props }: React.ComponentPropsWitho
           />
         }
       >
-        <div className="text-xs font-mono font-bold leading-snug text-foreground">{title}</div>
-        <p className="line-clamp-2 text-xs font-mono leading-snug text-muted-foreground mt-1.5">{children}</p>
+        <div className="text-sm font-semibold leading-snug text-foreground">{title}</div>
+        <p className="mt-1 line-clamp-2 text-xs leading-snug text-muted-foreground">{children}</p>
       </NavigationMenuLink>
     </li>
   );
