@@ -1,16 +1,21 @@
 "use client";
 
-import { createContext, useContext, type ReactNode } from "react";
-import { LOCAL_CONTENT, type SiteContent } from "@/lib/content-local";
+import { createContext, useContext, useMemo, type ReactNode } from "react";
+import type { SiteContent } from "@/lib/content-local";
 
-// Defaults to the local content, so components still render outside the provider.
-const ContentContext = createContext<SiteContent>(LOCAL_CONTENT);
+const ContentContext = createContext<Partial<SiteContent>>({});
 
-export function ContentProvider({ value, children }: { value: SiteContent; children: ReactNode }) {
-  return <ContentContext.Provider value={value}>{children}</ContentContext.Provider>;
+/** Nested providers add to the outer one: the layout gives every page the shared content, pages add their own. */
+export function ContentProvider({ value, children }: { value: Partial<SiteContent>; children: ReactNode }) {
+  const outer = useContext(ContentContext);
+  const merged = useMemo(() => ({ ...outer, ...value }), [outer, value]);
+  return <ContentContext.Provider value={merged}>{children}</ContentContext.Provider>;
 }
 
-/** Site content (from Sanity when configured, otherwise local) for client components. */
+/**
+ * Site content for client components. A page only carries the parts listed in lib/content-client.ts:
+ * when a section is added to another page, add its content there (a missing part fails the build).
+ */
 export function useContent() {
-  return useContext(ContentContext);
+  return useContext(ContentContext) as SiteContent;
 }

@@ -22,6 +22,8 @@ function NavigationMenuList({ className, ...props }: React.ComponentProps<typeof
   return (
     <NavigationMenuPrimitive.List
       data-slot="navigation-menu-list"
+      // A plain list may not carry aria-orientation, which the primitive adds.
+      aria-orientation={undefined}
       className={cn('group flex flex-1 list-none items-center justify-center gap-1', className)}
       {...props}
     />

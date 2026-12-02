@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SmartImage } from "@/components/ui/smart-image";
 import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import { formatDate, type BlogPost } from "@/lib/data/blog";
 
@@ -10,12 +11,12 @@ export default function BlogCard({ post }: { post: BlogPost }) {
       className="group flex h-full flex-col overflow-hidden border border-border bg-card shadow-[var(--shadow-subtle)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[var(--shadow-hover)] rounded-2xl"
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <SmartImage
           src={post.image}
           alt=""
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <span className="absolute left-3 top-3 bg-card/95 px-2.5 py-1 font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">
           {post.category}

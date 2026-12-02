@@ -1,5 +1,6 @@
 import { LinkedinLogoIcon, UsersThreeIcon } from "@phosphor-icons/react/ssr";
 import { Marquee } from "@/components/ui/marquee";
+import { SmartImage } from "@/components/ui/smart-image";
 
 export interface TeamMember {
   name: string;
@@ -51,12 +52,12 @@ export default function Team({
                 className="group w-60 shrink-0 border border-border bg-card p-2.5 shadow-[var(--shadow-subtle)] transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[var(--shadow-hover)] sm:w-64 rounded-2xl"
               >
                 <div className="relative aspect-[4/5] overflow-hidden bg-muted">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <SmartImage
                     src={m.photo}
                     alt={m.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover grayscale transition duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                    fill
+                    sizes="256px"
+                    className="object-cover grayscale transition duration-500 group-hover:scale-105 group-hover:grayscale-0"
                   />
                   <span className="absolute left-2 top-2 bg-card px-2 py-0.5 font-mono text-[12px] font-bold tracking-widest text-tertiary-strong">
                     No. {String(i + 1).padStart(2, "0")}

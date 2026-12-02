@@ -3,6 +3,7 @@
 import * as React from "react";
 import { clsx } from "clsx";
 import { motion } from "framer-motion";
+import { SmartImage } from "@/components/ui/smart-image";
 import { type StickyFeature } from "@/lib/data/sticky-cards";
 import { useContent } from "@/components/providers/content-provider";
 
@@ -58,11 +59,12 @@ export function StickyFeatureSection({
                 <p className="mt-4 text-base leading-relaxed text-foreground">{f.description}</p>
               </div>
               <div className={clsx(i % 2 === 1 && "order-first")}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <SmartImage
                   src={f.imageUrl}
                   alt={f.title}
-                  loading="lazy"
+                  width={800}
+                  height={600}
+                  sizes="(min-width: 768px) 40vw, 1px"
                   className="aspect-[4/3] w-full border border-border object-cover shadow-lg"
                 />
               </div>
@@ -78,11 +80,10 @@ export function StickyFeatureSection({
               className="sticky relative isolate mb-5 flex min-h-[21rem] flex-col justify-end overflow-hidden border border-border bg-foreground shadow-[var(--shadow-subtle)]"
               style={{ top: `calc(4.5rem + ${i * 12}px)` }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={f.imageUrl} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+              <SmartImage src={f.imageUrl} alt="" fill sizes="(min-width: 768px) 1px, 100vw" className="-z-20 object-cover" />
               <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-foreground via-foreground/75 to-foreground/10" />
               <div className="p-5">
-                <span className="font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary">{f.eyebrow}</span>
+                <span className="font-mono text-[12px] font-semibold uppercase tracking-widest text-white">{f.eyebrow}</span>
                 <h3 className="mt-2 text-xl font-bold leading-tight text-white">{f.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-white/85">{f.description}</p>
               </div>

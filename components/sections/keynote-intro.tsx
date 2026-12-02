@@ -113,7 +113,7 @@ export default function KeynoteIntro({ id = "overview" }: { id?: string }) {
                         {/* The gif has a wide white margin around the blob; zooming 1.6x crops it so the blob fills the circle. */}
                         <span className="inline-block h-[1.3em] w-[1.3em] overflow-hidden rounded-full bg-[var(--atlas-navy)]">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src="/bloub-default-cycle.gif" alt="" className="h-full w-full scale-[1.6] object-cover" />
+                          <img src="/bloub-default-cycle.webp" alt="" width={128} height={128} loading="lazy" className="h-full w-full scale-[1.6] object-cover" />
                         </span>
                       </span>
                       {w.slice(PILL_WORD.length)}

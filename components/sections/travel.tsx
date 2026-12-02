@@ -106,7 +106,7 @@ function BoardingPass({ reduce }: { reduce: boolean }) {
         <div className="relative">
           <div className="flex items-center justify-between font-mono text-[12px] font-semibold uppercase tracking-[0.2em]">
             <span className="text-white/70">Atlas Global 2026</span>
-            <span className="inline-flex items-center gap-2 text-tertiary-strong">
+            <span className="inline-flex items-center gap-2 text-white">
               <AirplaneTiltIcon weight="fill" size={14} /> Boarding pass
             </span>
           </div>
@@ -128,7 +128,7 @@ function BoardingPass({ reduce }: { reduce: boolean }) {
           <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/15 pt-6 sm:grid-cols-4">
             {FIELDS.map((f) => (
               <div key={f.label}>
-                <dt className="font-mono text-[12px] font-semibold uppercase tracking-[0.2em] text-white/50">{f.label}</dt>
+                <dt className="font-mono text-[12px] font-semibold uppercase tracking-[0.2em] text-white/70">{f.label}</dt>
                 <dd className="mt-1 font-heading text-base font-bold sm:text-lg">{f.value}</dd>
               </div>
             ))}
@@ -147,9 +147,9 @@ function BoardingPass({ reduce }: { reduce: boolean }) {
       {/* Tear-off stub: leans away on hover like it's about to be torn */}
       <div className="flex origin-top-left flex-col justify-between gap-6 bg-primary p-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:translate-x-2 md:group-hover:rotate-[2deg] sm:p-7">
         <div>
-          <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.2em] text-white/70">Admit one</p>
+          <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.2em] text-white">Admit one</p>
           <p className="mt-2 font-heading text-4xl font-extrabold leading-none">HYD</p>
-          <p className="mt-2 text-sm text-white/80">Seat: your pick of five tracks</p>
+          <p className="mt-2 text-sm text-white">Seat: your pick of five tracks</p>
         </div>
         <div>
           <Barcode seed="ATLASGLOBAL2026HYD" />
@@ -222,7 +222,7 @@ function Route({ reduce }: { reduce: boolean }) {
               <div
                 className={clsx(
                   "transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:mt-8",
-                  on ? "translate-y-0 opacity-100" : "translate-y-3 opacity-40",
+                  on ? "translate-y-0" : "translate-y-3",
                 )}
               >
                 <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.2em] text-tertiary-ink">

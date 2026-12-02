@@ -49,6 +49,7 @@ export function Marquee({
         <div
           key={i}
           aria-hidden={i > 0}
+          inert={i > 0} // links in the copies must not be reachable by keyboard
           className={cn(
             "mq-track flex shrink-0 justify-around [gap:var(--gap)]",
             vertical ? "mq-v flex-col" : "flex-row",

@@ -3,6 +3,7 @@
 import * as React from "react";
 import { clsx } from "clsx";
 import { motion } from "framer-motion";
+import { SmartImage } from "@/components/ui/smart-image";
 import { UserIcon } from "@phosphor-icons/react";
 import { type Speaker } from "@/lib/data/speakers";
 import { useContent } from "@/components/providers/content-provider";
@@ -65,11 +66,12 @@ function SpeakerCard({ speaker: s, index }: { speaker: Speaker; index: number })
       {/* Photo */}
       <div className="relative aspect-[4/5] overflow-hidden bg-muted">
         {s.photo ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <SmartImage
             src={s.photo}
             alt={s.name}
-            className="h-full w-full object-cover grayscale transition duration-500 group-hover:scale-105 group-hover:grayscale-0 group-focus-visible:scale-105 group-focus-visible:grayscale-0"
+            fill
+            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 72vw"
+            className="object-cover grayscale transition duration-500 group-hover:scale-105 group-hover:grayscale-0 group-focus-visible:scale-105 group-focus-visible:grayscale-0"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center text-muted-foreground/40">

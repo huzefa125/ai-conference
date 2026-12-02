@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRightIcon, GlobeIcon, InstagramLogoIcon, LinkedinLogoIcon, XLogoIcon, YoutubeLogoIcon } from "@phosphor-icons/react/ssr";
+import { pageMeta } from "@/lib/seo";
 import PageShell from "@/components/layout/page-shell";
 import ContactForm from "@/components/sections/contact-form";
 import ContactGlobe from "@/components/sections/contact-globe";
 import Faq from "@/components/sections/faq";
 import { getContent } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contact | Atlas Global 2026",
   description: "Questions about tickets, speaking, sponsorship or group bookings? Get in touch with the Atlas Global team.",
-};
+  path: "/contact",
+});
 
 const SOCIAL_ICONS = { LinkedIn: LinkedinLogoIcon, X: XLogoIcon, YouTube: YoutubeLogoIcon, Instagram: InstagramLogoIcon } as const;
 

@@ -1,8 +1,10 @@
 "use client";
 
 import * as React from "react";
-import createGlobe, { type Arc, type Marker } from "cobe";
+import type { Arc, Marker } from "cobe";
 import { useReducedMotion } from "motion/react";
+
+type CreateGlobe = typeof import("cobe").default;
 
 /*
  * A dotted WebGL globe (cobe) centred on Hyderabad, with arcs flying in from cities researchers travel from.
@@ -56,6 +58,23 @@ export default function ContactGlobe({ className }: { className?: string }) {
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
     if (!wrap || !canvas) return;
+
+    // The globe is below the fold, so its library loads only when the visitor scrolls near it.
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near.disconnect();
+        import("cobe").then(({ default: createGlobe }) => {
+          if (!cancelled) stop = run(createGlobe, wrap, canvas);
+        });
+      },
+      { rootMargin: "200px" },
+    );
+    near.observe(wrap);
+
+    function run(createGlobe: CreateGlobe, wrap: HTMLDivElement, canvas: HTMLCanvasElement) {
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let size = wrap.clientWidth;
@@ -135,6 +154,13 @@ export default function ContactGlobe({ className }: { className?: string }) {
       resizer.disconnect();
       watcher.disconnect();
       globe.destroy();
+    };
+    }
+
+    return () => {
+      cancelled = true;
+      near.disconnect();
+      stop?.();
     };
   }, [reduce]);
 

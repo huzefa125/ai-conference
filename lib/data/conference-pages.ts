@@ -938,7 +938,8 @@ export const getPublishedConference = (slug: string) =>
  * Groups of conferences by area (breadcrumbs, badge icon). Colours are not per group: every conference
  * page uses the three site colours.
  */
-export type GroupIcon = "stethoscope" | "activity" | "brain" | "ribbon" | "baby" | "heart-pulse";
+import type { GroupIcon } from "./conference-groups";
+export type { GroupIcon };
 
 export const CONFERENCE_GROUPS: { title: string; icon: GroupIcon; slugs: string[] }[] = [
   {
@@ -1008,16 +1009,4 @@ export const LOCAL_CONFERENCES: Conference[] = CONFERENCE_PAGES.map((c, i) => {
   return { ...c, published: PUBLISHED_SLUGS.includes(c.slug), group: g.title, groupIcon: g.icon, order: (i + 1) * 10 };
 });
 
-/** Anchor id for a field group on /conferences, e.g. "Brain & Mind" -> "brain-mind". */
-export const groupId = (title: string) => title.toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-
-/** Published conferences grouped by their field group, keeping the order of first appearance. */
-export function groupConferences<T extends { group: string; groupIcon: GroupIcon }>(list: T[]) {
-  const groups: { title: string; icon: GroupIcon; items: T[] }[] = [];
-  for (const c of list) {
-    const g = groups.find((x) => x.title === c.group);
-    if (g) g.items.push(c);
-    else groups.push({ title: c.group, icon: c.groupIcon, items: [c] });
-  }
-  return groups;
-}
+export { groupId, groupConferences } from "./conference-groups";

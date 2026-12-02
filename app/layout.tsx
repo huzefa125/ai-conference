@@ -3,7 +3,10 @@ import { IBM_Plex_Sans, IBM_Plex_Mono, Plus_Jakarta_Sans, Source_Serif_4 } from 
 import localFont from "next/font/local";
 import "./globals.css";
 import { getContent } from "@/lib/content";
+import { sharedClientContent } from "@/lib/content-client";
 import { ContentProvider } from "@/components/providers/content-provider";
+import { JsonLd } from "@/components/seo/json-ld";
+import { ORGANIZATION_ID, SITE_NAME, SITE_URL, absoluteUrl, pageMeta } from "@/lib/seo";
 
 // The whole site is static: every page is generated at build time, and the build fails
 // if anything would need to render per request.
@@ -14,6 +17,7 @@ const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
   variable: "--font-plex-sans",
   display: "swap",
+  preload: false, // only the heading font is preloaded
   weight: ["400", "500", "600", "700"],
 });
 
@@ -29,6 +33,7 @@ const mono = IBM_Plex_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
+  preload: false,
   weight: ["400", "500", "600", "700"],
 });
 
@@ -54,6 +59,7 @@ const serif = Source_Serif_4({
   subsets: ["latin"],
   variable: "--font-source-serif",
   display: "swap",
+  preload: false,
   weight: ["400", "600", "700"],
   style: ["normal", "italic"],
 });
@@ -67,12 +73,19 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Atlas Global Summit 2026 | Medical & Health Sciences Conference, Hyderabad",
-  description:
-    "Join 1,000+ clinicians, nurses, midwives, public-health professionals and biomedical researchers at Atlas Global 2026: three days of talks, workshops and poster sessions across five tracks. Live in Hyderabad, India and streaming worldwide.",
+  metadataBase: new URL(SITE_URL),
+  ...pageMeta({
+    title: "Atlas Global Summit 2026 | Medical & Health Sciences, Hyderabad",
+    description:
+      "Three days of talks, workshops and poster sessions for clinicians, nurses, midwives and researchers. 18–20 November 2026, Hyderabad and online.",
+    path: "/",
+  }),
+  applicationName: SITE_NAME,
+  // Pages set their own canonical address; without this, unknown pages would inherit the home page's.
+  alternates: undefined,
   icons: {
-    icon: "/atlas-logo.png",
-    apple: "/atlas-logo.png",
+    icon: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+    apple: "/apple-icon.png",
   },
 };
 
@@ -87,7 +100,16 @@ export default async function RootLayout({
     // React loads. It only covers this element's own attributes, not the page inside it.
     <html lang="en" suppressHydrationWarning className={`${plexSans.variable} ${jakarta.variable} ${mono.variable} ${display.variable} ${serif.variable} scroll-smooth`}>
       <body className="min-h-screen bg-[#FFFFFF] text-[#0a0f1c] antialiased font-sans selection:bg-[#0052ff] selection:text-[#FFFFFF]">
-        <ContentProvider value={content}>{children}</ContentProvider>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              { "@type": "Organization", "@id": ORGANIZATION_ID, name: SITE_NAME, url: SITE_URL, logo: absoluteUrl("/icon-512.png") },
+              { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL, inLanguage: "en", publisher: { "@id": ORGANIZATION_ID } },
+            ],
+          }}
+        />
+        <ContentProvider value={sharedClientContent(content)}>{children}</ContentProvider>
       </body>
     </html>
   );

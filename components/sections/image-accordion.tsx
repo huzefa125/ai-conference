@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { clsx } from "clsx";
+import { SmartImage } from "@/components/ui/smart-image";
 
 export interface AccordionItem {
   id: string;
@@ -68,8 +69,7 @@ export default function TailwindImageAccordion({
               {item.description}
             </span>
           </a>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={item.url} alt={item.title} loading="lazy" className="h-72 w-full object-cover md:h-[26rem]" />
+          <SmartImage src={item.url} alt="" width={1000} height={667} sizes="(min-width: 768px) 50vw, 80vw" className="h-72 w-full object-cover md:h-[26rem]" />
         </article>
       ))}
     </div>

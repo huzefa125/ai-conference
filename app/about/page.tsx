@@ -4,6 +4,8 @@ import {
   ArrowRightIcon,
   MapPinIcon,
 } from "@phosphor-icons/react/ssr";
+import { SmartImage } from "@/components/ui/smart-image";
+import { pageMeta } from "@/lib/seo";
 import PageShell from "@/components/layout/page-shell";
 import AboutHero from "@/components/sections/about-hero";
 import CoreValues from "@/components/sections/core-values";
@@ -14,10 +16,11 @@ import { getContent } from "@/lib/content";
 import { iconFor } from "@/lib/icons";
 
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "About | Atlas Global 2026",
   description: "Why we run Atlas Global, what we stand for and how the programme is built.",
-};
+  path: "/about",
+});
 
 // Sections hidden for now. Nothing is deleted: set back to `true` to show it again.
 const SHOW = {
@@ -72,12 +75,10 @@ export default async function AboutPage() {
 
             <div className="relative mx-auto w-full max-w-md pb-12 lg:max-w-none">
               <div className="relative aspect-[4/5] w-[78%] overflow-hidden border border-border bg-muted shadow-[var(--shadow-subtle)]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={story.image} alt="Atlas Global audience" className="absolute inset-0 h-full w-full object-cover" />
+                <SmartImage src={story.image} alt="Atlas Global audience" fill sizes="(min-width: 1024px) 30vw, 78vw" className="object-cover" />
               </div>
               <div className="absolute bottom-0 right-0 aspect-square w-[52%] overflow-hidden border-4 border-background bg-muted shadow-[var(--shadow-hover)]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={story.image2} alt="Workshop session" className="absolute inset-0 h-full w-full object-cover" />
+                <SmartImage src={story.image2} alt="Workshop session" fill sizes="(min-width: 1024px) 20vw, 52vw" className="object-cover" />
               </div>
             </div>
           </div>
@@ -150,8 +151,7 @@ export default async function AboutPage() {
           <div className="mx-auto grid max-w-6xl items-stretch gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
             {/* Photo with caption */}
             <figure className="relative min-h-[22rem] overflow-hidden border border-border bg-secondary shadow-[var(--shadow-subtle)] lg:min-h-full">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={city.image} alt="Charminar, Hyderabad" className="absolute inset-0 h-full w-full object-cover" />
+              <SmartImage src={city.image} alt="Charminar, Hyderabad" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
               <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-foreground/85 to-transparent" />
               <figcaption className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
                 <span className="inline-flex items-center gap-1.5 bg-primary px-2.5 py-1 font-mono text-[12px] font-semibold uppercase tracking-widest">

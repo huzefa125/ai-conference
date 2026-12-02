@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { SmartImage } from "@/components/ui/smart-image";
 import { clsx } from "clsx";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
@@ -53,8 +54,9 @@ function Strip({
                   big ? "h-24 w-56 px-6 sm:h-32 sm:w-80 sm:px-8" : "h-16 w-36 px-4 sm:h-20 sm:w-44"
                 )}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={s.logo} alt={s.name} className="max-h-[75%] max-w-full object-contain" />
+                <span className="relative block h-[75%] w-full">
+                  <SmartImage src={s.logo} alt={s.name} fill sizes={big ? "320px" : "176px"} className="object-contain" />
+                </span>
               </span>
             ) : (
               <>

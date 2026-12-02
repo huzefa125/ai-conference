@@ -4,6 +4,7 @@ import * as React from "react";
 import { useReducedMotion } from "motion/react";
 import { Activity, HeartHandshake, Microscope, MonitorSmartphone, Stethoscope, Users, type LucideIcon } from "lucide-react";
 import { AnimatedBeam } from "@/components/ui/animated-beam";
+import { SmartImage } from "@/components/ui/smart-image";
 
 // The five tracks, in the same order as the tracks section.
 const FIELDS: { label: string; icon: LucideIcon }[] = [
@@ -98,8 +99,7 @@ export default function FieldsBeam({ id = "fields" }: { id?: string }) {
               ref={hubRef}
               className="grid size-20 place-items-center rounded-full border-2 border-primary bg-card p-3 sm:size-28 sm:p-4"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/atlas-logo.png" alt="Atlas Global" className="h-full w-full object-contain" />
+              <SmartImage src="/atlas-logo.png" alt="Atlas Global" width={128} height={72} className="h-full w-full object-contain" />
             </div>
             <span className="font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink sm:text-xs">
               Atlas Global 2026

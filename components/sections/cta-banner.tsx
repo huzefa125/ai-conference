@@ -30,12 +30,12 @@ export default function CtaBanner({
           {/* Centred: eyebrow, heading, text, then buttons, as one balanced block */}
           <div className="mx-auto flex max-w-3xl flex-col items-center">
             <div>
-              <p className="flex items-center justify-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-white/80">
+              <p className="flex items-center justify-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-white">
                 <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-white" />
                 {eyebrow}
               </p>
               <h2 className="mt-4 text-balance text-[1.75rem] font-semibold leading-[1.15] tracking-tight sm:text-4xl md:text-[2.6rem]">{title}</h2>
-              <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">{text}</p>
+              <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white sm:text-lg">{text}</p>
             </div>
 
             <div className="mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">

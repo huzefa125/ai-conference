@@ -16,6 +16,9 @@ import {
   Stethoscope,
   type LucideIcon,
 } from "lucide-react";
+import { SmartImage } from "@/components/ui/smart-image";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
 import PageShell from "@/components/layout/page-shell";
 import Tone from "@/components/layout/tone";
 import CtaBanner from "@/components/sections/cta-banner";
@@ -47,7 +50,7 @@ export async function generateMetadata(props: PageProps<"/conferences/[slug]">):
   const { slug } = await props.params;
   const c = (await publishedConferences()).find((x) => x.slug === slug);
   if (!c) return { title: `Conference not found | ${ORGANIZER}` };
-  return { title: c.seo.title, description: c.seo.description, keywords: c.seo.keywords };
+  return pageMeta({ title: c.seo.title, description: c.seo.description, keywords: c.seo.keywords, path: `/conferences/${slug}`, image: c.image || undefined });
 }
 
 import { DISPLAY_FONT } from "@/components/ui/display-font";
@@ -88,6 +91,7 @@ async function ConferenceContent({ params }: { params: PageProps<"/conferences/[
       <Hero c={c} group={c.group} icon={ICONS[c.groupIcon] ?? Stethoscope} concluded={concluded} />
       <ConferenceBody c={c} concluded={concluded} settings={conferenceSettings} all={all} />
       <EventSchema c={c} />
+      <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "Conferences", path: "/conferences" }, { name: c.name, path: `/conferences/${c.slug}` }])} />
     </>
   );
 }
@@ -167,8 +171,7 @@ function Hero({ c, group, icon: Icon, concluded }: { c: Conference; group: strin
           </div>
 
           <figure className="relative h-[60vw] max-h-[460px] overflow-hidden rounded-3xl bg-[var(--atlas-navy)] lg:h-[460px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={c.image} alt="Delegates at an Atlas conference session" className="absolute inset-0 h-full w-full object-cover" />
+            <SmartImage src={c.image} alt="Delegates at an Atlas conference session" fill preload fetchPriority="high" sizes="(min-width: 1024px) 43vw, 100vw" className="object-cover" />
             <div aria-hidden className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/60 to-transparent" />
             <figcaption className="absolute inset-x-5 bottom-5 flex items-center justify-between font-mono text-[12px] uppercase tracking-widest text-white">
               <span>{concluded ? "Edition concluded" : "Abstract submissions open"}</span>
@@ -458,5 +461,5 @@ function EventSchema({ c }: { c: Conference }) {
     location: { "@type": "Place", name: c.city, address: c.city },
     organizer: { "@type": "Organization", name: ORGANIZER },
   };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return <JsonLd data={data} />;
 }

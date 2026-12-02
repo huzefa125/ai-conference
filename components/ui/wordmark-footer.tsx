@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { SmartImage } from "@/components/ui/smart-image";
 
 /*
  * Wordmark footer: a short description, link columns that fold on phones, and the brand name set large,
@@ -58,8 +59,7 @@ export function WordmarkFooter({
       <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-6 pb-10 pt-16 max-md:gap-6 max-md:pb-6 max-md:pt-12 md:grid-cols-12 md:px-10">
         <div className="md:col-span-5">
           {logoSrc && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={logoSrc} alt="" className="mb-4 h-12 w-auto object-contain" />
+            <SmartImage src={logoSrc} alt="" width={128} height={72} className="mb-4 h-12 w-auto object-contain" />
           )}
           <span className="block text-[25px] font-bold leading-none tracking-[-0.02em]" style={{ fontFamily: display }}>
             {name}

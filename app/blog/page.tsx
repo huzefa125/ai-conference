@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
+import { SmartImage } from "@/components/ui/smart-image";
+import { pageMeta } from "@/lib/seo";
 import PageShell from "@/components/layout/page-shell";
 import BlogCard from "@/components/sections/blog-card";
 import { formatDate } from "@/lib/data/blog";
 import { getContent } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Blog | Atlas Global 2026",
   description: "Event news, speaker insights and practical tips from the Atlas Global team.",
-};
+  path: "/blog",
+});
 
 export default async function BlogPage() {
   const [featured, ...rest] = (await getContent()).posts;
@@ -34,8 +37,7 @@ export default async function BlogPage() {
             className="group mx-auto mt-12 grid max-w-6xl overflow-hidden border border-border bg-card shadow-[var(--shadow-subtle)] transition-all duration-300 hover:border-primary/40 hover:shadow-[var(--shadow-hover)] lg:grid-cols-2 rounded-2xl"
           >
             <div className="relative aspect-[16/10] overflow-hidden bg-secondary lg:aspect-auto lg:min-h-[22rem]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={featured.image} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <SmartImage src={featured.image} alt="" fill preload fetchPriority="high" sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
             </div>
             <div className="flex flex-col justify-center p-6 sm:p-10">
               <span className="w-fit bg-primary px-2.5 py-1 font-mono text-[12px] font-semibold uppercase tracking-widest text-primary-foreground">

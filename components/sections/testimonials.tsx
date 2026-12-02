@@ -1,6 +1,7 @@
 import { clsx } from "clsx";
 import { Card, CardContent } from "@/components/ui/card";
 import { Marquee } from "@/components/ui/marquee";
+import { SmartImage } from "@/components/ui/smart-image";
 import { type Review } from "@/lib/data/testimonials";
 import { getContent } from "@/lib/content";
 
@@ -15,8 +16,7 @@ const ReviewCard = ({ profile, name, username, body }: Review) => {
       <CardContent className="flex flex-col gap-3 p-0">
         <div className="flex flex-row items-center gap-3">
           {profile ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className="h-10 w-10 rounded-full object-cover" width="40" height="40" alt="" src={profile} />
+            <SmartImage className="h-10 w-10 rounded-full object-cover" width={40} height={40} alt="" src={profile} />
           ) : (
             <span
               aria-hidden

@@ -228,3 +228,43 @@ button, a, input, select, textarea {
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* Hero entrances. Transform only, never opacity: the text counts as painted from the first frame. ------- */
+@keyframes atlas-line { from { transform: translateY(30%); } to { transform: none; } }
+@keyframes atlas-enter { from { transform: translateY(14px); } to { transform: none; } }
+@keyframes atlas-reel { from { transform: none; } to { transform: translateY(var(--reel-end)); } }
+.atlas-line { animation: atlas-line 600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.atlas-enter { animation: atlas-enter 600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.atlas-reel { transform: translateY(var(--reel-end)); animation: atlas-reel 900ms cubic-bezier(0.65, 0, 0.15, 1) both; }
+
+/* Navbar micro-animations ------------------------------------------------------------------------ */
+/* Rows of the mobile menu rise in one after another (delay set inline per row). */
+@keyframes atlas-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.atlas-rise { animation: atlas-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Desktop top links: a thin underline grows from the left on hover / while a dropdown is open. */
+.atlas-underline { position: relative; }
+.atlas-underline::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.3rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.atlas-underline:hover::after,
+.atlas-underline[data-popup-open]::after,
+.atlas-underline[aria-current="page"]::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-rise, .atlas-line, .atlas-enter, .atlas-reel { animation: none; }
+  .atlas-underline::after { transition: none; }
+}

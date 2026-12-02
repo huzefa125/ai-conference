@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import { SmartImage } from "@/components/ui/smart-image";
 import { ArrowRight } from "lucide-react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -55,12 +56,12 @@ const Blog = ({ id = "blog" }: { id?: string }) => {
                 <Card className="rounded-none border-0 bg-transparent p-0 shadow-none">
                   <CardContent className="flex flex-col gap-5 p-0">
                     <div className="relative aspect-video w-full overflow-hidden border border-border bg-secondary sm:aspect-auto sm:h-96">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <SmartImage
                         src={post.image}
-                        alt={post.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover object-center transition-transform duration-500 ease-in-out group-hover:scale-110"
+                        alt=""
+                        fill
+                        sizes={index === 0 ? "(min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"}
+                        className="object-cover object-center transition-transform duration-500 ease-in-out group-hover:scale-110"
                       />
                       <span className="absolute left-3 top-3 bg-card/95 px-2.5 py-1 font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">
                         {post.category}

@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Activity, ArrowRight, ArrowUpRight, Baby, Brain, CalendarDays, HeartPulse, MapPin, Ribbon, Stethoscope, type LucideIcon } from "lucide-react";
+import { SmartImage } from "@/components/ui/smart-image";
+import { pageMeta } from "@/lib/seo";
 import PageShell from "@/components/layout/page-shell";
 import CtaBanner from "@/components/sections/cta-banner";
 import { getContent } from "@/lib/content";
 import { groupConferences, groupId, type GroupIcon } from "@/lib/data/conference-pages";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Conferences | Atlas Conferences & Events",
   description: "Medical and health-sciences conferences from Atlas Conferences & Events: the flagship Atlas Global summit and our hybrid specialty conferences.",
-};
+  path: "/conferences",
+});
 
 const ICONS: Record<GroupIcon, LucideIcon> = {
   stethoscope: Stethoscope,
@@ -52,8 +55,7 @@ export default async function ConferencesPage() {
         <div className="container mx-auto px-4">
           <div className="grid overflow-hidden rounded-3xl border border-border bg-card lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
             <div className="relative aspect-[16/10] bg-secondary lg:aspect-auto lg:min-h-[26rem]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={flagship.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              <SmartImage src={flagship.image} alt="" fill preload fetchPriority="high" sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover" />
             </div>
             <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-12">
               <p className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">{flagship.label}</p>
@@ -100,7 +102,7 @@ export default async function ConferencesPage() {
           </div>
 
           {/* Jump to a field */}
-          <nav aria-label="Fields" className="mt-8 flex flex-wrap gap-2">
+          <nav aria-label="Fields" className="mt-8 hidden flex-wrap gap-2 md:flex">
             {groups.map((g) => {
               const Icon = ICONS[g.icon] ?? Stethoscope;
               return (
@@ -126,7 +128,7 @@ export default async function ConferencesPage() {
                     <GIcon aria-hidden className="h-5 w-5" />
                   </span>
                   {g.title}
-                  <span className="ml-auto font-mono text-[12px] font-semibold uppercase tracking-widest text-muted-foreground">
+                  <span className="ml-auto hidden font-mono text-[12px] font-semibold uppercase tracking-widest text-muted-foreground sm:inline">
                     {g.items.length} {g.items.length === 1 ? "conference" : "conferences"}
                   </span>
                 </h3>
@@ -140,8 +142,7 @@ export default async function ConferencesPage() {
                           className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-200 hover:border-primary"
                         >
                           <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={c.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                            <SmartImage src={c.image} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover" />
                           </div>
                           <div className="flex flex-1 flex-col p-6">
                             <p className="inline-flex items-center gap-2 font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">

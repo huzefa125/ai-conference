@@ -114,7 +114,7 @@ export default function Agenda({
                     transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 36 }}
                   />
                 )}
-                <span className="block text-[12px] font-semibold uppercase tracking-widest opacity-80">
+                <span className="block text-[12px] font-semibold uppercase tracking-widest">
                   {d.label}
                 </span>
                 <span className="block text-sm font-bold sm:text-base">{d.date}</span>

@@ -3,6 +3,9 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeftIcon } from "@phosphor-icons/react/ssr";
+import { SmartImage } from "@/components/ui/smart-image";
+import { JsonLd } from "@/components/seo/json-ld";
+import { ORGANIZATION_ID, absoluteUrl, breadcrumbs, pageMeta } from "@/lib/seo";
 import PageShell from "@/components/layout/page-shell";
 import BlogCard from "@/components/sections/blog-card";
 import { formatDate } from "@/lib/data/blog";
@@ -16,7 +19,13 @@ export async function generateMetadata(props: PageProps<"/blog/[slug]">): Promis
   const { slug } = await props.params;
   const post = await getPost(slug);
   if (!post) return { title: "Post not found | Atlas Global 2026" };
-  return { title: `${post.title} | Atlas Global 2026`, description: post.excerpt };
+  return pageMeta({
+    title: `${post.title} | Atlas Global 2026`,
+    description: post.excerpt,
+    path: `/blog/${slug}`,
+    image: post.image || undefined,
+    article: { publishedTime: post.date, authors: [post.author.name] },
+  });
 }
 
 // The shell (navbar + footer) renders immediately; only the post body waits for the URL slug.
@@ -50,8 +59,22 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
 
   const more = (await getContent()).posts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    ...(post.image ? { image: [absoluteUrl(post.image)] } : {}),
+    author: { "@type": "Organization", name: post.author.name },
+    publisher: { "@id": ORGANIZATION_ID },
+    mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
+  };
+
   return (
     <>
+      <JsonLd data={schema} />
+      <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }])} />
       <article className="w-full py-10 md:py-14">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl">
@@ -72,8 +95,7 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
           </div>
 
           <div className="relative mx-auto mt-10 aspect-[16/8] max-w-5xl overflow-hidden border border-border bg-secondary">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={post.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <SmartImage src={post.image} alt="" fill preload fetchPriority="high" sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" />
           </div>
 
           <div className="mx-auto mt-10 max-w-3xl space-y-6">
