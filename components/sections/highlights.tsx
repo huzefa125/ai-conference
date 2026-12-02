@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { clsx } from "clsx";
-import { motion } from "framer-motion";
+import { m } from "motion/react";
 import { SmartImage } from "@/components/ui/smart-image";
 import { type StickyFeature } from "@/lib/data/sticky-cards";
 import { useContent } from "@/components/providers/content-provider";
@@ -27,7 +27,7 @@ export function StickyFeatureSection({
   return (
     <section id={id} className={clsx("w-full py-12 md:py-16", className)}>
       <div className="container mx-auto px-4">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
@@ -40,7 +40,7 @@ export function StickyFeatureSection({
           <p className="mt-4 text-base leading-relaxed text-balance text-muted-foreground sm:text-lg">
             {subtitle}
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Desktop: split cards that stick and stack as you scroll */}
         <div className="mx-auto hidden w-full max-w-6xl md:block">

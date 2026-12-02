@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { SmartImage } from "@/components/ui/smart-image";
 import { clsx } from "clsx";
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { iconFor } from "@/lib/icons";
 import { useContent } from "@/components/providers/content-provider";
@@ -109,25 +109,25 @@ export default function Sponsors({ id = "sponsors", className = "" }: { id?: str
   return (
     <section id={id} className={clsx("w-full overflow-hidden py-16 md:py-24", className)}>
       <div className="container mx-auto px-4 text-center">
-        <motion.p {...enter()} className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-[0.22em] text-tertiary-ink">
+        <m.p {...enter()} className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-[0.22em] text-tertiary-ink">
           Sponsors &amp; partners
-        </motion.p>
-        <motion.h2 {...enter(0.08)} className="mx-auto mt-4 max-w-3xl text-3xl tracking-tight text-foreground sm:text-4xl md:text-5xl">
+        </m.p>
+        <m.h2 {...enter(0.08)} className="mx-auto mt-4 max-w-3xl text-3xl tracking-tight text-foreground sm:text-4xl md:text-5xl">
           The organisations backing <span className="whitespace-nowrap text-primary">better care</span>
-        </motion.h2>
+        </m.h2>
       </div>
 
-      <motion.div {...enter(0.16)} className="mt-12 space-y-4 md:mt-16 md:space-y-6">
+      <m.div {...enter(0.16)} className="mt-12 space-y-4 md:mt-16 md:space-y-6">
         {headline && <Strip slots={headline.slots} big reduce={reduce} />}
         {partners.length > 0 && <Strip slots={partners} reverse reduce={reduce} />}
-      </motion.div>
+      </m.div>
 
-      <motion.div {...enter(0.24)} className="mt-12 text-center md:mt-16">
+      <m.div {...enter(0.24)} className="mt-12 text-center md:mt-16">
         <Link href="/contact?topic=Sponsorship" className="atlas-btn inline-flex">
           Become a sponsor
           <ArrowRight />
         </Link>
-      </motion.div>
+      </m.div>
     </section>
   );
 }

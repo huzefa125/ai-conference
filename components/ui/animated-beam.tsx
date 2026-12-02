@@ -1,7 +1,7 @@
 "use client";
 
 import { type RefObject, useEffect, useId, useState } from "react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 
 import { cn } from "@/lib/utils";
 
@@ -100,7 +100,7 @@ export function AnimatedBeam({
       <path d={pathD} stroke={pathColor} strokeWidth={pathWidth} strokeOpacity={pathOpacity} strokeLinecap="round" />
       <path d={pathD} strokeWidth={pathWidth} stroke={`url(#${id})`} strokeOpacity="1" strokeLinecap="round" />
       <defs>
-        <motion.linearGradient
+        <m.linearGradient
           className="transform-gpu"
           id={id}
           gradientUnits="userSpaceOnUse"
@@ -112,7 +112,7 @@ export function AnimatedBeam({
           <stop stopColor={gradientStartColor} />
           <stop offset="32.5%" stopColor={gradientStopColor} />
           <stop offset="100%" stopColor={gradientStopColor} stopOpacity="0" />
-        </motion.linearGradient>
+        </m.linearGradient>
       </defs>
     </svg>
   );

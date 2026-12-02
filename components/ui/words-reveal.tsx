@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 
 /**
  * A sentence whose words rise and fade in one after another, once, when it scrolls into view.
@@ -12,7 +12,7 @@ export function WordsReveal({ text, highlight = [], className }: { text: string;
   const marked = new Set(highlight.flatMap((h) => h.split(" ")));
 
   return (
-    <motion.p
+    <m.p
       className={className}
       initial={reduce ? false : "hidden"}
       whileInView="shown"
@@ -20,7 +20,7 @@ export function WordsReveal({ text, highlight = [], className }: { text: string;
       transition={{ staggerChildren: 0.035 }}
     >
       {words.map((w, i) => (
-        <motion.span
+        <m.span
           key={i}
           className={`inline-block ${marked.has(w.replace(/[.,]/g, "")) ? "text-primary" : ""}`}
           variants={{ hidden: { opacity: 0, y: "0.4em" }, shown: { opacity: 1, y: 0 } }}
@@ -28,8 +28,8 @@ export function WordsReveal({ text, highlight = [], className }: { text: string;
         >
           {w}
           {i < words.length - 1 ? " " : ""}
-        </motion.span>
+        </m.span>
       ))}
-    </motion.p>
+    </m.p>
   );
 }

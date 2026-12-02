@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { clsx } from "clsx";
-import { motion } from "framer-motion";
+import { m } from "motion/react";
 import { CheckIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import { type Ticket } from "@/lib/data/tickets";
 import { useContent } from "@/components/providers/content-provider";
@@ -88,7 +88,7 @@ function TicketCard({ ticket: t, index }: { ticket: Ticket; index: number }) {
   const kind = t.featured ? KINDS.featured : t.price === null ? KINDS.group : KINDS.plain;
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
@@ -150,6 +150,6 @@ function TicketCard({ ticket: t, index }: { ticket: Ticket; index: number }) {
           </a>
         </div>
       </article>
-    </motion.div>
+    </m.div>
   );
 }

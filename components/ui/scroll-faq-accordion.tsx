@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import * as Accordion from "@radix-ui/react-accordion";
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -53,7 +53,7 @@ export default function ScrollFaqAccordion({ items, className }: { items: FaqIte
               </Accordion.Header>
 
               <Accordion.Content forceMount asChild>
-                <motion.div
+                <m.div
                   initial={false}
                   animate={isOpen ? "open" : "closed"}
                   variants={{ open: { height: "auto", opacity: 1 }, closed: { height: 0, opacity: 0 } }}
@@ -66,7 +66,7 @@ export default function ScrollFaqAccordion({ items, className }: { items: FaqIte
                       {item.a}
                     </p>
                   </div>
-                </motion.div>
+                </m.div>
               </Accordion.Content>
             </Accordion.Item>
           </div>

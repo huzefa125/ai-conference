@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { DISPLAY_FONT } from "@/components/ui/display-font";
 
@@ -14,7 +14,7 @@ import { DISPLAY_FONT } from "@/components/ui/display-font";
 export function DisplayText({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
   const reduce = useReducedMotion() ?? false;
   return (
-    <motion.span
+    <m.span
       className={cn("inline-block leading-tight text-tertiary-strong", DISPLAY_FONT, className)}
       initial={reduce ? false : { opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -22,6 +22,6 @@ export function DisplayText({ children, delay = 0, className }: { children: Reac
       transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
-    </motion.span>
+    </m.span>
   );
 }

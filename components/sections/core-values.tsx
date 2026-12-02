@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { DISPLAY_FONT } from "@/components/ui/display-font";
 import { DisplayText } from "@/components/ui/display-text";
 
@@ -48,7 +48,7 @@ export default function CoreValues({ id = "values", eyebrow, intro, note, values
           {/* Values grid: shared borders via gap-px on a border-coloured background */}
           <ol className="mt-10 grid grid-cols-1 gap-px border border-border bg-border md:mt-14 md:grid-cols-2 lg:grid-cols-3 rounded-2xl overflow-hidden">
             {values.map((v, i) => (
-              <motion.li
+              <m.li
                 key={v.title}
                 initial={reduce ? false : { opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -68,7 +68,7 @@ export default function CoreValues({ id = "values", eyebrow, intro, note, values
                 </span>
                 <h3 className="mt-4 text-lg font-bold leading-snug text-foreground sm:text-xl">{v.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">{v.text}</p>
-              </motion.li>
+              </m.li>
             ))}
           </ol>
         </div>

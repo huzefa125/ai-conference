@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { m, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { cn } from "@/lib/utils";
 /** One piece of the revealed sentence: plain text, a highlighted pill (optionally with an icon), or bold. */
 export type RevealSegment =
@@ -54,7 +54,8 @@ function Word({ unit, progress, range, reduce }: { unit: Unit; progress: MotionV
   // Each word fades in, and rises in its own slice of the scroll, so they arrive one by one.
   const opacity = useTransform(progress, range, [0.62, 1] /* never dimmer than readable contrast */);
   const y = useTransform(progress, range, [10, 0]);
-  const style = reduce ? undefined : { opacity, y, display: "inline-block" as const };
+  // Pills stay solid: white text on a faded blue is too faint to read.
+  const style = reduce ? undefined : { opacity: "pill" in unit.segment ? 1 : opacity, y, display: "inline-block" as const };
   const seg = unit.segment;
 
   if ("pill" in seg) {
@@ -66,22 +67,22 @@ function Word({ unit, progress, range, reduce }: { unit: Unit; progress: MotionV
     );
     return (
       <>
-      <motion.span style={style} className="my-1 inline-block whitespace-nowrap">
+      <m.span style={style} className="my-1 inline-block whitespace-nowrap">
         {seg.iconPosition === "left" && icon}
         <span className={cn("mx-0.5 inline-flex items-center rounded-full px-3 py-1.5 text-[0.82em] font-semibold leading-none align-middle sm:mx-1 sm:px-3.5 sm:py-1 sm:text-[0.85em]", TONES[seg.pill])}>
           {seg.text}
         </span>
         {seg.iconPosition !== "left" && icon}{unit.trail}
-      </motion.span>{" "}
+      </m.span>{" "}
       </>
     );
   }
   if ("bold" in seg) {
-    return <><motion.span style={style} className="font-semibold text-foreground">{seg.text}</motion.span>{" "}</>;
+    return <><m.span style={style} className="font-semibold text-foreground">{seg.text}</m.span>{" "}</>;
   }
   return (
     <>
-      <motion.span style={style} className="whitespace-nowrap">{unit.text}</motion.span>{" "}
+      <m.span style={style} className="whitespace-nowrap">{unit.text}</m.span>{" "}
     </>
   );
 }

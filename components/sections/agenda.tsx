@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { clsx } from "clsx";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { MapPinIcon, MicrophoneStageIcon } from "@phosphor-icons/react";
 import { type AgendaDay, type Session, type TrackId } from "@/lib/data/agenda";
 import { useContent } from "@/components/providers/content-provider";
@@ -107,7 +107,7 @@ export default function Agenda({
               >
                 {/* The cobalt highlight slides between days (shared layout animation). */}
                 {active && (
-                  <motion.span
+                  <m.span
                     layoutId={`${id}-day-highlight`}
                     aria-hidden
                     className="absolute inset-0 -z-10 bg-primary"
@@ -163,16 +163,16 @@ export default function Agenda({
               style={{ height: railH }}
             >
               {/* filled part of the line */}
-              <motion.div className="absolute inset-x-0 top-0 w-px origin-top bg-primary" style={{ height: dotTop }} />
+              <m.div className="absolute inset-x-0 top-0 w-px origin-top bg-primary" style={{ height: dotTop }} />
               {/* the travelling dot */}
-              <motion.div
+              <m.div
                 className="absolute left-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-card bg-primary"
                 style={{ top: dotTop }}
               />
             </div>
           )}
           <AnimatePresence mode="wait">
-            <motion.ul
+            <m.ul
               key={`${dayId}-${filter}`}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
@@ -183,7 +183,7 @@ export default function Agenda({
               {sessions.map((s, i) => (
                 <SessionRow key={`${s.time}-${s.title}`} session={s} first={i === 0} last={i === sessions.length - 1} />
               ))}
-            </motion.ul>
+            </m.ul>
           </AnimatePresence>
         </div>
 

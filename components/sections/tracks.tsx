@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { clsx } from "clsx";
-import { motion } from "framer-motion";
+import { m } from "motion/react";
 import {
   StethoscopeIcon,
   FirstAidKitIcon,
@@ -104,7 +104,7 @@ export function BentoCard({
   icon?: TrackIcon;
 }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
@@ -145,7 +145,7 @@ export function BentoCard({
           <span>{audience}</span>
         </div>
       )}
-    </motion.div>
+    </m.div>
   );
 }
 

@@ -3,7 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { animate, motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { animate, m, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { useContent } from "@/components/providers/content-provider";
 
@@ -65,14 +65,14 @@ export default function KeynoteIntro({ id = "overview" }: { id?: string }) {
     <section ref={sectionRef} id={id} className="relative w-full overflow-hidden py-12 sm:py-20 lg:py-28">
       <div className="container mx-auto grid items-center gap-10 px-4 lg:grid-cols-2 lg:gap-16">
         {/* Photo */}
-        <motion.div
+        <m.div
           ref={imageRef}
           initial={reduce ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
           animate={show ? { clipPath: "inset(0% 0% 0% 0%)" } : undefined}
           transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
           className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--atlas-navy)] lg:aspect-[4/3]"
         >
-          <motion.div style={{ y: imageY }} className="absolute inset-x-0 -inset-y-[10%]">
+          <m.div style={{ y: imageY }} className="absolute inset-x-0 -inset-y-[10%]">
             <Image
               src="/images/hall.jpg"
               alt="Audience watching a keynote"
@@ -80,27 +80,27 @@ export default function KeynoteIntro({ id = "overview" }: { id?: string }) {
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
-          </motion.div>
+          </m.div>
 
           {/* Session tag, from the Day 1 agenda */}
-          <motion.div {...enter(0.9)} className="absolute bottom-0 left-0 bg-background px-5 py-4">
+          <m.div {...enter(0.9)} className="absolute bottom-0 left-0 bg-background px-5 py-4">
             <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.2em] text-tertiary-ink">
               Day 1 · 09:30 · Main Hall
             </p>
             <p className="mt-1 font-heading text-base font-bold text-foreground">Opening keynote</p>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
 
         {/* Copy */}
         <div className="relative">
-          <motion.p {...enter(0.1)} className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-[0.22em] text-tertiary-ink">
+          <m.p {...enter(0.1)} className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-[0.22em] text-tertiary-ink">
             Keynote speakers
-          </motion.p>
+          </m.p>
 
           <h2 className="mt-4 text-balance font-heading text-[clamp(1.3rem,5.3vw,2rem)] font-semibold leading-[1.2] tracking-tight text-foreground lg:text-[clamp(1.4rem,2.05vw,2.15rem)]">
             {WORDS.map((w, i) => (
               <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-top">
-                <motion.span
+                <m.span
                   className="inline-flex items-center"
                   initial={reduce ? false : { y: "110%" }}
                   animate={show ? { y: "0%" } : undefined}
@@ -122,12 +122,12 @@ export default function KeynoteIntro({ id = "overview" }: { id?: string }) {
                     w
                   )}
                   {i < WORDS.length - 1 ? " " : ""}
-                </motion.span>
+                </m.span>
               </span>
             ))}
           </h2>
 
-          <motion.div {...enter(0.7)} className="mt-7">
+          <m.div {...enter(0.7)} className="mt-7">
             <Link
               href="/#speakers"
               className="atlas-btn group inline-flex"
@@ -135,7 +135,7 @@ export default function KeynoteIntro({ id = "overview" }: { id?: string }) {
               Meet the speakers
               <ArrowRight />
             </Link>
-          </motion.div>
+          </m.div>
 
           {/* Stats */}
           <div className="relative mt-12 py-8 sm:mt-14">

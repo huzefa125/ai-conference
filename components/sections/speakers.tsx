@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { clsx } from "clsx";
-import { motion } from "framer-motion";
+import { m } from "motion/react";
 import { SmartImage } from "@/components/ui/smart-image";
 import { UserIcon } from "@phosphor-icons/react";
 import { type Speaker } from "@/lib/data/speakers";
@@ -54,7 +54,7 @@ export default function Speakers({
 function SpeakerCard({ speaker: s, index }: { speaker: Speaker; index: number }) {
   const { trackLabels: TRACK_LABELS } = useContent();
   return (
-    <motion.article
+    <m.article
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
@@ -99,6 +99,6 @@ function SpeakerCard({ speaker: s, index }: { speaker: Speaker; index: number })
           </p>
         )}
       </div>
-    </motion.article>
+    </m.article>
   );
 }

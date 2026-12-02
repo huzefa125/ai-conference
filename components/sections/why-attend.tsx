@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { clsx } from "clsx";
-import { motion } from "framer-motion";
+import { m } from "motion/react";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { iconFor } from "@/lib/icons";
 import { useContent } from "@/components/providers/content-provider";
@@ -47,7 +47,7 @@ export default function WhyAttend({ id = "why", className = "" }: { id?: string;
             {WHY_ATTEND.map((item, i) => {
               const Icon = iconFor(item.icon);
               return (
-                <motion.li
+                <m.li
                   key={item.title}
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -66,7 +66,7 @@ export default function WhyAttend({ id = "why", className = "" }: { id?: string;
                   <span className="grid h-10 w-10 place-items-center bg-tertiary/10 text-tertiary-strong transition-colors group-hover:bg-tertiary-strong group-hover:text-white sm:h-12 sm:w-12">
                     <Icon weight="duotone" size={24} />
                   </span>
-                </motion.li>
+                </m.li>
               );
             })}
           </ol>

@@ -5,6 +5,7 @@ import "./globals.css";
 import { getContent } from "@/lib/content";
 import { sharedClientContent } from "@/lib/content-client";
 import { ContentProvider } from "@/components/providers/content-provider";
+import { MotionProvider } from "@/components/providers/motion-provider";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ORGANIZATION_ID, SITE_NAME, SITE_URL, absoluteUrl, pageMeta } from "@/lib/seo";
 
@@ -34,7 +35,7 @@ const mono = IBM_Plex_Mono({
   variable: "--font-mono",
   display: "swap",
   preload: false,
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600"],
 });
 
 // Optional display font, currently unused: Franie by ThatThatType, Regular to Black. To change it, swap the files here.
@@ -60,8 +61,8 @@ const serif = Source_Serif_4({
   variable: "--font-source-serif",
   display: "swap",
   preload: false,
-  weight: ["400", "600", "700"],
-  style: ["normal", "italic"],
+  weight: ["600"],
+  style: ["normal"],
 });
 
 export const viewport: Viewport = {
@@ -109,7 +110,9 @@ export default async function RootLayout({
             ],
           }}
         />
-        <ContentProvider value={sharedClientContent(content)}>{children}</ContentProvider>
+        <ContentProvider value={sharedClientContent(content)}>
+          <MotionProvider>{children}</MotionProvider>
+        </ContentProvider>
       </body>
     </html>
   );

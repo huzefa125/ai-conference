@@ -1,6 +1,6 @@
 "use client";
 
-import { LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { useContent } from "@/components/providers/content-provider";
 import { StepCard } from "./step-card";
 
@@ -14,7 +14,7 @@ export function StepsBoard() {
   const { howItWorks: HOW_IT_WORKS } = useContent();
   const reduce = useReducedMotion();
   return (
-    <LazyMotion features={domAnimation}>
+    <>
       <div className="relative px-2 py-6 md:py-10">
         <div
           aria-hidden
@@ -65,6 +65,6 @@ export function StepsBoard() {
           ))}
         </div>
       </div>
-    </LazyMotion>
+    </>
   );
 }

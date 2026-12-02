@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { clsx } from "clsx";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { m, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { AirplaneTiltIcon } from "@phosphor-icons/react";
 import { iconFor } from "@/lib/icons";
 import {
@@ -55,7 +55,7 @@ function FlightArc({ reduce }: { reduce: boolean }) {
   return (
     <svg viewBox="0 0 300 80" className="h-full w-full overflow-visible" aria-hidden>
       <path d={arc} fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth="1.5" strokeDasharray="3 6" vectorEffect="non-scaling-stroke" />
-      <motion.path
+      <m.path
         d={arc}
         fill="none"
         stroke="var(--primary)"
@@ -84,7 +84,7 @@ function FlightArc({ reduce }: { reduce: boolean }) {
 
 function BoardingPass({ reduce }: { reduce: boolean }) {
   return (
-    <motion.div
+    <m.div
       initial={reduce ? false : { opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
@@ -162,7 +162,7 @@ function BoardingPass({ reduce }: { reduce: boolean }) {
           </Link>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -185,23 +185,23 @@ function Route({ reduce }: { reduce: boolean }) {
       {/* Horizontal track (desktop): runs between the first and last stop */}
       <div aria-hidden className="absolute left-[16.66%] right-[16.66%] top-[11px] hidden md:block">
         <div className="h-px w-full border-t-2 border-dashed border-border" />
-        <motion.div style={{ scaleX: progress }} className="absolute inset-x-0 top-0 h-[2px] origin-left bg-primary" />
-        <motion.div style={{ left: planeX }} className="absolute -top-[11px] -translate-x-1/2 text-tertiary-strong">
+        <m.div style={{ scaleX: progress }} className="absolute inset-x-0 top-0 h-[2px] origin-left bg-primary" />
+        <m.div style={{ left: planeX }} className="absolute -top-[11px] -translate-x-1/2 text-tertiary-strong">
           <span className="flex h-6 w-6 items-center justify-center bg-background">
             <AirplaneTiltIcon weight="fill" size={22} className="rotate-45" />
           </span>
-        </motion.div>
+        </m.div>
       </div>
 
       {/* Vertical track (mobile) */}
       <div aria-hidden className="absolute bottom-6 left-[11px] top-3 md:hidden">
         <div className="h-full w-px border-l-2 border-dashed border-border" />
-        <motion.div style={{ scaleY: progress }} className="absolute inset-y-0 left-0 w-[2px] origin-top bg-primary" />
-        <motion.div style={{ top: planeY }} className="absolute -left-[11px] -translate-y-1/2 text-tertiary-strong">
+        <m.div style={{ scaleY: progress }} className="absolute inset-y-0 left-0 w-[2px] origin-top bg-primary" />
+        <m.div style={{ top: planeY }} className="absolute -left-[11px] -translate-y-1/2 text-tertiary-strong">
           <span className="flex h-6 w-6 items-center justify-center bg-background">
             <AirplaneTiltIcon weight="fill" size={20} className="rotate-[135deg]" />
           </span>
-        </motion.div>
+        </m.div>
       </div>
 
       <ol className="grid gap-10 md:grid-cols-3 md:gap-8">

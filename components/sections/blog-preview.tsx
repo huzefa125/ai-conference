@@ -4,12 +4,12 @@ import { useRef } from "react";
 import Link from "next/link";
 import { SmartImage } from "@/components/ui/smart-image";
 import { ArrowRight } from "lucide-react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { m, useInView, useReducedMotion } from "motion/react";
 import { Card, CardContent } from "@/components/ui/card";
 import { useContent } from "@/components/providers/content-provider";
 import { formatDate } from "@/lib/data/blog";
 
-const MotionLink = motion.create(Link);
+const MotionLink = m.create(Link);
 
 /** Home page "Recent news": latest three posts, the first one twice as wide. */
 const Blog = ({ id = "blog" }: { id?: string }) => {
@@ -28,7 +28,7 @@ const Blog = ({ id = "blog" }: { id?: string }) => {
       <div className="container mx-auto px-4">
         <div className="mx-auto flex max-w-6xl flex-col gap-10">
           {/* header: centred title + subtitle, same as the other sections */}
-          <motion.div
+          <m.div
             initial={from(0, 24)}
             animate={isInView ? to : from(0, 24)}
             transition={{ duration: 0.8, delay: 0.1, ease: "easeInOut" }}
@@ -40,7 +40,7 @@ const Blog = ({ id = "blog" }: { id?: string }) => {
             <p className="mt-4 text-base text-balance text-muted-foreground sm:text-lg">
               Event news, speaker insights and practical tips for getting the most out of Atlas Global.
             </p>
-          </motion.div>
+          </m.div>
 
           {/* posts */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
