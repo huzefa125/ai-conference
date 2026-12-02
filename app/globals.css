@@ -268,3 +268,9 @@ button, a, input, select, textarea {
   .atlas-rise, .atlas-line, .atlas-enter, .atlas-reel { animation: none; }
   .atlas-underline::after { transition: none; }
 }
+
+/* The footer is always far below the fold: skip its layout, paint and fonts until it is near the screen. */
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}

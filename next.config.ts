@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
+    inlineCss: true,
   },
   poweredByHeader: false,
   async headers() {
