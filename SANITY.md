@@ -90,7 +90,7 @@ If you prefer to keep content in the code, edit the data files and push them to 
 
 ## Conference sites (each conference looks like its own website)
 
-Clicking a conference on /conferences or in the menu opens `/conferences/<slug>` in a **new tab**. That page has no Atlas navbar or footer: it has its own header, hero and footer. **All conference sites share one design**, so they look like one family of event sites, separate from the Atlas site.
+Clicking a conference on /conferences or in the menu opens `/conferences/<slug>` in a **new tab**. That page has no Atlas navbar or footer: it has its own header, hero and footer. Each conference has **its own colours and layout**, taken from its real brand (see `lib/data/magnus/brand-colors.json`; re-extract from the logos with `node scripts/extract-brand-colors.mjs`). Anything a conference leaves empty falls back to the shared design.
 
 **The shared design** lives in **Conference settings → Design (all conference sites)**:
 
@@ -108,7 +108,7 @@ Change it once and every conference page follows. Abstract formats, registration
 | **Main** | Name, dates, city, status, hero image, plus **Edition**, **Year**, **Logo** (shown in the header) and **Header button** |
 | **Extra sections** | About heading, announcement bar (empty shows "Hybrid event…" for hybrid conferences), welcome message from the chair, numbers band, important dates, downloads (event book, programme, with optional cover), scientific programme (type, in person/virtual, title, presenter, affiliation, country, day, time), scientific committee, speakers (with affiliation and country), gallery, video reviews (YouTube links), testimonials, sponsors, venue, accommodation, past editions (open in a new tab), awards, registration fee tiers, next edition. Each is hidden while empty. Long lists (committee, speakers, gallery) show the first few with a "View all" button |
 | **Footer** | Footer text, email, phone, WhatsApp (also shows a floating WhatsApp button), address, social links |
-| **Theme & layout** | Leave empty. Only fill a field when one conference must differ from the shared design (for example its own primary colour); everything else still comes from the shared design. **Section names** renames sections for this conference |
+| **Theme & layout** | Each conference's own colours (taken from its real logo), heading font, corners, header, hero and footer. Any field left empty falls back to the shared design. **Section names** renames sections for this conference |
 
 - **Every conference starts with all sections filled** from shared content: its own sessions (also laid out as a three-day programme), stand-in speakers, committee roles, the important-dates template, awards, abstract guidelines and review process, registration categories, venue and accommodation notes, partner logos and photos. Names, dates and fees that are not confirmed read "To be announced". Run `npm run sanity:push` to copy this into Sanity, then replace it with real details. Testimonials stay empty until you add real, permissioned quotes.
 - Abstract guidelines, review process, registration categories, fee deadlines, payment, group discount and cancellation text are shared: edit them in **Conference settings**.

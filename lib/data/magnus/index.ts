@@ -5,7 +5,8 @@
 // copies these into Sanity, after which editors change them in the Studio.
 import type { GroupIcon } from "../conference-groups";
 import type { Conference } from "../conference-pages";
-import { defaultSiteFields } from "../conference-site";
+import { defaultSiteFields, type SiteLayout, type SiteTheme } from "../conference-site";
+import brandColors from "./brand-colors.json";
 import b1 from "./batch-1.json";
 import b2 from "./batch-2.json";
 import b3 from "./batch-3.json";
@@ -61,6 +62,61 @@ const GROUPS: { title: string; icon: GroupIcon; slugs: string[] }[] = [
 
 const ALL = [...b1, ...b2, ...b3, ...b4, ...b5, ...b6] as Raw[];
 
+/* Each conference's own look -------------------------------------------------------------------------
+ * Colours come from its real logo (brand-colors.json); the rest of the palette is derived from them so
+ * every page stays readable. Layout, heading font and corners vary by position so no two pages match. */
+
+const toRgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const toHex = (rgb: number[]) => "#" + rgb.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+/** Mixes colour a into b by weight w (0..1). */
+const mix = (a: string, b: string, w: number) => toHex(toRgb(a).map((v, i) => v * w + toRgb(b)[i] * (1 - w)));
+const luminance = (h: string) => {
+  const [r, g, b] = toRgb(h).map((v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+/** Darkens a colour until white text on it passes WCAG AA (4.5:1). */
+function readableOnWhiteText(h: string) {
+  let c = h;
+  for (let i = 0; i < 12 && 1.05 / (luminance(c) + 0.05) < 4.5; i++) c = mix(c, "#000000", 0.9);
+  return c;
+}
+
+function brandTheme(slug: string, i: number): Partial<SiteTheme> {
+  const b = (brandColors as unknown as Record<string, { primary: string; accent: string } | undefined>)[slug];
+  if (!b?.primary) return {};
+  const primary = readableOnWhiteText(b.primary);
+  const accent = b.accent || primary;
+  const fonts: SiteTheme["headingFont"][] = ["jakarta", "serif", "plex"];
+  const corners: SiteTheme["corners"][] = ["soft", "round", "sharp"];
+  return {
+    primary,
+    onPrimary: "#ffffff",
+    // Accent is used for small text and lines on white, so keep it dark enough to read.
+    accent: readableOnWhiteText(accent),
+    background: "#ffffff",
+    surface: mix(primary, "#ffffff", 0.06),
+    text: mix(primary, "#0b0f19", 0.12),
+    mutedText: mix(primary, "#4b5563", 0.12),
+    dark: mix(primary, "#05070d", 0.38),
+    onDark: "#ffffff",
+    headingFont: fonts[Math.floor(i / 3) % 3],
+    bodyFont: i % 2 ? "jakarta" : "plex",
+    corners: corners[(i + Math.floor(i / 3)) % 3],
+  };
+}
+
+/** Nine header/hero/footer combinations, handed out in turn. */
+function brandLayout(i: number): Partial<SiteLayout> {
+  const headers: SiteLayout["header"][] = ["classic", "dark", "centered"];
+  const heroes: SiteLayout["hero"][] = ["split", "fullbleed", "centered"];
+  const footers: SiteLayout["footer"][] = ["columns", "band", "minimal"];
+  const r = Math.floor(i / 3);
+  return { header: headers[i % 3], hero: heroes[(i + r) % 3], footer: footers[(i + 2 * r) % 3] };
+}
+
 /** "Presentation (Day 1)" / "Day 2 presentation" / "Keynote Presentation" → kind + day. */
 function splitKind(kind: string) {
   const day = kind.match(/Day\s*(\d)/i);
@@ -105,6 +161,8 @@ function toConference(r: Raw, order: number): Conference {
 
     edition: r.edition,
     year: r.year,
+    theme: brandTheme(r.slug, order / 10 - 1),
+    layout: brandLayout(order / 10 - 1),
     // Their logo files are for the upcoming edition, so the header uses the text brand instead.
     logo: "",
     cta: r.nextEdition.url ? { label: "Next edition", href: r.nextEdition.url } : base.cta,

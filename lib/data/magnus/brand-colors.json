@@ -1,0 +1,20 @@
+{
+  "_note": "Brand colours per conference, from each real logo (scripts/extract-brand-colors.mjs prints the raw values). Several Magnus logos share the same purple/green, so those were split so that no two conferences share a primary. Edit freely; Sanity's Theme & layout tab overrides these.",
+  "nursing-world-2026": { "primary": "#0278a3", "accent": "#d98e3a" },
+  "nursing-research-singapore-2026": { "primary": "#433595", "accent": "#1a9e61" },
+  "public-health-2026": { "primary": "#1b7f4f", "accent": "#433392" },
+  "infectious-diseases-2026": { "primary": "#c94f06", "accent": "#5f152d" },
+  "vaccines-2026": { "primary": "#18274a", "accent": "#c2992b" },
+  "nutrition-2026": { "primary": "#557a1a", "accent": "#433896" },
+  "neurology-2026": { "primary": "#2b3170", "accent": "#c9a36b" },
+  "addiction-psychiatry-2026": { "primary": "#6a2c70", "accent": "#199c5f" },
+  "pediatrics-neonatology-2026": { "primary": "#077fa3", "accent": "#a71b41" },
+  "cancer-immuno-oncology-2026": { "primary": "#8a4f20", "accent": "#1d2344" },
+  "clinical-oncology-2026": { "primary": "#a83f55", "accent": "#543b1e" },
+  "diabetes-endocrinology-2026": { "primary": "#8c2d27", "accent": "#b88a22" },
+  "obesity-2026": { "primary": "#566d24", "accent": "#1c2a4a" },
+  "cardiology-2026": { "primary": "#2f5d1e", "accent": "#b3262d" },
+  "ophthalmology-2026": { "primary": "#0f6f80", "accent": "#433391" },
+  "dental-2026": { "primary": "#0a2a6d", "accent": "#e2a80f" },
+  "gastroenterology-2026": { "primary": "#a64b36", "accent": "#0287b6" }
+}
