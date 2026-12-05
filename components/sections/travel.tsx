@@ -5,7 +5,6 @@ import Link from "next/link";
 import { clsx } from "clsx";
 import { m, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { AirplaneTiltIcon } from "@phosphor-icons/react";
-import { iconFor } from "@/lib/icons";
 import {
   ArrowRight,
   Banknote,
@@ -167,7 +166,7 @@ function BoardingPass({ reduce }: { reduce: boolean }) {
 }
 
 /** The three travel tips as stops on a route that draws itself as you scroll. */
-function Route({ reduce }: { reduce: boolean }) {
+function Route({ reduce, icons }: { reduce: boolean; icons: React.ReactNode[] }) {
   const { travel: TRAVEL } = useContent();
   const ref = React.useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 55%"] });
@@ -206,7 +205,6 @@ function Route({ reduce }: { reduce: boolean }) {
 
       <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
         {TRAVEL.map((t, i) => {
-          const Icon = iconFor(t.icon);
           const on = i < reached;
           return (
             <li key={t.title} className="relative pl-12 md:pl-0 md:text-center">
@@ -229,7 +227,7 @@ function Route({ reduce }: { reduce: boolean }) {
                   Stop 0{i + 1} · {STOPS[i]}
                 </p>
                 <div className="mt-3 flex items-center gap-3 md:justify-center">
-                  <Icon weight="duotone" size={26} className="text-tertiary-strong" />
+                  {icons[i]}
                   <h3 className="font-heading text-xl font-bold text-foreground">{t.title}</h3>
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:mx-auto md:max-w-xs">{t.text}</p>
@@ -242,7 +240,7 @@ function Route({ reduce }: { reduce: boolean }) {
   );
 }
 
-export default function Travel({ id = "travel", className = "" }: { id?: string; className?: string }) {
+export default function Travel({ id = "travel", className = "", icons }: { id?: string; className?: string; /** Drawn on the server, one per stop. */ icons: React.ReactNode[] }) {
   const reduce = useReducedMotion() ?? false;
   return (
     <section id={id} className={clsx("w-full py-16 md:py-24", className)}>
@@ -260,7 +258,7 @@ export default function Travel({ id = "travel", className = "" }: { id?: string;
         </div>
 
         <BoardingPass reduce={reduce} />
-        <Route reduce={reduce} />
+        <Route reduce={reduce} icons={icons} />
         {/* Practical information: hidden for now. Set SHOW_PRACTICAL_INFO to true to show it again. */}
         {SHOW_PRACTICAL_INFO && <PracticalInfo />}
       </div>

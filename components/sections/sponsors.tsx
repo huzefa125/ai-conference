@@ -6,7 +6,6 @@ import { SmartImage } from "@/components/ui/smart-image";
 import { clsx } from "clsx";
 import { m, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import { iconFor } from "@/lib/icons";
 import { useContent } from "@/components/providers/content-provider";
 import type { SponsorSlot } from "@/lib/data/site";
 
@@ -19,8 +18,10 @@ function Strip({
   big,
   reverse,
   reduce,
+  icons,
 }: {
   slots: SponsorSlot[];
+  icons: Record<string, React.ReactNode>;
   big?: boolean;
   reverse?: boolean;
   reduce: boolean | null;
@@ -62,7 +63,7 @@ function Strip({
               <>
                 {s.icon && (
                   <span className="text-primary">
-                    {React.createElement(iconFor(s.icon), { weight: "duotone", size: big ? 40 : 24 })}
+                    {icons[s.name]}
                   </span>
                 )}
                 <span
@@ -93,7 +94,7 @@ function Strip({
  * Sponsors: short centered heading, then two strips drifting in opposite directions:
  * headline partners in large type, other partners smaller underneath. Hover pauses a strip.
  */
-export default function Sponsors({ id = "sponsors", className = "" }: { id?: string; className?: string }) {
+export default function Sponsors({ id = "sponsors", className = "", icons }: { id?: string; className?: string; /** Placeholder marks by sponsor name, drawn on the server. */ icons: Record<string, React.ReactNode> }) {
   const { sponsors: SPONSORS } = useContent();
   const reduce = useReducedMotion();
   const [headline, ...rest] = SPONSORS;
@@ -118,8 +119,8 @@ export default function Sponsors({ id = "sponsors", className = "" }: { id?: str
       </div>
 
       <m.div {...enter(0.16)} className="mt-12 space-y-4 md:mt-16 md:space-y-6">
-        {headline && <Strip slots={headline.slots} big reduce={reduce} />}
-        {partners.length > 0 && <Strip slots={partners} reverse reduce={reduce} />}
+        {headline && <Strip icons={icons} slots={headline.slots} big reduce={reduce} />}
+        {partners.length > 0 && <Strip icons={icons} slots={partners} reverse reduce={reduce} />}
       </m.div>
 
       <m.div {...enter(0.24)} className="mt-12 text-center md:mt-16">

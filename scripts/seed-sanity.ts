@@ -21,6 +21,14 @@ async function main() {
     if (replace) tx.createOrReplace(d);
     else tx.createIfNotExists(d);
   }
+  // With --replace, conferences in Sanity that are no longer in the code (e.g. the earlier template pages)
+  // are unpublished rather than deleted, so nothing is lost and they can be switched back on in the Studio.
+  if (replace) {
+    const keep = new Set(SEED_DOCS.filter((d) => d._type === "conference").map((d) => d._id));
+    const stale = await client.fetch<string[]>(`*[_type == "conference" && published == true && !(_id in path("drafts.**"))]._id`);
+    for (const id of stale.filter((id) => !keep.has(id))) tx.patch(id, (p) => p.set({ published: false }));
+    if (stale.some((id) => !keep.has(id))) console.log(`Unpublishing ${stale.filter((id) => !keep.has(id)).length} old conference(s).`);
+  }
   await tx.commit();
   console.log("Done. Open the Studio to edit (npm run studio, or your <host>.sanity.studio address).");
 }

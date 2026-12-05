@@ -127,13 +127,24 @@ export const SEED_DOCS: Doc[] = [
     body: body.map(block),
   })),
   // Every conference page (published or not); the "published" flag decides what goes live.
-  ...LOCAL_CONFERENCES.map(({ slug, image, status, ...c }) => ({
+  // Images become the "...Url" fallback fields.
+  ...LOCAL_CONFERENCES.map(({ slug, image, status, logo, speakers, committee, gallery, sponsors, venue, accommodation, pastEditions, downloads, welcome, ...c }) => ({
     _id: `conference-${slug}`,
     _type: "conference",
     ...c,
     status: status ?? "upcoming",
     slug: { _type: "slug", current: slug },
     imageUrl: image,
+    ...(logo ? { logoUrl: logo } : {}),
+    speakers: speakers.map(({ photo, ...s }) => ({ ...s, photoUrl: photo })),
+    committee: committee.map(({ photo, ...s }) => ({ ...s, photoUrl: photo })),
+    welcome: (({ photo: wp, ...w }) => ({ ...w, ...(wp ? { photoUrl: wp } : {}) }))(welcome),
+    accommodation: (({ image: ai, ...a }) => ({ ...a, ...(ai ? { imageUrl: ai } : {}) }))(accommodation),
+    pastEditions: pastEditions.map(({ image: pi, ...e }) => ({ ...e, ...(pi ? { imageUrl: pi } : {}) })),
+    downloads: downloads.map(({ cover, ...d }) => ({ ...d, ...(cover ? { coverUrl: cover } : {}) })),
+    gallery: gallery.map(({ url, caption }) => ({ caption, imageUrl: url })),
+    sponsors: sponsors.map(({ logo: l, ...s }) => ({ ...s, logoUrl: l })),
+    venue: (({ image: vi, ...v }) => ({ ...v, ...(vi ? { imageUrl: vi } : {}) }))(venue),
   })),
   {
     _id: "conferenceSettings",
@@ -143,6 +154,7 @@ export const SEED_DOCS: Doc[] = [
     abstracts: CONFERENCE_SETTINGS.abstracts,
     registration: CONFERENCE_SETTINGS.registration,
     faqs: CONFERENCE_SETTINGS.faqs,
+    design: CONFERENCE_SETTINGS.design,
   },
   ...STICKY_FEATURES.map(({ imageUrl, ...h }, i) => ({ _id: `highlight-${i + 1}`, _type: "highlight", ...h, imageUrl, order: (i + 1) * 10 })),
   ...EXPERIENCE.map(({ id, url, ...g }, i) => ({ _id: `gallery-${id}`, _type: "galleryItem", ...g, imageUrl: url, order: (i + 1) * 10 })),

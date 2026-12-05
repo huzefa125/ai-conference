@@ -4,10 +4,9 @@ import * as React from "react";
 import { clsx } from "clsx";
 import { m } from "motion/react";
 import { ArrowRightIcon } from "@phosphor-icons/react";
-import { iconFor } from "@/lib/icons";
 import { useContent } from "@/components/providers/content-provider";
 
-export default function WhyAttend({ id = "why", className = "" }: { id?: string; className?: string }) {
+export default function WhyAttend({ id = "why", className = "", icons }: { id?: string; className?: string; /** Drawn on the server, one per reason, so the icon set is not sent to the browser. */ icons: React.ReactNode[] }) {
   const { whyAttend: WHY_ATTEND, venue: VENUE } = useContent();
   return (
     <section id={id} className={clsx("w-full py-12 md:py-20", className)}>
@@ -45,7 +44,6 @@ export default function WhyAttend({ id = "why", className = "" }: { id?: string;
           {/* Right: numbered list */}
           <ol className="border-t border-border">
             {WHY_ATTEND.map((item, i) => {
-              const Icon = iconFor(item.icon);
               return (
                 <m.li
                   key={item.title}
@@ -64,7 +62,7 @@ export default function WhyAttend({ id = "why", className = "" }: { id?: string;
                     <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground sm:text-base">{item.text}</p>
                   </div>
                   <span className="grid h-10 w-10 place-items-center bg-tertiary/10 text-tertiary-strong transition-colors group-hover:bg-tertiary-strong group-hover:text-white sm:h-12 sm:w-12">
-                    <Icon weight="duotone" size={24} />
+                    {icons[i]}
                   </span>
                 </m.li>
               );

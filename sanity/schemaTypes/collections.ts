@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { TRACK_OPTIONS, iconField, imageFields, orderField } from "./helpers";
+import { CONFERENCE_SITE_GROUPS, conferenceIdentityFields, conferenceSiteFields } from "./conference-site-fields";
 
 const ordered = [{ title: "Sort order", name: "order", by: [{ field: "order", direction: "asc" as const }] }];
 
@@ -174,7 +175,10 @@ const GROUP_ICONS = [
   { title: "Heart pulse (cardiometabolic)", value: "heart-pulse" },
 ];
 
-/** One conference page at /conferences/<slug>. Every page uses the same template; only this content changes. */
+/**
+ * One conference at /conferences/<slug>, opened in a new tab as its own website: its theme, layout, header,
+ * hero and footer are set in the "Theme & layout" and "Footer" tabs.
+ */
 export const conference = defineType({
   name: "conference",
   title: "Conference",
@@ -182,6 +186,7 @@ export const conference = defineType({
   groups: [
     { name: "main", title: "Main", default: true },
     { name: "content", title: "Page content" },
+    ...CONFERENCE_SITE_GROUPS,
     { name: "seo", title: "SEO" },
   ],
   fields: [
@@ -211,6 +216,7 @@ export const conference = defineType({
       group: "main",
     }),
     ...imageFields("image", "Hero image").map((f) => ({ ...f, group: "main" })),
+    ...conferenceIdentityFields,
     defineField({ name: "about", type: "text", rows: 6, group: "content" }),
     defineField({ name: "whyAttend", title: "Why attend", type: "array", of: [{ type: "string" }], group: "content" }),
     defineField({ name: "whoShouldAttend", title: "Who should attend", type: "array", of: [{ type: "string" }], group: "content" }),
@@ -228,6 +234,7 @@ export const conference = defineType({
         }),
       ],
     }),
+    ...conferenceSiteFields,
     defineField({
       name: "seo",
       title: "SEO",

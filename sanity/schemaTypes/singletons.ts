@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { iconField, imageFields } from "./helpers";
+import { sharedDesignField } from "./conference-site-fields";
 
 const link = (name: string, title: string) =>
   defineField({
@@ -307,6 +308,7 @@ export const conferenceSettings = defineType({
   title: "Conference settings",
   type: "document",
   fields: [
+    sharedDesignField,
     defineField({
       name: "flagship",
       title: "Flagship event card",
@@ -350,6 +352,8 @@ export const conferenceSettings = defineType({
             }),
           ],
         }),
+        defineField({ name: "guidelines", title: "Abstract guidelines", type: "array", of: [{ type: "string" }] }),
+        defineField({ name: "review", title: "Review process (steps)", type: "array", of: [{ type: "string" }] }),
       ],
     }),
     defineField({
@@ -358,6 +362,17 @@ export const conferenceSettings = defineType({
       fields: [
         defineField({ name: "inPerson", title: "In person includes", type: "array", of: [{ type: "string" }] }),
         defineField({ name: "virtual", title: "Virtual includes", type: "array", of: [{ type: "string" }] }),
+        defineField({ name: "categories", title: "Registration categories", type: "array", of: [{ type: "string" }] }),
+        defineField({
+          name: "tiers",
+          title: "Fee deadlines (columns of the fee table)",
+          type: "array",
+          of: [{ type: "string" }],
+          description: "e.g. Early bird, Standard, Final / on-site.",
+        }),
+        defineField({ name: "payment", type: "text", rows: 2 }),
+        defineField({ name: "groups", title: "Group discounts", type: "text", rows: 2 }),
+        defineField({ name: "cancellation", title: "Cancellation policy", type: "array", of: [{ type: "string" }] }),
       ],
     }),
     defineField({

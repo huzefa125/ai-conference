@@ -274,3 +274,11 @@ footer {
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;
 }
+
+/* Home page sections below the first screen: see components/layout/deferred-sections.tsx. */
+@media (scripting: enabled) {
+  .atlas-deferred > :nth-child(n + 2) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 2600px; /* taller than any section, so nothing overlaps before it is measured */
+  }
+}

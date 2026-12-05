@@ -78,7 +78,7 @@ If you prefer to keep content in the code, edit the data files and push them to 
 | **About page**, **Contact page** | Those pages |
 | Speakers, Agenda days, Tracks, Tickets, Sponsors, FAQs, Testimonials | Their home page sections (Speakers also feed the hero avatars) |
 | Blog posts | /blog, the blog section on the home page, the navbar menu |
-| Conferences | /conferences and the navbar menu (the first one is shown as the flagship) |
+| Conferences | /conferences and the navbar menu (the first one is shown as the flagship). Each conference page opens in a new tab as its own website (see below) |
 | Highlight cards, Experience photos | "Your three days" and "The experience" sections |
 
 **Notes for editors**
@@ -87,6 +87,34 @@ If you prefer to keep content in the code, edit the data files and push them to 
 - **Lists replace the built-in ones.** Once a list has at least one entry in Sanity (for example one speaker), only the Sanity entries are shown. Deleting all entries brings the built-in list back.
 - **Blog text** is shown as plain paragraphs. Bold, links and headings in the editor are not rendered yet.
 - **Still in code:** the hero headline, the keynote statement and the About page's highlighted sentence are part of the design, so they are not in the Studio.
+
+## Conference sites (each conference looks like its own website)
+
+Clicking a conference on /conferences or in the menu opens `/conferences/<slug>` in a **new tab**. That page has no Atlas navbar or footer: it has its own header, hero and footer. **All conference sites share one design**, so they look like one family of event sites, separate from the Atlas site.
+
+**The shared design** lives in **Conference settings → Design (all conference sites)**:
+
+| Field | What it controls |
+| --- | --- |
+| **Theme** | Nine colours (primary, text on primary, accent, background, surface, text, muted text, dark, text on dark), heading font, body font, corners (sharp / soft / round) |
+| **Layout** | Header (classic / centered / dark), hero (split / centered / full bleed), footer (columns / band / minimal), and **Sections and order**: drag to reorder, remove to hide |
+
+Change it once and every conference page follows. Abstract formats, registration and FAQ text are also shared and live in Conference settings.
+
+**Each Conference document** holds that conference's own content:
+
+| Tab | What it controls |
+| --- | --- |
+| **Main** | Name, dates, city, status, hero image, plus **Edition**, **Year**, **Logo** (shown in the header) and **Header button** |
+| **Extra sections** | About heading, announcement bar (empty shows "Hybrid event…" for hybrid conferences), welcome message from the chair, numbers band, important dates, downloads (event book, programme, with optional cover), scientific programme (type, in person/virtual, title, presenter, affiliation, country, day, time), scientific committee, speakers (with affiliation and country), gallery, video reviews (YouTube links), testimonials, sponsors, venue, accommodation, past editions (open in a new tab), awards, registration fee tiers, next edition. Each is hidden while empty. Long lists (committee, speakers, gallery) show the first few with a "View all" button |
+| **Footer** | Footer text, email, phone, WhatsApp (also shows a floating WhatsApp button), address, social links |
+| **Theme & layout** | Leave empty. Only fill a field when one conference must differ from the shared design (for example its own primary colour); everything else still comes from the shared design. **Section names** renames sections for this conference |
+
+- **Every conference starts with all sections filled** from shared content: its own sessions (also laid out as a three-day programme), stand-in speakers, committee roles, the important-dates template, awards, abstract guidelines and review process, registration categories, venue and accommodation notes, partner logos and photos. Names, dates and fees that are not confirmed read "To be announced". Run `npm run sanity:push` to copy this into Sanity, then replace it with real details. Testimonials stay empty until you add real, permissioned quotes.
+- Abstract guidelines, review process, registration categories, fee deadlines, payment, group discount and cancellation text are shared: edit them in **Conference settings**.
+- **Sections and order:** if you set this list, sections added to the site later will not show until you add them to the list.
+- The header shows the first five section links; the rest are under **More**.
+- **Status** switches the wording: *Concluded* shows "Past edition", "Explore the recap" and "Get notified"; *Upcoming* shows "Register" and "Submit abstract".
 
 ## Files
 

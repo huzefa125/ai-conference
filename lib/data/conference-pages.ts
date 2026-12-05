@@ -939,6 +939,8 @@ export const getPublishedConference = (slug: string) =>
  * page uses the three site colours.
  */
 import type { GroupIcon } from "./conference-groups";
+import { defaultSiteFields, type ConferenceSiteFields } from "./conference-site";
+import { MAGNUS_CONFERENCES } from "./magnus";
 export type { GroupIcon };
 
 export const CONFERENCE_GROUPS: { title: string; icon: GroupIcon; slugs: string[] }[] = [
@@ -1000,13 +1002,30 @@ export const conferenceMenu = () =>
       .map((c) => ({ label: c.shortName, href: `/conferences/${c.slug}` })),
   }));
 
-/** A conference as stored in Sanity: the page content plus its published flag, field group, icon and sort order. */
-export type Conference = ConferencePage & { published: boolean; group: string; groupIcon: GroupIcon; order: number };
+/**
+ * A conference as stored in Sanity: the page content plus its published flag, field group, icon, sort order,
+ * and its own site design (theme, layout, header/hero/footer) with optional extra sections.
+ */
+export type Conference = ConferencePage & ConferenceSiteFields & { published: boolean; group: string; groupIcon: GroupIcon; order: number };
 
-/** Built-in fallback for the Sanity conference documents (and what the seeder pushes). */
-export const LOCAL_CONFERENCES: Conference[] = CONFERENCE_PAGES.map((c, i) => {
+/**
+ * Built-in fallback for the Sanity conference documents (and what the seeder pushes): the real past
+ * conferences run with our partner Magnus Group (lib/data/magnus). The 25 template pages above are kept as
+ * reference only and are no longer published.
+ */
+export const LOCAL_CONFERENCES: Conference[] = MAGNUS_CONFERENCES;
+
+/** The earlier template pages in the Conference shape (unused, kept for reference). */
+export const TEMPLATE_CONFERENCES: Conference[] = CONFERENCE_PAGES.map((c, i) => {
   const g = groupOf(c.slug);
-  return { ...c, published: PUBLISHED_SLUGS.includes(c.slug), group: g.title, groupIcon: g.icon, order: (i + 1) * 10 };
+  return {
+    ...defaultSiteFields(c),
+    ...c,
+    published: PUBLISHED_SLUGS.includes(c.slug),
+    group: g.title,
+    groupIcon: g.icon,
+    order: (i + 1) * 10,
+  };
 });
 
 export { groupId, groupConferences } from "./conference-groups";

@@ -1,6 +1,7 @@
 // Pure (no Next.js / network) so it can be tested with plain Node.
 import { LOCAL_CONTENT, type SiteContent } from "./content-local";
 import type { BlogPost } from "./data/blog";
+import { defaultSiteFields } from "./data/conference-site";
 
 // Image helper: prefer an uploaded asset, fall back to the external URL field.
 const img = (f: string) => `"${f}": coalesce(${f}.asset->url, ${f}Url)`;
@@ -48,14 +49,33 @@ export const QUERY = /* groq */ `{
   },
   "conferences": *[_type == "conference" && defined(slug.current)] | order(order asc, _createdAt asc){
     "slug": slug.current, published, status, name, shortName, field, group, groupIcon, tagline, dates, city, format,
-    ${img("image")}, seo{title, description, keywords}, about, whyAttend, whoShouldAttend, sessions[]{title, text}, order
+    ${img("image")}, seo{title, description, keywords}, about, whyAttend, whoShouldAttend, sessions[]{title, text}, order,
+    edition, year, ${img("logo")}, theme, layout, labels, cta{label, href}, aboutTitle, announcement, partner{name, url},
+    welcome{title, message, name, role, "photo": coalesce(photo.asset->url, photoUrl)},
+    awards[]{title, text}, pricing[]{name, price, note, features, highlighted},
+    nextEdition{title, dates, city, url},
+    stats[]{value, label},
+    speakers[]{name, role, affiliation, country, "photo": coalesce(photo.asset->url, photoUrl)},
+    committee[]{name, role, affiliation, country, "photo": coalesce(photo.asset->url, photoUrl)},
+    program[]{kind, mode, title, presenter, affiliation, country, day, time},
+    importantDates[]{label, date},
+    videos[]{title, url},
+    accommodation{title, text, link, ${img("image")}},
+    pastEditions[]{title, dates, city, url, ${img("image")}},
+    gallery[]{caption, "url": coalesce(image.asset->url, imageUrl)},
+    testimonials[]{quote, name, role},
+    sponsors[]{name, href, "logo": coalesce(logo.asset->url, logoUrl)},
+    venue{name, address, text, mapUrl, ${img("image")}},
+    downloads[]{label, "url": coalesce(file.asset->url, url), ${img("cover")}},
+    footer{about, email, phone, whatsapp, address, socials[]{label, href}}
   },
   "conferenceSettings": *[_id == "conferenceSettings"][0]{
     flagship{label, name, summary, dates, city, href, ${img("image")}},
     intro{title, text},
-    abstracts{why, categories[]{category, format, duration}},
-    registration{inPerson, virtual},
-    faqs[]{q, a}
+    abstracts{why, categories[]{category, format, duration}, guidelines, review},
+    registration{inPerson, virtual, categories, tiers, payment, groups, cancellation},
+    faqs[]{q, a},
+    design{theme, layout}
   },
   "highlights": *[_type == "highlight"] | order(order asc, _createdAt asc){
     eyebrow, title, description, "imageUrl": coalesce(image.asset->url, imageUrl), bgColor
@@ -178,9 +198,9 @@ export function buildContent(raw: Record<string, unknown>): SiteContent {
     // Each Sanity conference is filled from its local twin (same slug), so an empty field never blanks a page.
     conferences: merge(
       L.conferences,
-      (raw.conferences as { slug: string }[] | undefined)?.map((r) => {
+      (raw.conferences as { slug: string; name?: string }[] | undefined)?.map((r) => {
         const local = L.conferences.find((l) => l.slug === r.slug);
-        return local ? merge(local, r) : r;
+        return local ? merge(local, r) : merge(defaultSiteFields({ ...r, name: r.name ?? "" }), r);
       }),
     ),
     conferenceSettings: merge(L.conferenceSettings, raw.conferenceSettings),

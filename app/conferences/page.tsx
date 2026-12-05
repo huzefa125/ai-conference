@@ -137,8 +137,12 @@ export default async function ConferencesPage() {
                     const Icon = ICONS[c.groupIcon] ?? Stethoscope;
                     return (
                       <li key={c.slug}>
+                        {/* Each conference is its own site, so it opens in a new tab. */}
                         <Link
                           href={`/conferences/${c.slug}`}
+                          target="_blank"
+                          rel="noopener"
+                          prefetch={false}
                           className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-200 hover:border-primary"
                         >
                           <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
@@ -152,11 +156,12 @@ export default async function ConferencesPage() {
                             <h4 className="mt-3 font-heading text-xl font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">
                               {c.name}
                             </h4>
-                            <p className="mt-2 flex-1 text-base leading-relaxed text-muted-foreground">{c.tagline}</p>
-                            <div className="mt-6 flex items-center justify-between border-t border-border pt-4 text-sm">
-                              <span className="text-muted-foreground">{c.sessions.length} scientific sessions</span>
-                              <span className="inline-flex items-center gap-1 font-semibold text-primary">
+                            <p className="mt-2 line-clamp-3 flex-1 text-base leading-relaxed text-muted-foreground">{c.tagline || c.about}</p>
+                            <div className="mt-6 flex items-end justify-between gap-4 border-t border-border pt-4 text-sm">
+                              <span className="text-muted-foreground">{[c.edition, c.dates, c.city].filter(Boolean).join(" · ")}</span>
+                              <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-primary">
                                 View <ArrowUpRight aria-hidden className="h-4 w-4" />
+                                <span className="sr-only">(opens in a new tab)</span>
                               </span>
                             </div>
                           </div>
