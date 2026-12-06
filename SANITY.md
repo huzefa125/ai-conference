@@ -116,6 +116,15 @@ Change it once and every conference page follows. Abstract formats, registration
 - The header shows the first five section links; the rest are under **More**.
 - **Status** switches the wording: *Concluded* shows "Past edition", "Explore the recap" and "Get notified"; *Upcoming* shows "Register" and "Submit abstract".
 
+
+## Partner conferences (Magnus Group, Precision Global Conferences)
+
+The conferences on the site are real past editions from our partners: 17 from Magnus Group (`lib/data/magnus`) and 30 from Precision Global Conferences (`lib/data/precision`). The data was collected from each conference's own website. `lib/data/partner-conferences.ts` turns it into conference pages.
+
+- **Images and PDFs are stored on our site** in `public/conferences/<slug>/`, so nothing depends on the partners' servers. After adding or changing data, run `node scripts/download-conference-assets.mjs` (downloads new files, retries failed ones), then `node scripts/optimize-conference-images.mjs` (shrinks large photos).
+- **Each conference has its own colours**, from its own logo where it has one. They are in `brand-colors.json` in each folder. `node scripts/extract-brand-colors.mjs` adds colours for new conferences and keeps hand-edited ones.
+- `npm run sanity:push` copies all of this into Sanity (and unpublishes conferences that are no longer in the code). After that, edit in the Studio.
+
 ## Files
 
 - `sanity.config.ts`: Studio setup (sidebar, the three one-off pages)

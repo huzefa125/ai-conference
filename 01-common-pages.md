@@ -1,6 +1,6 @@
 # Common Pages – Shared Across All Conference Sites
 
-Replace every `[BRACKETED]` placeholder before publishing. These pages work for every conference in `02-conference-pages-1-to-13.md` and `03-conference-pages-14-to-25.md`. Swap in the conference name where you see `[CONFERENCE NAME]`.
+Replace every `[BRACKETED]` placeholder before publishing. These pages work for every conference page (lib/data/magnus and lib/data/precision). Swap in the conference name where you see `[CONFERENCE NAME]`.
 
 ---
 

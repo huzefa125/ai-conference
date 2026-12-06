@@ -1,6 +1,7 @@
 /**
  * Reads each partner conference's logo (falling back to its hero photo) and writes its two main brand
- * colours to lib/data/magnus/brand-colors.json. The site builds each conference's theme from them.
+ * colours to lib/data/{magnus,precision}/brand-colors.json. The site builds each conference's theme from them.
+ * Colours already in a file (e.g. hand-tuned) are kept; delete an entry to re-extract it.
  *
  *   node scripts/extract-brand-colors.mjs
  *
@@ -12,7 +13,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const DATA = join(ROOT, "lib/data/magnus");
+const DATA_DIRS = ["lib/data/magnus", "lib/data/precision"].map((d) => join(ROOT, d));
 
 function rgbToHsl(r, g, b) {
   r /= 255; g /= 255; b /= 255;
@@ -50,11 +51,13 @@ async function palette(file) {
     .sort((a, b) => b.score - a.score);
 }
 
+for (const DATA of DATA_DIRS) {
 const out = {};
 for (const file of readdirSync(DATA).filter((f) => /^batch-\d+\.json$/.test(f)).sort()) {
   for (const c of JSON.parse(readFileSync(join(DATA, file), "utf8"))) {
     let colours = [];
-    for (const src of [c.logo, c.heroImage]) {
+    // A logo shared by the whole organiser (e.g. companylogo) says nothing about this conference.
+    for (const src of [/companylogo/i.test(c.logo ?? "") ? "" : c.logo, c.heroImage]) {
       if (!src || colours.length >= 2) continue;
       try {
         const p = await palette(src);
@@ -69,4 +72,13 @@ for (const file of readdirSync(DATA).filter((f) => /^batch-\d+\.json$/.test(f)).
     console.log(c.slug.padEnd(32), out[c.slug].primary, out[c.slug].accent);
   }
 }
-writeFileSync(join(DATA, "brand-colors.json"), JSON.stringify(out, null, 2) + "\n");
+// Hand-edited files keep their colours: only conferences missing from the file are added.
+const target = join(DATA, "brand-colors.json");
+let existing = {};
+try {
+  existing = JSON.parse(readFileSync(target, "utf8"));
+} catch {
+  // no file yet
+}
+writeFileSync(target, JSON.stringify({ ...out, ...existing }, null, 2) + "\n");
+}

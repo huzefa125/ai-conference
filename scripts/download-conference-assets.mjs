@@ -1,5 +1,5 @@
 /**
- * Downloads every image and PDF referenced by the partner conference data (lib/data/magnus/batch-*.json)
+ * Downloads every image and PDF referenced by the partner conference data (lib/data/{magnus,precision}/batch-*.json)
  * into public/conferences/<slug>/ and rewrites the JSON to the local paths, so the site never depends on
  * another server being up.
  *
@@ -13,7 +13,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const DATA = join(ROOT, "lib/data/magnus");
+const DATA_DIRS = ["lib/data/magnus", "lib/data/precision"].map((d) => join(ROOT, d));
 const PUBLIC = join(ROOT, "public");
 
 const IMAGE_TYPES = { "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp", "image/gif": ".gif", "image/svg+xml": ".svg", "image/avif": ".avif" };
@@ -39,6 +39,8 @@ async function download(url, slug, folder, kind) {
     const type = (res.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
     let ext;
     if (kind === "pdf") {
+      // A web page rather than a PDF (e.g. a past-conferences page): keep it as a plain link.
+      if (type.startsWith("text/html")) return url;
       if (type !== "application/pdf" && type !== "application/octet-stream") throw new Error(`not a PDF (${type})`);
       ext = ".pdf";
     } else {
@@ -74,8 +76,13 @@ async function pool(tasks, size = 6) {
 
 let ok = 0;
 let failed = 0;
-for (const file of readdirSync(DATA).filter((f) => /^batch-\d+\.json$/.test(f)).sort()) {
-  const path = join(DATA, file);
+const files = DATA_DIRS.flatMap((dir) =>
+  readdirSync(dir)
+    .filter((f) => /^batch-\d+\.json$/.test(f))
+    .sort()
+    .map((f) => join(dir, f)),
+);
+for (const path of files) {
   const confs = JSON.parse(readFileSync(path, "utf8"));
   for (const c of confs) {
     console.log(`${c.slug}`);
@@ -96,9 +103,9 @@ for (const file of readdirSync(DATA).filter((f) => /^batch-\d+\.json$/.test(f)).
 
     img(c, "heroImage", "images");
     img(c, "logo", "images");
-    for (const p of [...c.speakers, ...c.committee]) img(p, "photo", "people");
-    for (const g of c.gallery) img(g, "url", "gallery");
-    for (const d of c.downloads) {
+    for (const p of [...(c.speakers ?? []), ...(c.committee ?? [])]) img(p, "photo", "people");
+    for (const g of c.gallery ?? []) img(g, "url", "gallery");
+    for (const d of c.downloads ?? []) {
       img(d, "cover", "pdf");
       pdf(d, "url");
     }
