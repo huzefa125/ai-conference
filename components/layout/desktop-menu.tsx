@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/navigation-menu";
 import { useContent } from "@/components/providers/content-provider";
 import { isActive, navColor, topItem } from "@/components/layout/nav-shared";
-import { groupConferences, groupId } from "@/lib/data/conference-groups";
+import { conferencesByYear } from "@/lib/data/conference-groups";
 import { cn } from "@/lib/utils";
 
 /** Desktop dropdown menu. Loaded by the navbar on wide screens only, so phones never download it. */
@@ -27,7 +27,7 @@ export default function DesktopMenu() {
   // From Sanity: the flagship card (Conference settings) and the published conference pages.
   const FLAGSHIP = conferenceSettings.flagship;
   const PUBLISHED_CONFERENCES = conferences.filter((c) => c.published);
-  const GROUPS = groupConferences(PUBLISHED_CONFERENCES);
+  const YEARS = conferencesByYear(PUBLISHED_CONFERENCES);
   const LATEST_POSTS = posts.slice(0, 3);
   const color = (href: string) => navColor(pathname, href);
 
@@ -54,12 +54,15 @@ export default function DesktopMenu() {
 
           {/* Conferences dropdown */}
           <NavigationMenuItem>
-            <NavigationMenuTrigger className={cn(topItem, color("/conferences"))}>Conferences</NavigationMenuTrigger>
-            {/* All from Sanity. Flagship card + the field groups (earlier style). Hovering a group opens a
-                small child menu with that group's conference pages (/conferences/<slug>). */}
+            <NavigationMenuTrigger className={cn(topItem, color("/conferences"))}>Past Conferences</NavigationMenuTrigger>
+            {/* All from Sanity. Flagship card + one column per year (newest first), each listing that
+                year's conference pages (/conferences/<slug>, new tab); long years scroll. */}
             <NavigationMenuContent>
-              <ul className="grid gap-2 p-4 md:w-[560px] lg:w-[min(960px,calc(100vw-4rem))] lg:grid-cols-[240px_1fr_1fr_1fr]">
-                <li className="lg:row-span-3">
+              <ul
+                className="grid gap-2 p-4 md:w-[560px] lg:w-[min(960px,calc(100vw-4rem))] lg:grid-cols-[240px_repeat(var(--years),minmax(0,1fr))]"
+                style={{ "--years": Math.max(YEARS.length, 1) } as React.CSSProperties}
+              >
+                <li className="lg:row-span-2">
                   <NavigationMenuLink
                     render={
                       <Link
@@ -81,44 +84,33 @@ export default function DesktopMenu() {
                   </NavigationMenuLink>
                 </li>
 
-                {GROUPS.map((g) => (
-                  <li key={g.title} className="group/item relative">
-                    <NavigationMenuLink
-                      className="flex-row items-center justify-between gap-2 rounded-lg p-3 group-hover/item:bg-accent"
-                      render={<Link href={`/conferences#${groupId(g.title)}`} />}
-                    >
-                      <span>
-                        <span className="block text-sm font-semibold leading-snug text-foreground">{g.title}</span>
-                        <span className="mt-1 block text-xs leading-snug text-muted-foreground">
-                          {g.items.length} {g.items.length === 1 ? "conference" : "conferences"}
-                        </span>
+                {YEARS.map((y) => (
+                  <li key={y.title} className="flex min-w-0 flex-col">
+                    <p className="flex items-baseline justify-between gap-2 border-b border-border/60 px-3 pb-2 pt-1">
+                      <span className="text-sm font-bold text-foreground">{y.title}</span>
+                      <span className="text-xs text-muted-foreground">
+                        {y.items.length} {y.items.length === 1 ? "conference" : "conferences"}
                       </span>
-                      <ChevronRight aria-hidden className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform duration-200 group-hover/item:translate-x-0.5 group-hover/item:text-primary" />
-                    </NavigationMenuLink>
-
-                    {/* Child menu: opens on hover / keyboard focus, just below the group.
-                        Padding (not margin) bridges the gap so the hover path is unbroken. */}
-                    <div className="invisible absolute left-3 top-full z-50 translate-y-1 pt-1 opacity-0 transition-[opacity,transform,visibility] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within/item:visible group-focus-within/item:translate-y-0 group-focus-within/item:opacity-100 group-hover/item:visible group-hover/item:translate-y-0 group-hover/item:opacity-100">
-                      <ul className="w-[320px] rounded-xl border border-border bg-popover p-2 shadow-lg">
-                        {g.items.map((c) => (
-                          <li key={c.slug}>
-                            <NavigationMenuLink
-                              className={cn(
-                                "rounded-lg px-3 py-2.5 text-sm font-medium leading-snug text-foreground",
-                                pathname === `/conferences/${c.slug}` && "bg-accent text-primary",
-                              )}
-                              render={<Link href={`/conferences/${c.slug}`} target="_blank" rel="noopener" prefetch={false} />}
-                            >
-                              {c.name}
-                            </NavigationMenuLink>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                    </p>
+                    <ul className="mt-1 max-h-[min(22rem,calc(100vh-14rem))] overflow-y-auto overscroll-contain pr-1">
+                      {y.items.map((c) => (
+                        <li key={c.slug}>
+                          <NavigationMenuLink
+                            className={cn(
+                              "rounded-lg px-3 py-2 text-sm font-medium leading-snug text-foreground hover:bg-accent hover:text-primary",
+                              pathname === `/conferences/${c.slug}` && "bg-accent text-primary",
+                            )}
+                            render={<Link href={`/conferences/${c.slug}`} target="_blank" rel="noopener" prefetch={false} />}
+                          >
+                            {c.name}
+                          </NavigationMenuLink>
+                        </li>
+                      ))}
+                    </ul>
                   </li>
                 ))}
 
-                <li className="lg:col-span-3">
+                <li className="lg:col-[2/-1]">
                   <NavigationMenuLink
                     render={
                       <Link
@@ -127,7 +119,7 @@ export default function DesktopMenu() {
                       />
                     }
                   >
-                    All {PUBLISHED_CONFERENCES.length} conferences <ArrowRight className="h-3.5 w-3.5 text-tertiary-strong" />
+                    All {PUBLISHED_CONFERENCES.length} past conferences <ArrowRight className="h-3.5 w-3.5 text-tertiary-strong" />
                   </NavigationMenuLink>
                 </li>
               </ul>

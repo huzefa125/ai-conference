@@ -133,7 +133,7 @@ const useWide = () => React.useSyncExternalStore(subscribeWide, () => window.mat
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
-  { href: "/conferences", label: "Conferences", menu: true },
+  { href: "/conferences", label: "Past Conferences", menu: true },
   { href: "/blog", label: "Blog", menu: true },
   { href: "/contact", label: "Contact" },
 ];

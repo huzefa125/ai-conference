@@ -4,23 +4,14 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, ArrowRight, Baby, Brain, ChevronDown, HeartPulse, Mail, Ribbon, Stethoscope, type LucideIcon } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronDown, Mail, type LucideIcon } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { useContent } from "@/components/providers/content-provider";
 import { isActive } from "@/components/layout/nav-shared";
 import type { NavbarCta, NavbarLogo } from "@/components/layout/navbar";
-import { groupConferences, type GroupIcon } from "@/lib/data/conference-groups";
+import { conferencesByYear } from "@/lib/data/conference-groups";
 import { cn } from "@/lib/utils";
-
-const GROUP_ICONS: Record<GroupIcon, LucideIcon> = {
-  stethoscope: Stethoscope,
-  activity: Activity,
-  brain: Brain,
-  ribbon: Ribbon,
-  baby: Baby,
-  "heart-pulse": HeartPulse,
-};
 
 /** Phone menu panel. Loaded by the navbar the first time the menu button is tapped. */
 export default function MobileMenu({
@@ -41,7 +32,7 @@ export default function MobileMenu({
   // From Sanity: the flagship card (Conference settings) and the published conference pages.
   const FLAGSHIP = conferenceSettings.flagship;
   const PUBLISHED_CONFERENCES = conferences.filter((c) => c.published);
-  const GROUPS = groupConferences(PUBLISHED_CONFERENCES);
+  const YEARS = conferencesByYear(PUBLISHED_CONFERENCES);
   const LATEST_POSTS = posts.slice(0, 3);
   const close = () => onOpenChange(false);
 
@@ -62,7 +53,7 @@ export default function MobileMenu({
           <MobileLink index={0} href="/" label="Home" active={pathname === "/"} onClick={close} />
           <MobileLink index={1} href="/about" label="About" active={isActive(pathname, "/about")} onClick={close} />
 
-          <MobileSection index={2} label="Conferences" active={isActive(pathname, "/conferences")}>
+          <MobileSection index={2} label="Past Conferences" active={isActive(pathname, "/conferences")}>
             {/* Flagship */}
             <Link href={FLAGSHIP.href} onClick={close} className="group/f flex items-center gap-3 rounded-xl bg-secondary p-4 transition-colors active:bg-accent">
               <span className="min-w-0 flex-1">
@@ -74,10 +65,10 @@ export default function MobileMenu({
               <ArrowRight className="h-4 w-4 text-primary transition-transform duration-200 group-hover/f:translate-x-0.5" />
             </Link>
 
-            {/* Field groups, each opening its conference pages */}
+            {/* Years, newest first, each opening its conference pages */}
             <div className="mt-2">
-              {GROUPS.map((g) => (
-                <MobileSubgroup key={g.title} title={g.title} icon={GROUP_ICONS[g.icon] ?? Stethoscope} count={g.items.length}>
+              {YEARS.map((g) => (
+                <MobileSubgroup key={g.title} title={g.title} icon={CalendarDays} count={g.items.length}>
                   <ul className="mb-2 ml-4 border-l border-border pl-4">
                     {g.items.map((c) => (
                       <li key={c.slug}>
@@ -101,7 +92,7 @@ export default function MobileMenu({
               ))}
             </div>
             <Link href="/conferences" onClick={close} className="group/a mt-1 inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-primary">
-              All {PUBLISHED_CONFERENCES.length} conferences <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/a:translate-x-0.5" />
+              All {PUBLISHED_CONFERENCES.length} past conferences <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/a:translate-x-0.5" />
             </Link>
           </MobileSection>
 
@@ -222,7 +213,7 @@ function MobileSection({ index, label, active, children }: { index: number; labe
   );
 }
 
-/** A field group inside Conferences: icon, name, count; opens its conference pages. */
+/** A year inside Conferences: icon, year, count; opens its conference pages. */
 function MobileSubgroup({ title, icon: Icon, count, children }: { title: string; icon: LucideIcon; count: number; children: React.ReactNode }) {
   const [open, setOpen] = React.useState(false);
   return (
