@@ -41,11 +41,3 @@ export function pageMeta({
 }
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
-
-export function breadcrumbs(items: { name: string; path: string }[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: absoluteUrl(x.path) })),
-  };
-}

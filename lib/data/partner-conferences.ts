@@ -146,7 +146,8 @@ function toConference(r: RawPartnerConference, group: PartnerGroup, order: numbe
     status: "concluded",
     image: r.heroImage || gallery[0]?.url || "/images/hall.jpg",
     seo: {
-      title: `${r.name} ${r.year}${edition ? ` | ${edition}` : ""}, ${place}`,
+      // Kept short so search results don't cut it off: name, year and the city alone ("Boston", not "Boston, Massachusetts, USA").
+      title: `${r.name} ${r.year} | ${place.split(",")[0].trim()}`,
       description,
       keywords: [r.field ?? "", `${r.field ?? ""} conference ${r.year}`, r.shortName ?? "", place].filter(Boolean),
     },

@@ -3,19 +3,24 @@ import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import { SmartImage } from "@/components/ui/smart-image";
 import { pageMeta } from "@/lib/seo";
+import { collectionGraph } from "@/lib/structured-data";
+import { JsonLd } from "@/components/seo/json-ld";
 import PageShell from "@/components/layout/page-shell";
 import BlogCard from "@/components/sections/blog-card";
 import { formatDate } from "@/lib/data/blog";
 import { getContent } from "@/lib/content";
 
+const DESCRIPTION = "Event news, speaker insights and practical tips from the Atlas Global team.";
+
 export const metadata: Metadata = pageMeta({
   title: "Blog | Atlas Global 2026",
-  description: "Event news, speaker insights and practical tips from the Atlas Global team.",
+  description: DESCRIPTION,
   path: "/blog",
 });
 
 export default async function BlogPage() {
-  const [featured, ...rest] = (await getContent()).posts;
+  const { posts } = await getContent();
+  const [featured, ...rest] = posts;
 
   return (
     <PageShell>
@@ -64,6 +69,15 @@ export default async function BlogPage() {
           </div>
         </div>
       </section>
+      <JsonLd
+        data={collectionGraph({
+          name: "Blog",
+          path: "/blog",
+          description: DESCRIPTION,
+          items: posts.map((p) => ({ name: p.title, path: `/blog/${p.slug}` })),
+          crumbs: [{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }],
+        })}
+      />
     </PageShell>
   );
 }

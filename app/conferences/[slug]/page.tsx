@@ -3,9 +3,9 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ConferenceSite } from "@/components/conference-site/site";
-import { breadcrumbs, pageMeta } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
+import { conferenceGraph } from "@/lib/structured-data";
 import { getContent } from "@/lib/content";
-import type { Conference } from "@/lib/data/conference-pages";
 import { ORGANIZER } from "@/lib/data/conference-common";
 import { resolveDesign } from "@/lib/data/conference-site";
 
@@ -57,26 +57,7 @@ async function ConferenceContent({ params }: { params: PageProps<"/conferences/[
   return (
     <>
       <ConferenceSite conference={c} settings={conferenceSettings} />
-      <EventSchema c={c} />
-      <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "Conferences", path: "/conferences" }, { name: c.name, path: `/conferences/${c.slug}` }])} />
+      <JsonLd data={conferenceGraph(c)} />
     </>
   );
-}
-
-function EventSchema({ c }: { c: Conference }) {
-  // Event rich results need a start date and a place. Nothing is invented: until the data has
-  // dates and a city, no Event markup is output.
-  if (!c.dates || !c.city) return null;
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "Event",
-    name: c.name,
-    description: c.seo.description,
-    startDate: c.dates,
-    eventStatus: "https://schema.org/EventScheduled",
-    eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode",
-    location: { "@type": "Place", name: c.city, address: c.city },
-    organizer: { "@type": "Organization", name: ORGANIZER },
-  };
-  return <JsonLd data={data} />;
 }

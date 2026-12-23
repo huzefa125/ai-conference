@@ -7,7 +7,8 @@ import { sharedClientContent } from "@/lib/content-client";
 import { ContentProvider } from "@/components/providers/content-provider";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { JsonLd } from "@/components/seo/json-ld";
-import { ORGANIZATION_ID, SITE_NAME, SITE_URL, absoluteUrl, pageMeta } from "@/lib/seo";
+import { SITE_NAME, SITE_URL, pageMeta } from "@/lib/seo";
+import { siteGraph } from "@/lib/structured-data";
 
 // The whole site is static: every page is generated at build time, and the build fails
 // if anything would need to render per request.
@@ -101,15 +102,7 @@ export default async function RootLayout({
     // React loads. It only covers this element's own attributes, not the page inside it.
     <html lang="en" suppressHydrationWarning className={`${plexSans.variable} ${jakarta.variable} ${mono.variable} ${display.variable} ${serif.variable} scroll-smooth`}>
       <body className="min-h-screen bg-[#FFFFFF] text-[#0a0f1c] antialiased font-sans selection:bg-[#0052ff] selection:text-[#FFFFFF]">
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@graph": [
-              { "@type": "Organization", "@id": ORGANIZATION_ID, name: SITE_NAME, url: SITE_URL, logo: absoluteUrl("/icon-512.png") },
-              { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL, inLanguage: "en", publisher: { "@id": ORGANIZATION_ID } },
-            ],
-          }}
-        />
+        <JsonLd data={siteGraph()} />
         <ContentProvider value={sharedClientContent(content)}>
           <MotionProvider>{children}</MotionProvider>
         </ContentProvider>

@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { iconFor } from "@/lib/icons";
 import { getContent } from "@/lib/content";
 import { homeClientContent } from "@/lib/content-client";
-import { ORGANIZATION_ID, SITE_URL, absoluteUrl } from "@/lib/seo";
+import { homeGraph } from "@/lib/structured-data";
 import { ContentProvider } from "@/components/providers/content-provider";
 import { JsonLd } from "@/components/seo/json-ld";
 import { DeferredMain } from "@/components/layout/deferred-sections";
@@ -93,40 +93,8 @@ export default async function Page() {
       </DeferredMain>
       <SiteFooter id="contact" />
     </div>
-      <HomeSchema faqs={content.faqs} summary={content.conferenceSettings.flagship.summary} />
+      <JsonLd data={homeGraph({ faqs: content.faqs, summary: content.conferenceSettings.flagship.summary })} />
     </ContentProvider>
   );
 }
 
-/** The summit and its FAQ for search engines. No prices or street address: those are not confirmed yet. */
-function HomeSchema({ faqs, summary }: { faqs: { q: string; a: string }[]; summary: string }) {
-  return (
-    <JsonLd
-      data={{
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Event",
-            name: "Atlas Global Summit 2026",
-            description: summary,
-            startDate: "2026-11-18T09:00:00+05:30",
-            endDate: "2026-11-20T18:00:00+05:30",
-            eventStatus: "https://schema.org/EventScheduled",
-            eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode",
-            location: [
-              { "@type": "Place", name: "Hyderabad", address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" } },
-              { "@type": "VirtualLocation", url: SITE_URL },
-            ],
-            image: [absoluteUrl("/og.jpg")],
-            url: SITE_URL,
-            organizer: { "@id": ORGANIZATION_ID },
-          },
-          {
-            "@type": "FAQPage",
-            mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-          },
-        ],
-      }}
-    />
-  );
-}
