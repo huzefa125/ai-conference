@@ -45,11 +45,11 @@ export interface NavbarProps {
 export function Navbar({
   logo = {
     src: "/atlas-logo.png",
-    alt: "Atlas Conferences & Events",
+    alt: "Atlas Global",
     href: "/",
   },
   ctaButton = {
-    text: "Get tickets",
+    text: "Register now",
   },
   className = "",
 }: NavbarProps) {
@@ -67,7 +67,7 @@ export function Navbar({
           <div className="relative h-16 sm:h-20 w-56 sm:w-72 md:w-80 overflow-hidden flex items-center">
             <Image
               src={logo.src || "/atlas-logo.png"}
-              alt={logo.alt || "Atlas Conferences & Events"}
+              alt={logo.alt || "Atlas Global"}
               fill
               loading="eager"
               className="object-contain object-left group-hover:scale-105 transition-transform duration-200"
@@ -86,7 +86,7 @@ export function Navbar({
         <div className="flex items-center space-x-4">
           {ctaHref ? (
             <Link href={ctaHref} className={`atlas-btn hidden md:inline-flex ${ctaButton.className || ""}`}>
-                {ctaButton.text || "Get tickets"} <ArrowRight className="ml-1 w-4 h-4" />
+                {ctaButton.text || "Register now"} <ArrowRight className="ml-1 w-4 h-4" />
             </Link>
           ) : (
             <Button
@@ -94,7 +94,7 @@ export function Navbar({
               onClick={ctaButton.onClick}
               className={`atlas-btn hidden md:inline-flex ${ctaButton.className ||""}`}
             >
-              {ctaButton.text || "Get tickets"} <ArrowRight className="ml-1 w-4 h-4" />
+              {ctaButton.text || "Register now"} <ArrowRight className="ml-1 w-4 h-4" />
             </Button>
           )}
 

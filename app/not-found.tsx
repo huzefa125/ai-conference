@@ -4,7 +4,7 @@ import { ArrowLeftIcon } from "@phosphor-icons/react/ssr";
 import PageShell from "@/components/layout/page-shell";
 
 export const metadata: Metadata = {
-  title: "Page not found | Atlas Global 2026",
+  title: "Page not found | Atlas Global",
 };
 
 export default function NotFound() {

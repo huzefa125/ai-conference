@@ -2,14 +2,18 @@
 
 import * as React from "react";
 
-// Event window in IST. Drives the live status line in the blue date block.
-const EVENT_START = new Date("2026-11-18T09:00:00+05:30").getTime();
-const EVENT_END = new Date("2026-11-20T18:00:00+05:30").getTime();
+// Event window in the host city's local time, as ISO strings with the UTC offset, e.g.
+// { start: "2027-05-12T09:00:00-05:00", end: "2027-05-14T17:00:00-05:00" }.
+// PLACEHOLDER: null until the dates are confirmed; the status line then reads "Dates to be announced".
+const EVENT_WINDOW = null as { start: string; end: string } | null;
+const EVENT_START = EVENT_WINDOW ? new Date(EVENT_WINDOW.start).getTime() : NaN;
+const EVENT_END = EVENT_WINDOW ? new Date(EVENT_WINDOW.end).getTime() : NaN;
 
 /** Countdown before the event, "live" during it, a wrap line after. Client-only to avoid hydration drift. */
 export function EventStatus() {
   const [now, setNow] = React.useState<number | null>(null);
   React.useEffect(() => {
+    if (!EVENT_WINDOW) return;
     const tick = () => setNow(Date.now());
     const first = window.setTimeout(tick, 0);
     // Once the event is over the line never changes, so there is nothing to keep ticking for.
@@ -23,8 +27,8 @@ export function EventStatus() {
     };
   }, []);
 
-  let content: React.ReactNode = null;
-  if (now !== null) {
+  let content: React.ReactNode = EVENT_WINDOW ? null : <span>Dates to be announced</span>;
+  if (EVENT_WINDOW && now !== null) {
     if (now < EVENT_START) {
       const t = Math.floor((EVENT_START - now) / 1000);
       const p = (n: number) => String(n).padStart(2, "0");
@@ -46,7 +50,7 @@ export function EventStatus() {
         </span>
       );
     } else {
-      content = <span>That&apos;s a wrap. Thank you, Hyderabad</span>;
+      content = <span>That&apos;s a wrap. Thank you for joining us</span>;
     }
   }
 

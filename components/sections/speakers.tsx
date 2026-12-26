@@ -21,7 +21,7 @@ export default function Speakers({
   className = "",
   speakers: speakersProp,
   title = "Speakers",
-  subtitle = "Clinicians, nurses, midwives and researchers who share what the evidence showed and what changed practice.",
+  subtitle = "Physicians, researchers, professors, clinicians and healthcare leaders. Speakers are announced here as they confirm.",
 }: SpeakersProps) {
   const content = useContent();
   const speakers = speakersProp ?? content.speakers;
@@ -44,7 +44,7 @@ export default function Speakers({
         </div>
 
         <p className="atlas-note mt-8 text-center font-mono text-sm text-muted-foreground">
-          More speakers are added as they confirm.
+          Speaker placeholders shown. Confirmed speakers will be announced here.
         </p>
       </div>
     </section>

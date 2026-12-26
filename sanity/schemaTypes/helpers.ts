@@ -25,11 +25,11 @@ export const orderField = defineField({
 });
 
 export const TRACK_OPTIONS = [
-  { title: "Clinical Medicine", value: "clinical-medicine" },
-  { title: "Nursing & Midwifery", value: "nursing-midwifery" },
-  { title: "Public Health & Epidemiology", value: "public-health" },
-  { title: "Biomedical Research", value: "biomedical-research" },
-  { title: "Digital Health & Data", value: "digital-health" },
+  { title: "Clinical Medicine & Specialty Care", value: "clinical-medicine" },
+  { title: "Nursing & Advanced Practice", value: "nursing-midwifery" },
+  { title: "Public Health & Population Health", value: "public-health" },
+  { title: "Biomedical & Translational Research", value: "biomedical-research" },
+  { title: "Digital Health, AI & Healthcare Technology", value: "digital-health" },
 ];
 
 /** Dropdown of the icons the site can render (see lib/icons.ts). */

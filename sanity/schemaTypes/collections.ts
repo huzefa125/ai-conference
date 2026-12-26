@@ -41,7 +41,7 @@ export const agendaDay = defineType({
   fields: [
     defineField({ name: "dayId", title: "Day ID", type: "string", description: 'e.g. "day-1"', validation: (r) => r.required() }),
     defineField({ name: "label", type: "string", description: 'e.g. "Day 1"', validation: (r) => r.required() }),
-    defineField({ name: "date", type: "string", description: 'e.g. "Wed, Nov 18"', validation: (r) => r.required() }),
+    defineField({ name: "date", type: "string", description: 'e.g. "Wed, May 12"', validation: (r) => r.required() }),
     defineField({
       name: "sessions",
       type: "array",
@@ -83,6 +83,7 @@ export const ticket = defineType({
     defineField({ name: "name", type: "string", validation: (r) => r.required() }),
     defineField({ name: "tagline", type: "string" }),
     defineField({ name: "price", title: "Price (USD)", type: "number", description: 'Leave empty to show "Custom".' }),
+    defineField({ name: "priceLabel", title: "Price placeholder", type: "string", description: 'Shown while the price is empty, e.g. "$[PRICE]". Leave both empty to show "Custom".' }),
     defineField({ name: "priceNote", type: "string", description: 'e.g. "per person"' }),
     defineField({ name: "features", type: "array", of: [{ type: "string" }] }),
     defineField({ name: "cta", title: "Button text", type: "string" }),

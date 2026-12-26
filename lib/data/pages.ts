@@ -1,32 +1,38 @@
-// SAMPLE COPY: the About and Contact pages use placeholder facts and contact details.
-// Replace every value below with confirmed information before launch.
+// About and Contact page copy. Values in [SQUARE BRACKETS] are placeholders: replace them with confirmed
+// information before launch.
 
 export const ABOUT = {
   hero: {
     eyebrow: "About Atlas Global",
-    title: "Where evidence meets the bedside.",
+    title: "Connecting research, practice and people.",
     // Big uppercase headline, one entry per line; the last line is set in brand blue.
-    lines: ["Built for", "people who", "deliver care."],
+    lines: ["Where research", "meets", "practice."],
     // Accent line (display font) under the headline.
-    note: "...and the evidence behind it.",
-    caption: "The main hall",
+    note: "...international healthcare conferences.",
+    caption: "Scientific session",
     link: { label: "Read our story", href: "#story" },
-    text: "Atlas Global is a three-day summit for the people who deliver and study care: clinicians, nurses, midwives, public-health teams, biomedical researchers and digital-health teams, together in Hyderabad.",
+    text: "Atlas Global brings healthcare professionals, researchers and industry leaders together at international healthcare conferences for scientific exchange and clinical education.",
   },
   story: {
     title: "Why we run Atlas Global",
     paragraphs: [
-      "Most medical conferences are a parade of polished results. We wanted one about what the evidence showed, and what didn't work on the ward.",
-      "So every session at Atlas Global comes from someone doing the work: on the ward, in the clinic, in the community or in the lab. Talks cover the evidence, what changed practice, what didn't work and what it cost; workshops are hands-on, and the evenings are designed so you actually meet the people you came to meet.",
-      "The summit is organised by Atlas Conferences & Events, with a programme committee of practising clinicians and researchers that reads every talk proposal and poster abstract.",
+      "Healthcare advances when research reaches practice. We build scientific meetings where new evidence, clinical experience and industry innovation meet in the same room.",
+      "Every Atlas Global program is built around peer-reviewed abstracts, invited keynotes and hands-on clinical workshops. Sessions cover the evidence, how it was generated, what changed practice and what did not, with time for questions and discussion.",
+      "Our conferences are organized by Atlas Global with a scientific committee of practicing clinicians, researchers and academics who review every abstract and shape each program.",
     ],
     // Same word-by-word reveal as the home page statement; pills mark the key phrases.
     leadSegments: [
-      { text: "Most medical conferences are a parade of polished results. We wanted one about" },
-      { text: "what the evidence showed", pill: "accent-solid" as const },
-      { text: ", and" },
-      { text: "what didn't work", pill: "maroon-solid" as const },
-      { text: "on the ward." },
+      { text: "Healthcare advances when" },
+      { text: "research", pill: "accent-solid" as const },
+      { text: "reaches" },
+      { text: "clinical practice", pill: "maroon-solid" as const },
+      { text: ". Our healthcare conferences bring people together to share evidence and ideas." },
+    ],
+    // Three short pillars under the statement (code-only, like leadSegments).
+    pillars: [
+      { title: "Peer-reviewed science", text: "Scientific conferences featuring peer-reviewed abstracts, invited keynotes and hands-on clinical workshops." },
+      { title: "Clinician-led programs", text: "Practicing clinicians, researchers and academics review abstracts and help shape the scientific program." },
+      { title: "Evidence to practice", text: "Healthcare professionals share research, discuss clinical practice and connect across disciplines." },
     ],
     image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&q=80&fit=crop",
     image2: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=900&q=80&fit=crop",
@@ -36,51 +42,52 @@ export const ABOUT = {
   // Core values: header copy, an accent line, then a 3x2 grid on the About page.
   valuesIntro: {
     eyebrow: "What we stand for",
-    text: "The rules we use to pick speakers, review abstracts and run the three days. If a decision breaks one of these, we change the decision.",
-    note: "six promises, no hype.",
+    text: "The principles we use to select speakers, review abstracts and run every conference. If a decision breaks one of these, we change the decision.",
+    note: "six commitments, no hype.",
   },
   values: [
-    { title: "Practitioners first", text: "Speakers are chosen for the work they have done, not for the title on their badge. We would rather hear from the ward nurse who ran the audit than the press release that announced it." },
-    { title: "Evidence, not hype", text: "Every talk shows how the work was done: the study design, the data, what changed practice and what didn't. No spin, and no sales pitches dressed up as keynotes." },
-    { title: "Built for conversation", text: "Small workshops, poster sessions, shared lunches and open evenings keep the three days conversational, so you leave with colleagues and collaborators, not just notes." },
-    { title: "Open across disciplines", text: "Students, nurses, midwives, consultants, epidemiologists and researchers from every track sit in the same sessions. A good question matters more than seniority." },
-    { title: "Respect for your time", text: "Sessions start on time, talks stay focused and every track is planned so you never sit through filler. We know most of you are taking leave from a rota to be here." },
-    { title: "Shared by default", text: "Slides, posters, protocols and recordings are shared after the event, so your whole team benefits, not just the people who attended." },
+    { title: "Scientific rigor", text: "Every abstract is peer reviewed by the scientific committee, and every session shows its methods: the study design, the data and the limitations." },
+    { title: "Evidence, not hype", text: "Industry and innovation are welcome on the program, but claims are held to the same standard as any clinical evidence. No sales pitches dressed up as keynotes." },
+    { title: "Built for collaboration", text: "Workshops, poster sessions, receptions and exhibitor showcases are designed so you leave with collaborators and contacts, not just notes." },
+    { title: "Open across disciplines", text: "Physicians, nurses, physical therapists, researchers, educators and students share the same sessions. A good question matters more than seniority." },
+    { title: "Respect for your time", text: "Sessions start on time, talks stay focused and every track is planned to avoid filler. We know clinicians take time away from patients to attend." },
+    { title: "Transparency", text: "We do not claim accreditation, partnerships or speakers we have not confirmed. What you read on this site is what you get at the conference." },
   ],
-  // SAMPLE TEAM: fictional names with stock portraits (Unsplash). Replace with the real team and their photos.
+  // PLACEHOLDER TEAM: names are placeholders and the portraits are stock photos (Unsplash). Replace both with the real team.
   team: [
-    { name: "Arjun Varma", role: "Summit Director", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&fit=crop&crop=faces", linkedin: "#" },
-    { name: "Sana Kapoor", role: "Head of Programme", photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80&fit=crop&crop=faces", linkedin: "#" },
-    { name: "Dev Malhotra", role: "Partnerships Lead", photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80&fit=crop&crop=faces", linkedin: "#" },
-    { name: "Leela Menon", role: "Attendee Experience", photo: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&q=80&fit=crop&crop=faces", linkedin: "#" },
-    { name: "Kabir Sethi", role: "Production Lead", photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80&fit=crop&crop=faces", linkedin: "#" },
-    { name: "Tara Bose", role: "Speaker Relations", photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&q=80&fit=crop&crop=faces", linkedin: "#" },
+    { name: "[TEAM MEMBER NAME]", role: "Conference Director", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&fit=crop&crop=faces", linkedin: "#" },
+    { name: "[TEAM MEMBER NAME]", role: "Scientific Program Lead", photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80&fit=crop&crop=faces", linkedin: "#" },
+    { name: "[TEAM MEMBER NAME]", role: "Partnerships Lead", photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80&fit=crop&crop=faces", linkedin: "#" },
+    { name: "[TEAM MEMBER NAME]", role: "Attendee Experience", photo: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&q=80&fit=crop&crop=faces", linkedin: "#" },
+    { name: "[TEAM MEMBER NAME]", role: "Production Lead", photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80&fit=crop&crop=faces", linkedin: "#" },
+    { name: "[TEAM MEMBER NAME]", role: "Speaker Relations", photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&q=80&fit=crop&crop=faces", linkedin: "#" },
   ],
-  // SAMPLE QUOTE from the (fictional) team above. Replace with a real one.
+  // PLACEHOLDER QUOTE: replace with a real, attributed quote from the team.
   teamQuote: {
-    text: "We build the meeting we always wanted to attend: talks about how care was really delivered and studied, honest speakers and rooms where you can actually meet people.",
-    name: "Arjun Varma",
-    role: "Summit Director",
+    text: "[TEAM QUOTE: a short statement from the conference director about why Atlas Global exists.]",
+    name: "[TEAM MEMBER NAME]",
+    role: "Conference Director",
     photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&fit=crop&crop=faces",
   },
+  // Host-country section. City-specific facts are added once the host city is confirmed.
   city: {
-    title: "Why Hyderabad",
-    text: "We chose Hyderabad because a lot of the work is already happening here. The city has a large concentration of hospitals and medical colleges, national research institutes and one of India's largest life-sciences clusters, and it is easy to reach and a great place to spend three days.",
-    coords: "17.3850° N, 78.4867° E",
-    image: "https://images.unsplash.com/photo-1657981630164-769503f3a9a8?w=1000&q=80&fit=crop",
+    title: "Why the United States",
+    text: "The United States brings together academic medicine, biomedical research and healthcare innovation. It offers a setting for clinicians, researchers and industry professionals from around the world to share ideas and build connections.",
+    coords: "[US CITY], [STATE]",
+    image: "/images/stage.jpg",
     facts: [
-      { icon: "Buildings", title: "A city of hospitals", text: "Many large hospitals and medical colleges, plus national institutes such as CCMB working on cell and molecular biology." },
-      { icon: "Dna", title: "Genome Valley", text: "A large life-sciences cluster on the edge of the city, with biomedical labs, vaccine makers and diagnostics teams close by." },
-      { icon: "AirplaneTilt", title: "Easy to reach", text: "Rajiv Gandhi International Airport (HYD) has domestic and international connections." },
-      { icon: "ForkKnife", title: "Worth the trip", text: "From the Charminar to Hyderabadi biryani, the evenings are part of the experience." },
+      { icon: "Buildings", title: "Academic medicine", text: "A dense network of teaching hospitals, academic medical centers and schools of medicine, nursing and public health." },
+      { icon: "Dna", title: "Research and innovation", text: "A large biomedical, pharmaceutical, medical-technology and digital-health sector working from lab to clinic." },
+      { icon: "AirplaneTilt", title: "A global meeting place", text: "An opportunity for healthcare professionals from the United States and abroad to connect across disciplines." },
+      { icon: "ForkKnife", title: "[HOST CITY HIGHLIGHT]", text: "[Add a confirmed reason to visit the host city, such as its medical district, universities or attractions.]" },
     ],
   },
   process: {
-    title: "How the programme is built",
+    title: "How the program is built",
     steps: [
-      { label: "Open call", text: "Clinicians, nurses, midwives, public-health teams and researchers submit a talk proposal or poster abstract for one of the five tracks." },
-      { label: "Committee review", text: "A programme committee drawn from each discipline reads every submission against the same criteria." },
-      { label: "Curated tracks", text: "Accepted talks and posters are grouped into tracks and scheduled across three days." },
+      { label: "Call for abstracts", text: "Physicians, nurses, physical therapists, researchers and academics submit original research, case studies, reviews, trials and quality improvement projects for one of the five tracks." },
+      { label: "Peer review", text: "At least two members of the scientific committee review each abstract against the same criteria: originality, scientific quality, clarity and relevance." },
+      { label: "Curated tracks", text: "Accepted abstracts are scheduled as oral, poster or e-poster presentations alongside invited keynotes, panels and workshops across three days." },
     ],
   },
   // Closing "passes" section: headline on the left, two ticket-shaped cards on the right.
@@ -90,28 +97,28 @@ export const ABOUT = {
     titleMid: "at",
     titleBrand: "Atlas",
     titleTail: "Global",
-    text: "Three days of talks, workshops, posters and the people delivering and studying care.",
+    text: "Three days of keynotes, scientific sessions, workshops and research presentations.",
     cards: [
       {
         variant: "perforated" as const,
         tag: "Teams of 5+",
         title: "Bring your whole team",
-        text: "Group passes for wards, departments, practices and research groups, one invoice and seats together for every session. Tell us how many are coming and we'll put an offer together.",
-        cta: { label: "Plan a group booking", href: "/contact?topic=Group%20or%20team%20booking" },
+        text: "Group registration for departments, hospitals, universities and research groups, with one invoice and seats together. Tell us how many are coming and we'll put an offer together.",
+        cta: { label: "Plan a group registration", href: "/contact?topic=Group%20registration" },
       },
       {
         variant: "notched" as const,
         tag: "Admit one",
-        title: "Get your ticket now",
-        text: "Talks, hands-on workshops, poster sessions, lunches and the evenings, plus recordings and a certificate of attendance after the event.",
+        title: "Register now",
+        text: "Keynotes, scientific sessions, hands-on workshops, poster sessions and networking, plus recordings and a certificate of attendance after the event.",
         cta: { label: "Choose your pass", href: "/#tickets" },
       },
     ],
   },
   cta: {
-    title: "Join us in Hyderabad",
-    text: "Three days of talks, workshops and the people delivering and studying care. Pick your pass and reserve your seat.",
-    primary: { label: "Get your ticket", href: "/#tickets" },
+    title: "Join us in [US CITY]",
+    text: "Three days of research, clinical education and collaboration. Choose your pass and reserve your seat.",
+    primary: { label: "Register now", href: "/#tickets" },
     secondary: { label: "Contact the team", href: "/contact" },
   },
 };
@@ -120,23 +127,24 @@ export const CONTACT = {
   hero: {
     eyebrow: "Contact",
     title: "Get in touch",
-    text: "Questions about tickets, speaking, abstracts, certificates of attendance, sponsorship or group bookings? Send us a note and the team will reply.",
+    text: "Questions about registration, abstract submission, speaking, certificates of attendance, sponsorship, exhibiting or group registration? Send us a note and the team will reply within one business day.",
   },
-  email: "hello@atlas-global.example",
-  phone: "+91 00000 00000",
-  address: ["Venue to be announced", "Hyderabad, India"],
-  hours: "Mon to Fri, 10:00 to 18:00 IST",
-  topics: ["Tickets", "Group or team booking", "Speaking", "Posters and abstracts", "Sponsorship", "Press and media", "Something else"],
+  // PLACEHOLDER contact details: replace with the official email, US phone number and business address.
+  email: "[CONTACT EMAIL]",
+  phone: "+1 (XXX) XXX-XXXX",
+  address: ["[US BUSINESS ADDRESS]", "[CITY], [STATE] [ZIP CODE]", "United States"],
+  hours: "Monday to Friday, 9:00 AM to 5:00 PM [LOCAL TIME ZONE]",
+  topics: ["Registration", "Group registration", "Abstract submission", "Speaking", "Sponsorship and exhibiting", "Press and media", "Something else"],
   // Topic cards: "topic" must match one of `topics` so the form can preselect it.
   help: [
-    { icon: "Ticket", title: "Tickets and groups", text: "Passes, invoices and bookings for wards, departments and groups of five or more.", topic: "Group or team booking" },
-    { icon: "MicrophoneStage", title: "Speaking and posters", text: "Questions about the call for abstracts, case reports and posters, or your submission.", topic: "Speaking" },
-    { icon: "Handshake", title: "Sponsorship", text: "Partner packages for hospitals, funders and health-technology companies that support the programme.", topic: "Sponsorship" },
-    { icon: "Newspaper", title: "Press and media", text: "Press passes, interviews with speakers and media enquiries.", topic: "Press and media" },
+    { icon: "Ticket", title: "Registration and groups", text: "Passes, invoices, purchase orders and group registration for departments and institutions.", topic: "Group registration" },
+    { icon: "MicrophoneStage", title: "Abstracts and speaking", text: "Questions about the call for abstracts, presentation formats or your submission.", topic: "Abstract submission" },
+    { icon: "Handshake", title: "Sponsorship and exhibiting", text: "Sponsorship and exhibitor packages for healthcare, pharmaceutical, medical-technology and research organizations.", topic: "Sponsorship and exhibiting" },
+    { icon: "Newspaper", title: "Press and media", text: "Press passes, interviews with speakers and media inquiries.", topic: "Press and media" },
   ],
   quick: [
     { label: "Become a sponsor", href: "/#sponsors" },
-    { label: "Speak at Atlas Global", href: "/#cfp" },
+    { label: "Submit an abstract", href: "/#cfp" },
     { label: "Read the FAQ", href: "#contact-faq" },
   ],
 };

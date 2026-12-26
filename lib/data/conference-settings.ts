@@ -20,7 +20,7 @@ export const CONFERENCE_SETTINGS = {
   /** Heading and intro of the /conferences page. */
   intro: {
     title: "Conferences",
-    text: "Our medical and health-sciences conferences: speakers, scientific programmes, photos and abstract books from each edition. Every conference opens as its own site.",
+    text: "Our medical and health-sciences conferences: speakers, scientific programs, photos and abstract books from each edition. Every conference opens as its own site.",
   },
   /** Shown on every conference page. */
   abstracts: { why: ABSTRACTS.why, categories: ABSTRACTS.categories, guidelines: ABSTRACTS.guidelines, review: ABSTRACTS.review },

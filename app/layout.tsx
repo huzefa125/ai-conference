@@ -7,7 +7,8 @@ import { sharedClientContent } from "@/lib/content-client";
 import { ContentProvider } from "@/components/providers/content-provider";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { JsonLd } from "@/components/seo/json-ld";
-import { ORGANIZATION_ID, SITE_NAME, SITE_URL, absoluteUrl, pageMeta } from "@/lib/seo";
+import { SITE_NAME, SITE_URL, pageMeta } from "@/lib/seo";
+import { siteGraph } from "@/lib/structured-data";
 
 // The whole site is static: every page is generated at build time, and the build fails
 // if anything would need to render per request.
@@ -39,7 +40,7 @@ const mono = IBM_Plex_Mono({
 });
 
 // Optional display font, currently unused: Franie by ThatThatType, Regular to Black. To change it, swap the files here.
-// These are the "Franie Test" trial files: check the licence (ThatThatType.com) before launch.
+// These are the "Franie Test" trial files: check the license (ThatThatType.com) before launch.
 // The files lack some punctuation (: ; ' " & ( ) /), which falls back to Plus Jakarta Sans (see --font-heading).
 const display = localFont({
   src: [
@@ -76,9 +77,9 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   ...pageMeta({
-    title: "Atlas Global Summit 2026 | Medical & Health Sciences, Hyderabad",
+    title: "Atlas Global Healthcare Summit | Medical & Scientific Research Conference in the USA",
     description:
-      "Three days of talks, workshops and poster sessions for clinicians, nurses, midwives and researchers. 18–20 November 2026, Hyderabad and online.",
+      "An international healthcare summit in the United States for physicians, nurses, allied health professionals and researchers: keynotes, clinical workshops, research presentations and abstract submission.",
     path: "/",
   }),
   applicationName: SITE_NAME,
@@ -101,15 +102,7 @@ export default async function RootLayout({
     // React loads. It only covers this element's own attributes, not the page inside it.
     <html lang="en" suppressHydrationWarning className={`${plexSans.variable} ${jakarta.variable} ${mono.variable} ${display.variable} ${serif.variable} scroll-smooth`}>
       <body className="min-h-screen bg-[#FFFFFF] text-[#0a0f1c] antialiased font-sans selection:bg-[#0052ff] selection:text-[#FFFFFF]">
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@graph": [
-              { "@type": "Organization", "@id": ORGANIZATION_ID, name: SITE_NAME, url: SITE_URL, logo: absoluteUrl("/icon-512.png") },
-              { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL, inLanguage: "en", publisher: { "@id": ORGANIZATION_ID } },
-            ],
-          }}
-        />
+        <JsonLd data={siteGraph()} />
         <ContentProvider value={sharedClientContent(content)}>
           <MotionProvider>{children}</MotionProvider>
         </ContentProvider>

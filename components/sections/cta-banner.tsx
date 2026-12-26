@@ -14,11 +14,11 @@ export interface CtaBannerProps {
 
 export default function CtaBanner({
   id = "register",
-  eyebrow = "Nov 18–20, 2026 · Hyderabad, India",
-  title = "Join us at Atlas Global 2026.",
-  text = "Pick a pass and reserve your seat, in person or online.",
-  // Tickets section is hidden for now, so the default primary action goes to the contact form (Tickets topic).
-  primary = { label: "Get tickets", href: "/contact?topic=Tickets" },
+  eyebrow = "[EVENT DATES] · [US CITY], [STATE]",
+  title = "Join us at the Atlas Global Healthcare Summit.",
+  text = "Register to attend in person or online, or submit your research for presentation.",
+  // Tickets section is hidden for now, so the default primary action goes to the contact form (Registration topic).
+  primary = { label: "Register now", href: "/contact?topic=Registration" },
   secondary = { label: "View agenda", href: "#agenda" },
 }: CtaBannerProps) {
   return (
@@ -27,7 +27,7 @@ export default function CtaBanner({
         {/* Solid cobalt card, white text */}
         <div className="bg-primary px-6 py-14 text-center text-primary-foreground sm:px-12 md:py-20">
 
-          {/* Centred: eyebrow, heading, text, then buttons, as one balanced block */}
+          {/* Centered: eyebrow, heading, text, then buttons, as one balanced block */}
           <div className="mx-auto flex max-w-3xl flex-col items-center">
             <div>
               <p className="flex items-center justify-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-white">

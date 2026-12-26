@@ -16,10 +16,10 @@ export default function WhyAttend({ id = "why", className = "", icons }: { id?: 
           <div className="relative isolate lg:sticky lg:top-28 lg:self-start">
             <span className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">Why attend</span>
             <h2 className="mt-3 text-3xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-4xl md:text-5xl">
-              Six reasons to be in the room
+              Six reasons to attend
             </h2>
             <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
-              What you get from three days at Atlas Global.
+              Three days of evidence, education and collaboration at the Atlas Global Healthcare Summit.
             </p>
 
             <dl className="mt-8 grid max-w-md grid-cols-3 border border-border bg-card rounded-2xl">
@@ -35,7 +35,7 @@ export default function WhyAttend({ id = "why", className = "", icons }: { id?: 
               href="#tickets"
               className="atlas-btn mt-8 inline-flex"
             >
-              Get your ticket
+              Register now
               <ArrowRightIcon weight="bold" size={16} />
             </a>
 

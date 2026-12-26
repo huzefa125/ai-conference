@@ -77,7 +77,7 @@ export const SITE_SECTION_LABELS: Record<SiteSectionId, string> = {
   faq: "FAQ",
   dates: "Important dates",
   committee: "Committee",
-  program: "Programme",
+  program: "Program",
   videos: "Video reviews",
   accommodation: "Accommodation",
   editions: "Past editions",
@@ -207,7 +207,7 @@ export function resolveDesign(
 
 const TBA = "To be announced";
 const KINDS = ["Keynote", "Oral", "Workshop", "Oral", "Poster"];
-const COMMITTEE_ROLES = ["Conference Chair", "Scientific Programme Chair", "Abstract Review Lead", "Young Researcher Forum Lead", "Organising Committee", "Organising Committee"];
+const COMMITTEE_ROLES = ["Conference Chair", "Scientific Program Chair", "Abstract Review Lead", "Young Researcher Forum Lead", "Organizing Committee", "Organizing Committee"];
 const GALLERY = [
   ...EXPERIENCE.map((e) => ({ url: e.url, caption: e.title })),
   { url: "/images/stage.jpg", caption: "Plenary hall" },
@@ -235,10 +235,10 @@ export function defaultSiteFields(c: Seed): ConferenceSiteFields {
     announcement: "",
     welcome: {
       title: "",
-      message: `On behalf of the organising committee, welcome to the ${c.name}.
+      message: `On behalf of the organizing committee, welcome to the ${c.name}.
 
 This hybrid conference brings together ${field} professionals, researchers, educators and students to share new evidence, present their work and build collaborations, in person and online. We look forward to welcoming you.`,
-      name: "The Organising Committee",
+      name: "The Organizing Committee",
       role: ORGANIZER,
       photo: "",
     },
@@ -269,6 +269,6 @@ This hybrid conference brings together ${field} professionals, researchers, educ
     sponsors: SPONSORS.flatMap((t) => t.slots).map((x) => ({ name: x.name, logo: x.logo ?? "", href: "" })),
     venue: { name: c.city || "Venue to be announced", address: c.city ?? "", text: VENUE.text, image: "/images/hall.jpg", mapUrl: "" },
     downloads: [],
-    footer: { about: `The ${c.name} is organised by ${ORGANIZER}.`, email: FOOTER.email, phone: "", whatsapp: "", address: "", socials: [] },
+    footer: { about: `The ${c.name} is organized by ${ORGANIZER}.`, email: FOOTER.email, phone: "", whatsapp: "", address: "", socials: [] },
   };
 }

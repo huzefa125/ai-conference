@@ -1,17 +1,30 @@
-// SAMPLE DATA: venue details, sponsors, FAQ answers and contact info are placeholders.
-// Dates, city and "1,000+" come from the existing site metadata. Everything else needs confirming.
+// SAMPLE DATA: venue details, FAQ answers and contact info are placeholders until confirmed.
+// "1,000+" attendees is carried over from the previous site and is a target, not a confirmed figure.
+
+// Placeholders in [SQUARE BRACKETS] mark details that are not confirmed yet. Replace every one before launch.
+// Search the codebase for "[US CITY]", "[EVENT DATES]", "[VENUE NAME]" etc. to find them all.
+export const EVENT_PLACEHOLDERS = {
+  dates: "[EVENT DATES]",
+  city: "[US CITY], [STATE]",
+  venue: "[VENUE NAME]",
+  timeZone: "[LOCAL TIME ZONE]",
+  airport: "[NEAREST AIRPORT]",
+  email: "[CONTACT EMAIL]",
+  phone: "+1 (XXX) XXX-XXXX",
+  address: "[US BUSINESS ADDRESS]",
+};
 
 export const VENUE = {
-  eyebrow: "Atlas Global 2026",
-  title: "Three days in Hyderabad",
+  eyebrow: "Atlas Global Healthcare Summit",
+  title: "Three days in [US CITY]",
   intro:
-    "Atlas Global brings clinicians, nurses, midwives, public-health professionals, biomedical researchers and digital-health teams together for three days of talks, workshops and poster sessions on what the evidence showed and what changed practice.",
+    "Atlas Global brings physicians, nurses, physical therapists, allied health professionals, researchers, academics and industry leaders together for three days of keynotes, scientific sessions, clinical workshops and research presentations in the United States.",
   image:
     "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1400&q=80&fit=crop",
   details: [
-    { label: "Dates", value: "Nov 18–20, 2026" },
-    { label: "City", value: "Hyderabad, India" },
-    { label: "Venue", value: "To be announced" },
+    { label: "Dates", value: EVENT_PLACEHOLDERS.dates },
+    { label: "City", value: EVENT_PLACEHOLDERS.city },
+    { label: "Venue", value: EVENT_PLACEHOLDERS.venue },
     { label: "Format", value: "In person, with a live stream" },
   ],
   stats: [
@@ -30,6 +43,7 @@ export interface SponsorSlot {
 
 // Collaborators listed on precisionglobalconferences.com (logos copied into /public/sponsors/precision).
 // Group 0 shows as the large top strip, the rest as the smaller strip underneath.
+// CONFIRM before launch that each organization below is a current Atlas Global partner; remove any that are not.
 export const SPONSORS: { tier: string; slots: SponsorSlot[] }[] = [
   {
     tier: "Headline partners",
@@ -53,61 +67,84 @@ export const SPONSORS: { tier: string; slots: SponsorSlot[] }[] = [
   },
 ];
 
+// Sponsorship categories shown under the partner strips: the kinds of organizations we invite to sponsor
+// or exhibit. These are categories, not claimed partners.
+export const SPONSOR_CATEGORIES = [
+  { title: "Pharmaceutical & biotechnology", text: "Companies advancing therapeutics, vaccines and biologics." },
+  { title: "Medical technology & devices", text: "Diagnostics, devices, imaging and surgical technology." },
+  { title: "Health systems & hospitals", text: "Hospitals, health systems and clinical service providers." },
+  { title: "Universities & academic medical centers", text: "Schools of medicine, nursing, public health and allied health." },
+  { title: "Research organizations & foundations", text: "Research institutes, CROs, funders and non-profit foundations." },
+  { title: "Digital health & AI", text: "Health IT, data platforms, telehealth and clinical AI." },
+];
+
 export const WHY_ATTEND = [
-  { icon: "ChalkboardTeacher", title: "Hear it from the bedside", text: "Talks from the people who delivered the care and ran the studies: what the evidence showed, what changed practice and what didn't work." },
-  { icon: "Wrench", title: "Hands-on workshops", text: "Work through real problems, from appraising a trial to running a quality-improvement cycle, in small sessions with a facilitator." },
-  { icon: "Target", title: "Five focused tracks", text: "Clinical Medicine, Nursing & Midwifery, Public Health & Epidemiology, Biomedical Research, and Digital Health & Data. Pick yours or move between them." },
-  { icon: "Users", title: "Meet your peers", text: "Poster sessions, shared lunches and evenings with colleagues from other hospitals, disciplines and countries." },
-  { icon: "Broadcast", title: "Attend from anywhere", text: "A live stream and recordings for people who cannot leave the rota or travel to Hyderabad." },
-  { icon: "Notebook", title: "Take it back to your team", text: "Slides, posters, protocols, recordings and a certificate of attendance listing contact hours you can submit to your licensing body." },
+  { icon: "ChalkboardTeacher", title: "Evidence-based clinical practice", text: "Sessions built on peer-reviewed evidence and real clinical outcomes: what the data showed, what changed practice and what did not." },
+  { icon: "Notebook", title: "Scientific research presentations", text: "Original research, clinical trials, systematic reviews and case studies presented by investigators and clinicians, with time for questions." },
+  { icon: "Users", title: "Interdisciplinary networking", text: "Physicians, nurses, physical therapists, researchers, educators and industry leaders in the same sessions, poster halls and receptions." },
+  { icon: "Target", title: "Clinical innovations", text: "New therapies, care models, medical technologies and AI tools, evaluated with the same scrutiny as any clinical intervention." },
+  { icon: "Wrench", title: "Professional development", text: "Hands-on clinical workshops, research-methods sessions and a certificate of attendance listing the sessions and hours you attended." },
+  { icon: "Broadcast", title: "Academic collaboration", text: "Meet co-investigators, mentors and institutional partners from universities, academic medical centers and research organizations." },
 ];
 
 // Stock photos (Unsplash) as stand-ins. They are NOT from Atlas Global; replace with photos from your own events.
 export const GALLERY = [
-  { src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1000&q=80&fit=crop", alt: "Conference audience", span: "col-span-2 row-span-2" },
-  { src: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&q=80&fit=crop", alt: "Speaker on stage", span: "" },
-  { src: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800&q=80&fit=crop", alt: "Keynote session", span: "" },
-  { src: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80&fit=crop", alt: "Networking", span: "" },
-  { src: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800&q=80&fit=crop", alt: "Workshop", span: "" },
-  { src: "https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1000&q=80&fit=crop", alt: "Main stage", span: "col-span-2" },
-  { src: "https://images.unsplash.com/photo-1544531586-fde5298cdd40?w=1000&q=80&fit=crop", alt: "Speaker addressing the audience", span: "col-span-2" },
+  { src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1000&q=80&fit=crop", alt: "Healthcare professionals in a conference audience", span: "col-span-2 row-span-2" },
+  { src: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&q=80&fit=crop", alt: "Speaker presenting research on stage", span: "" },
+  { src: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800&q=80&fit=crop", alt: "Keynote session in a conference hall", span: "" },
+  { src: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80&fit=crop", alt: "Attendees networking between sessions", span: "" },
+  { src: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800&q=80&fit=crop", alt: "Clinical workshop in a small group", span: "" },
+  { src: "https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1000&q=80&fit=crop", alt: "Main stage of a scientific conference", span: "col-span-2" },
+  { src: "https://images.unsplash.com/photo-1544531586-fde5298cdd40?w=1000&q=80&fit=crop", alt: "Speaker addressing a healthcare audience", span: "col-span-2" },
 ];
 
 export const FAQS = [
   {
-    q: "When and where is Atlas Global 2026?",
-    a: "November 18–20, 2026 in Hyderabad, India. The exact venue will be announced soon.",
+    q: "When and where is the Atlas Global Healthcare Summit?",
+    a: "The summit takes place [EVENT DATES] at [VENUE NAME] in [US CITY], [STATE], United States. Dates and venue will be confirmed on this page and announced to everyone on our mailing list.",
   },
   {
-    q: "Who is the conference for?",
-    a: "Clinicians, nurses, midwives, allied health professionals, public-health teams, biomedical researchers and digital-health teams at every career stage, from students and trainees to consultants and principal investigators. Each of the five tracks lists the audience it is built for.",
+    q: "Who should attend?",
+    a: "Physicians and medical specialists, nurses and advanced practice providers, physical therapists and allied health professionals, researchers, academics, healthcare educators, students and trainees, and industry professionals working in healthcare.",
   },
   {
-    q: "Can I attend online?",
-    a: "Yes. The Virtual pass includes the live stream of the main hall and session recordings.",
+    q: "How do I register, and how much are tickets?",
+    a: "Register through the Tickets section on this page. All prices are in US dollars (USD). Early-bird, standard and on-site rates for each pass will be published here once confirmed: [TICKET PRICING].",
   },
   {
-    q: "Are sessions recorded?",
-    a: "Main hall sessions are recorded. Recordings are available to Virtual and Full Access pass holders for the period listed on each pass.",
+    q: "How do I submit an abstract?",
+    a: "Submit through the abstract submission link in the Call for Abstracts section. We welcome original research, clinical case studies, systematic reviews, clinical trials and quality improvement projects in any of the five tracks. The submission deadline is [ABSTRACT DEADLINE].",
   },
   {
-    q: "Do you offer group or company rates?",
-    a: "Yes. The Team pass covers wards, departments, practices, research groups and groups of five or more. Contact us for volume pricing and invoicing.",
+    q: "What presentation formats are available?",
+    a: "Accepted abstracts are presented as oral presentations, poster presentations or e-posters. Keynote and plenary talks are by invitation of the scientific committee. Virtual presentation options are available for presenters who cannot travel.",
   },
   {
-    q: "How do I present a talk or poster, or become a sponsor?",
-    a: "Clinical studies, case reports, quality-improvement projects and posters go through the open call: send a short abstract for one of the five tracks. For sponsorship, get in touch through the contact details below and we will reply with next steps.",
+    q: "Will I receive a certificate? Do you offer CME or CE credits?",
+    a: "Every attendee receives a certificate of attendance listing the sessions and hours attended, and presenters receive a certificate of presentation. The summit is not currently accredited for CME, CE or other continuing education credits; if accreditation is confirmed it will be announced here. Check with your licensing board or employer about what they accept.",
   },
   {
-    q: "Will I get a certificate for my professional development?",
-    a: "Every in-person and virtual attendee receives a certificate of attendance listing the sessions and contact hours, which you can submit to your licensing or registration body. The summit is not itself accredited, so check what your body accepts.",
+    q: "Where should I stay?",
+    a: "A discounted room block at hotels near [VENUE NAME] will be listed in the Travel section once confirmed. Atlas Global does not use third-party housing agents: if anyone contacts you offering to book rooms on our behalf, do not share payment details and let us know.",
+  },
+  {
+    q: "What is the cancellation and refund policy?",
+    a: "Our full cancellation and refund policy, including deadlines and any administration fee, is published on the Refund Policy page: [REFUND POLICY TERMS]. Registrations can be transferred to a colleague with written notice before the event.",
+  },
+  {
+    q: "I am traveling from outside the United States. Can you help?",
+    a: "Yes. Registered attendees can request a letter of invitation to support a US visa application. Check visa requirements on the U.S. Department of State website (travel.state.gov) and apply early, as appointment wait times vary by country. We cannot contact embassies or consulates on your behalf.",
+  },
+  {
+    q: "How can I contact the team?",
+    a: "Email [CONTACT EMAIL] or use the form on our Contact page. The team replies within one business day.",
   },
 ];
 
 export const FOOTER = {
-  brand: "Atlas Conferences & Events",
-  blurb: "Atlas Global 2026, the medical and health-sciences summit. Nov 18–20, Hyderabad, India.",
-  email: "hello@atlas-global.example", // PLACEHOLDER: replace with the real contact email
+  brand: "Atlas Global",
+  blurb: "International scientific conferences connecting healthcare professionals, researchers, academics and industry leaders. Atlas Global Healthcare Summit: [EVENT DATES], [US CITY], [STATE].",
+  email: "[CONTACT EMAIL]", // PLACEHOLDER: replace with the official contact email
   columns: [
     {
       title: "Event",
@@ -130,14 +167,14 @@ export const FOOTER = {
     {
       title: "Contact",
       links: [
-        { label: "hello@atlas-global.example", href: "mailto:hello@atlas-global.example" },
-        { label: "+91 00000 00000", href: "tel:+910000000000" },
-        { label: "Hyderabad, India", href: "/#travel" },
+        { label: "[CONTACT EMAIL]", href: "/contact" },
+        { label: "+1 (XXX) XXX-XXXX", href: "/contact" },
+        { label: "[US BUSINESS ADDRESS]", href: "/contact" },
         { label: "Contact us", href: "/contact" },
       ],
     },
   ],
-  // PLACEHOLDER social and legal links: point these at the real pages.
+  // PLACEHOLDER social and legal links: point these at the real profiles and policy pages.
   socials: [
     { label: "LinkedIn", href: "#" },
     { label: "X", href: "#" },
@@ -146,101 +183,102 @@ export const FOOTER = {
   ],
   legal: [
     { label: "Privacy policy", href: "#" },
-    { label: "Terms", href: "#" },
+    { label: "Terms & conditions", href: "#" },
+    { label: "Refund policy", href: "#" },
     { label: "Code of conduct", href: "#" },
   ],
 };
 
-// SAMPLE DATA: travel details and call-for-speakers dates are placeholders. Confirm before launch.
+// Travel stops on the home page route. Venue-specific details stay as placeholders until confirmed.
 export const TRAVEL = [
   {
     icon: "AirplaneLanding",
     title: "Getting there",
-    text: "Hyderabad is served by Rajiv Gandhi International Airport (HYD). App-based cabs and airport buses connect it to the city centre; the metro does not reach the airport yet.",
+    text: "The nearest airport is [NEAREST AIRPORT]. Ground transportation options from the airport to [VENUE NAME] will be listed here once the venue is confirmed.",
   },
   {
     icon: "Bed",
     title: "Where to stay",
-    text: "A discounted hotel block near the venue will be listed here once the venue is confirmed.",
+    text: "A discounted room block at hotels near [VENUE NAME] will be published here with booking instructions once confirmed.",
   },
   {
     icon: "Wheelchair",
-    title: "Access and visas",
-    text: "Tell us about accessibility needs when you register. Visa invitation letters and letters for study leave are available to registered attendees on request.",
+    title: "Accessibility & visas",
+    text: "Tell us about accessibility needs when you register. International attendees can request a letter of invitation to support a US visa application.",
   },
 ];
 
-// Practical travel facts under the route on the home page. Venue-dependent facts stay "with the venue
-// announcement" until the venue is confirmed: do not add distances or hotels before then.
+// Practical travel facts under the route on the home page. Venue-dependent facts stay as placeholders
+// until the venue is confirmed: do not add distances, hotels or parking rates before then.
 export const TRAVEL_FACTS = [
   {
     icon: "plane",
-    label: "Closest airport",
-    value: "Rajiv Gandhi International (HYD)",
-    note: "At Shamshabad, roughly 25–30 km from the city centre. Direct flights from the Gulf, Southeast Asia and Europe, plus most Indian cities.",
+    label: "Nearest airport",
+    value: "[NEAREST AIRPORT]",
+    note: "Airport name, code and typical travel time to the venue will be added once the venue is confirmed.",
   },
   {
     icon: "taxi",
-    label: "Airport to city",
-    value: "Cab or airport bus",
-    note: "App-based cabs and prepaid taxis wait outside arrivals; TGSRTC Pushpak airport buses run to major city areas. Allow 45–90 minutes by road.",
+    label: "Ground transportation",
+    value: "[GROUND TRANSPORTATION]",
+    note: "Rideshare, taxi, shuttle and public transit options from the airport and hotels to the venue.",
   },
   {
     icon: "venue",
-    label: "Venue distance",
-    value: "With the venue announcement",
-    note: "Exact distance and travel time from the airport will be listed here once the venue is confirmed.",
+    label: "Parking",
+    value: "[PARKING DETAILS]",
+    note: "On-site or nearby parking, daily rates and accessible parking, once confirmed with the venue.",
   },
   {
     icon: "hotel",
     label: "Hotels nearby",
-    value: "Delegate rates coming",
-    note: "A block of rooms at a delegate rate near the venue will be published with the venue. We never book rooms through third-party agents.",
+    value: "Room block coming soon",
+    note: "A block of rooms at a discounted attendee rate near the venue will be published here. We never book rooms through third-party agents.",
   },
   {
     icon: "visa",
-    label: "International attendees",
-    value: "e-Visa + invitation letter",
-    note: "Many nationalities can apply for an Indian e-Visa online at indianvisaonline.gov.in. Registered attendees can request an invitation letter.",
+    label: "International visitors",
+    value: "Visa or ESTA + invitation letter",
+    note: "Check entry requirements at travel.state.gov (visas) or esta.cbp.dhs.gov (Visa Waiver Program). Registered attendees can request a letter of invitation.",
   },
   {
     icon: "clock",
     label: "Time zone",
-    value: "IST, UTC+5:30",
-    note: "No daylight saving. Sessions run 09:00–18:00 local time.",
+    value: "[LOCAL TIME ZONE]",
+    note: "All session times on the agenda are listed in the host city's local time.",
   },
   {
-    icon: "weather",
-    label: "Weather in November",
-    value: "Dry and mild",
-    note: "Typically around 16–29°C, with cool mornings and evenings. Bring a light layer for air-conditioned halls.",
+    icon: "access",
+    label: "Accessibility",
+    value: "ADA-accessible venue",
+    note: "Tell us about mobility, hearing, vision or dietary needs when you register and we will work with the venue to accommodate them.",
   },
   {
     icon: "money",
     label: "Money and power",
-    value: "Indian rupee (INR) · 230V",
-    note: "Cards and UPI are widely accepted. Plugs are types C, D and M; bring an adapter.",
+    value: "US dollar (USD) · 120V",
+    note: "Major credit cards are widely accepted. US outlets are types A and B (120V, 60Hz); international visitors may need an adapter.",
   },
 ] as const;
 
 export const CFP = {
-  title: "Speak at Atlas Global",
-  text: "We are looking for clinicians, nurses, midwives, public-health teams and researchers with work to share: a clinical study, a case report, a quality-improvement project, a result that held up or one that didn't. Submit a talk proposal or a poster abstract, tell us what colleagues will take back to practice, and we will take it from there.",
+  title: "Call for abstracts",
+  text: "We invite physicians, nurses, physical therapists, allied health professionals, researchers and academics to submit original research, clinical case studies, systematic reviews, clinical trials and quality improvement projects. Accepted abstracts are presented as oral or poster presentations to an international audience of peers and published in the conference abstract book.",
   steps: [
-    { label: "Submit", text: "Send an abstract for a talk or poster (clinical study, case report or quality-improvement project) for one of the five tracks." },
-    { label: "Review", text: "The programme committee reads every submission." },
-    { label: "Confirm", text: "Accepted speakers get a slot and presenters a poster board, plus logistics support." },
+    { label: "Submit", text: "Send a structured abstract (background, methods, results, conclusion) of up to 300 words for one of the five tracks by [ABSTRACT DEADLINE]." },
+    { label: "Peer review", text: "Each abstract is reviewed by at least two members of the scientific committee for originality, scientific quality and relevance." },
+    { label: "Present", text: "Accepted authors are notified by [NOTIFICATION DATE] with their presentation format: oral, poster or e-poster." },
   ],
   cta: "Submit an abstract",
-  href: "#contact",
-  note: "Abstract deadline to be announced.",
+  href: "/contact?topic=Abstract%20submission",
+  note: "Submission deadline: [ABSTRACT DEADLINE]",
 };
 
 // Stock photos (Unsplash) as stand-ins. They are NOT from Atlas Global; replace with photos from your own events.
 export const EXPERIENCE = [
-  { id: "stage", url: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1000&q=80&fit=crop", title: "Main stage", description: "Keynotes and panels" },
-  { id: "talks", url: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1000&q=80&fit=crop", title: "Live sessions", description: "Talks from clinicians and researchers" },
-  { id: "workshops", url: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=1000&q=80&fit=crop", title: "Workshops", description: "Hands-on clinical and methods sessions" },
-  { id: "network", url: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=1000&q=80&fit=crop", title: "Networking", description: "Evenings with peers" },
-  { id: "hall", url: "https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1000&q=80&fit=crop", title: "The venue", description: "Three days in Hyderabad" },
+  { id: "stage", url: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1000&q=80&fit=crop", title: "Keynote presentations", description: "Plenary talks from clinical and research leaders" },
+  { id: "talks", url: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1000&q=80&fit=crop", title: "Scientific sessions", description: "Oral research presentations and panel discussions" },
+  { id: "workshops", url: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=1000&q=80&fit=crop", title: "Clinical workshops", description: "Hands-on clinical and research-methods sessions" },
+  { id: "network", url: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=1000&q=80&fit=crop", title: "Networking", description: "Receptions, poster halls and exhibitor showcases" },
+  { id: "hall", url: "https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1000&q=80&fit=crop", title: "The venue", description: "Three days in [US CITY]" },
 ];

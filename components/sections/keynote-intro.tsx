@@ -3,7 +3,8 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { animate, m, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { animate, m, useInView, useScroll, useTransform } from "motion/react";
+import { useReducedMotion } from "@/components/providers/use-reduced-motion";
 import { ArrowRight } from "lucide-react";
 import { useContent } from "@/components/providers/content-provider";
 
@@ -11,7 +12,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 // The statement, word by word. PILL_WORD is set in a blue pill with the animated blob gif beside it.
 const WORDS =
-  "Every keynote comes from people doing the research, not just presenting the results: clinicians, nurses and scientists who changed practice on the ward, in the community and in the lab, and will tell you what worked.".split(" ");
+  "Keynotes and scientific sessions led by the people doing the research: physicians, nurses, therapists and scientists translating evidence into better care in hospitals, clinics, communities and labs.".split(" ");
 const PILL_WORD = "research";
 
 
@@ -75,7 +76,7 @@ export default function KeynoteIntro({ id = "overview" }: { id?: string }) {
           <m.div style={{ y: imageY }} className="absolute inset-x-0 -inset-y-[10%]">
             <Image
               src="/images/hall.jpg"
-              alt="Audience watching a keynote"
+              alt="Healthcare professionals attending a keynote presentation"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
@@ -85,7 +86,7 @@ export default function KeynoteIntro({ id = "overview" }: { id?: string }) {
           {/* Session tag, from the Day 1 agenda */}
           <m.div {...enter(0.9)} className="absolute bottom-0 left-0 bg-background px-5 py-4">
             <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.2em] text-tertiary-ink">
-              Day 1 · 09:30 · Main Hall
+              Day 1 · 9:00 AM · General Session
             </p>
             <p className="mt-1 font-heading text-base font-bold text-foreground">Opening keynote</p>
           </m.div>

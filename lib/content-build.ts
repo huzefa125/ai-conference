@@ -37,7 +37,7 @@ export const QUERY = /* groq */ `{
     "id": dayId, label, date, sessions[]{time, duration, title, kind, track, speaker, role, room}
   },
   "tickets": *[_type == "ticket"] | order(order asc, _createdAt asc){
-    "id": ticketId, name, tagline, price, priceNote, features, cta, href, featured
+    "id": ticketId, name, tagline, price, priceLabel, priceNote, features, cta, href, featured
   },
   "sponsors": *[_type == "sponsor"] | order(order asc, _createdAt asc){ name, tier, icon, ${img("logo")} },
   "faqs": *[_type == "faq"] | order(order asc, _createdAt asc){ "q": question, "a": answer },

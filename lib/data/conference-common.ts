@@ -2,7 +2,7 @@
 // Placeholders in the markdown ([DATE], $[699], [XX]%, [EMAIL]...) are NOT published: amounts and dates
 // read "To be announced", and sentences that depended on a placeholder are reworded.
 
-export const ORGANIZER = "Atlas Conferences & Events";
+export const ORGANIZER = "Atlas Global";
 
 export const ABSTRACTS = {
   why: "Presenting puts your work in front of an international audience of peers, collaborators and potential employers. Accepted abstracts are published in the official Conference Abstract Book and are eligible for Best Presentation awards.",
@@ -99,7 +99,7 @@ export const VENUE = {
 
 export const FAQS = [
   { q: "Can I attend without presenting?", a: "Yes. Register in the Delegate / Listener category." },
-  { q: "Will I get CME / CPD credits?", a: "Certificates of attendance list contact hours you can submit to your licensing body." },
+  { q: "Will I get CME / CE credits?", a: "Every attendee receives a certificate of attendance listing the sessions and hours attended. Conferences are not accredited for CME, CE or CPD credits unless accreditation is stated on the conference page; check with your licensing board about what it accepts." },
   { q: "Can I present virtually?", a: "Yes. The conference is hybrid, and virtual oral and poster slots are available." },
   { q: "Will you send me a visa invitation letter?", a: "Yes. A visa letter is issued after full registration payment. Apply early: we cannot contact embassies on your behalf." },
   { q: "Can I submit more than one abstract?", a: "Yes, but each accepted presentation needs its own registration. Additional presentations are discounted." },

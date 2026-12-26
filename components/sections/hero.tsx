@@ -56,9 +56,9 @@ function HeroVideo() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/55 to-transparent" />
 
       {/* Caption */}
-      <div className="absolute inset-x-5 bottom-5 flex items-center justify-between font-mono text-[12px] uppercase tracking-widest text-white">
-        <span>Five disciplines · One room</span>
-        <span>Hyderabad 2026</span>
+      <div className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-widest text-white sm:text-[12px]">
+        <span className="truncate">Five disciplines · One room</span>
+        <span className="shrink-0">USA</span>
       </div>
     </div>
   );
@@ -107,15 +107,15 @@ export default async function AtlasHero() {
             <div
               className="atlas-enter flex shrink-0 flex-col justify-between rounded-2xl bg-primary px-5 py-4 text-white sm:w-52"
             >
-              <p className="font-mono text-[12px] font-semibold uppercase tracking-widest text-white">18–20 Nov 2026</p>
-              <p className="mt-2 font-heading text-[1.7rem] font-bold leading-none tracking-tight">Hyderabad</p>
+              <p className="font-mono text-[12px] font-semibold uppercase tracking-widest text-white">{detail("Dates") ?? "To be announced"}</p>
+              <p className="mt-2 font-heading text-[1.7rem] font-bold leading-none tracking-tight">{detail("City") ?? "USA"}</p>
               <EventStatus />
             </div>
 
             {/* Copy + speakers */}
             <div className="flex flex-col justify-between gap-4">
               <p className={`${DISPLAY_FONT} max-w-sm text-balance text-[1.2rem] font-semibold leading-[1.3] text-tertiary-strong sm:text-[1.35rem]`}>
-                Three days of practical talks, hands-on workshops and the people delivering and studying care.
+                Advancing healthcare through research, innovation and collaboration.
               </p>
 
               <div>

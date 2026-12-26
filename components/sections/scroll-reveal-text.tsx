@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { m, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { m, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useReducedMotion } from "@/components/providers/use-reduced-motion";
 import { cn } from "@/lib/utils";
 /** One piece of the revealed sentence: plain text, a highlighted pill (optionally with an icon), or bold. */
 export type RevealSegment =

@@ -3,14 +3,18 @@ import Link from "next/link";
 import { Activity, ArrowRight, ArrowUpRight, Baby, Brain, CalendarDays, HeartPulse, MapPin, Ribbon, Stethoscope, type LucideIcon } from "lucide-react";
 import { SmartImage } from "@/components/ui/smart-image";
 import { pageMeta } from "@/lib/seo";
+import { collectionGraph } from "@/lib/structured-data";
+import { JsonLd } from "@/components/seo/json-ld";
 import PageShell from "@/components/layout/page-shell";
 import CtaBanner from "@/components/sections/cta-banner";
 import { getContent } from "@/lib/content";
 import { groupConferences, groupId, type GroupIcon } from "@/lib/data/conference-pages";
 
+const DESCRIPTION = "Medical and scientific research conferences from Atlas Global: the flagship Atlas Global Healthcare Summit in the United States and our international specialty conferences.";
+
 export const metadata: Metadata = pageMeta({
-  title: "Conferences | Atlas Conferences & Events",
-  description: "Medical and health-sciences conferences from Atlas Conferences & Events: the flagship Atlas Global summit and our hybrid specialty conferences.",
+  title: "Healthcare & Medical Conferences | Atlas Global",
+  description: DESCRIPTION,
   path: "/conferences",
 });
 
@@ -40,7 +44,7 @@ export default async function ConferencesPage() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
             <div>
-              <p className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">Atlas Conferences &amp; Events</p>
+              <p className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">Atlas Global</p>
               <h1 className="mt-3 font-heading text-[clamp(2.5rem,7vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.02em] text-foreground">
                 {intro.title}
               </h1>
@@ -183,6 +187,15 @@ export default async function ConferencesPage() {
         text="New specialty conferences open through the year. Tell us your field and we will let you know when its call for abstracts opens."
         primary={{ label: "Get notified", href: "/contact?topic=Something%20else" }}
         secondary={{ label: "Contact the team", href: "/contact" }}
+      />
+      <JsonLd
+        data={collectionGraph({
+          name: "Conferences",
+          path: "/conferences",
+          description: DESCRIPTION,
+          items: published.map((c) => ({ name: c.name, path: `/conferences/${c.slug}` })),
+          crumbs: [{ name: "Home", path: "/" }, { name: "Conferences", path: "/conferences" }],
+        })}
       />
     </PageShell>
   );

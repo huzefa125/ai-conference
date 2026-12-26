@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeftIcon } from "@phosphor-icons/react/ssr";
 import { SmartImage } from "@/components/ui/smart-image";
 import { JsonLd } from "@/components/seo/json-ld";
-import { ORGANIZATION_ID, absoluteUrl, breadcrumbs, pageMeta } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
+import { blogPostGraph } from "@/lib/structured-data";
 import PageShell from "@/components/layout/page-shell";
 import BlogCard from "@/components/sections/blog-card";
 import { formatDate } from "@/lib/data/blog";
@@ -18,9 +19,9 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const post = await getPost(slug);
-  if (!post) return { title: "Post not found | Atlas Global 2026" };
+  if (!post) return { title: "Post not found | Atlas Global" };
   return pageMeta({
-    title: `${post.title} | Atlas Global 2026`,
+    title: `${post.title} | Atlas Global`,
     description: post.excerpt,
     path: `/blog/${slug}`,
     image: post.image || undefined,
@@ -59,22 +60,9 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
 
   const more = (await getContent()).posts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.excerpt,
-    datePublished: post.date,
-    ...(post.image ? { image: [absoluteUrl(post.image)] } : {}),
-    author: { "@type": "Organization", name: post.author.name },
-    publisher: { "@id": ORGANIZATION_ID },
-    mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
-  };
-
   return (
     <>
-      <JsonLd data={schema} />
-      <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }])} />
+      <JsonLd data={blogPostGraph(post)} />
       <article className="w-full py-10 md:py-14">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl">

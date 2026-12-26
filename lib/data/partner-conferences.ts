@@ -146,7 +146,8 @@ function toConference(r: RawPartnerConference, group: PartnerGroup, order: numbe
     status: "concluded",
     image: r.heroImage || gallery[0]?.url || "/images/hall.jpg",
     seo: {
-      title: `${r.name} ${r.year}${edition ? ` | ${edition}` : ""}, ${place}`,
+      // Kept short so search results don't cut it off: name, year and the city alone ("Boston", not "Boston, Massachusetts, USA").
+      title: `${r.name} ${r.year} | ${place.split(",")[0].trim()}`,
       description,
       keywords: [r.field ?? "", `${r.field ?? ""} conference ${r.year}`, r.shortName ?? "", place].filter(Boolean),
     },
@@ -184,7 +185,7 @@ function toConference(r: RawPartnerConference, group: PartnerGroup, order: numbe
     })),
     gallery: gallery.length ? gallery : base.gallery,
     videos: (r.videos ?? []).map((v) => ({ title: v.title ?? "", url: v.url })),
-    // A book or programme without its own PDF link points to the conference's past-conferences page.
+    // A book or program without its own PDF link points to the conference's past-conferences page.
     downloads: (r.downloads ?? [])
       .map((d) => ({ label: d.label ?? "Download", url: d.url || r.sourceUrl || "", cover: d.cover ?? "" }))
       .filter((d) => d.url),

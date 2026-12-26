@@ -7,7 +7,9 @@ import { getContent } from "@/lib/content";
 
 const ReviewCard = ({ profile, name, username, body }: Review) => {
   const initials = name
+    .replace(/[^A-Za-z\s]/g, "")
     .split(" ")
+    .filter(Boolean)
     .map((p) => p[0])
     .slice(0, 2)
     .join("");
@@ -49,7 +51,7 @@ export default async function TestimonialsMarquee({
   className = "",
   reviews: reviewsProp,
   title = "What attendees say",
-  subtitle = "Notes from the people who have been in the room.",
+  subtitle = "Placeholders shown below. Genuine, permissioned testimonials from attendees will be published here.",
 }: TestimonialsMarqueeProps) {
   const reviews = reviewsProp ?? (await getContent()).reviews;
   const column = (n: 1 | 2 | 3) => reviews.filter((_, i) => i % 3 === n - 1);
@@ -71,24 +73,24 @@ export default async function TestimonialsMarquee({
           <div className="flex h-full w-full flex-row items-center justify-center gap-4">
             {/* Mobile: one column with every review */}
             <Marquee pauseOnHover vertical className="flex h-full flex-1 [--duration:50s] sm:hidden">
-              {reviews.map((r) => (
-                <ReviewCard key={r.name} {...r} />
+              {reviews.map((r, i) => (
+                <ReviewCard key={`${r.name}-${i}`} {...r} />
               ))}
             </Marquee>
             {/* sm and up: columns alternate direction */}
             <Marquee pauseOnHover vertical className="hidden h-full flex-1 [--duration:40s] sm:flex">
-              {column(1).map((r) => (
-                <ReviewCard key={r.name} {...r} />
+              {column(1).map((r, i) => (
+                <ReviewCard key={`${r.name}-${i}`} {...r} />
               ))}
             </Marquee>
             <Marquee reverse pauseOnHover vertical className="hidden h-full flex-1 [--duration:40s] sm:flex">
-              {column(2).map((r) => (
-                <ReviewCard key={r.name} {...r} />
+              {column(2).map((r, i) => (
+                <ReviewCard key={`${r.name}-${i}`} {...r} />
               ))}
             </Marquee>
             <Marquee pauseOnHover vertical className="hidden h-full flex-1 [--duration:40s] lg:flex">
-              {column(3).map((r) => (
-                <ReviewCard key={r.name} {...r} />
+              {column(3).map((r, i) => (
+                <ReviewCard key={`${r.name}-${i}`} {...r} />
               ))}
             </Marquee>
           </div>

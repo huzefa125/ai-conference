@@ -1,6 +1,7 @@
 "use client";
 
-import { m, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
+import { useReducedMotion } from "@/components/providers/use-reduced-motion";
 import { useContent } from "@/components/providers/content-provider";
 import { StepCard } from "./step-card";
 

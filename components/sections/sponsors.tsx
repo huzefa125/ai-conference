@@ -4,7 +4,8 @@ import * as React from "react";
 import Link from "next/link";
 import { SmartImage } from "@/components/ui/smart-image";
 import { clsx } from "clsx";
-import { m, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
+import { useReducedMotion } from "@/components/providers/use-reduced-motion";
 import { ArrowRight } from "lucide-react";
 import { useContent } from "@/components/providers/content-provider";
 import type { SponsorSlot } from "@/lib/data/site";
@@ -114,7 +115,7 @@ export default function Sponsors({ id = "sponsors", className = "", icons }: { i
           Sponsors &amp; partners
         </m.p>
         <m.h2 {...enter(0.08)} className="mx-auto mt-4 max-w-3xl text-3xl tracking-tight text-foreground sm:text-4xl md:text-5xl">
-          The organisations backing <span className="whitespace-nowrap text-primary">better care</span>
+          Partners advancing <span className="whitespace-nowrap text-primary">better care</span>
         </m.h2>
       </div>
 
@@ -124,7 +125,7 @@ export default function Sponsors({ id = "sponsors", className = "", icons }: { i
       </m.div>
 
       <m.div {...enter(0.24)} className="mt-12 text-center md:mt-16">
-        <Link href="/contact?topic=Sponsorship" className="atlas-btn inline-flex">
+        <Link href="/contact?topic=Sponsorship%20and%20exhibiting" className="atlas-btn inline-flex">
           Become a sponsor
           <ArrowRight />
         </Link>
