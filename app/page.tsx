@@ -39,7 +39,7 @@ const icon = (name: string | undefined, size: number, className?: string) =>
 const SHOW = {
   howItWorks: false, // "Three simple steps to your seat."
   tracks: false, // TRACKS
-  tickets: false, // TICKETS
+  tickets: true, // TICKETS
 };
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -93,7 +93,15 @@ export default async function Page() {
       </DeferredMain>
       <SiteFooter id="contact" />
     </div>
-      <JsonLd data={homeGraph({ faqs: content.faqs, summary: content.conferenceSettings.flagship.summary })} />
+      <JsonLd
+        data={homeGraph({
+          faqs: content.faqs,
+          summary: content.conferenceSettings.flagship.summary,
+          dates: content.venue.details.find((d) => d.label === "Dates")?.value,
+          city: content.venue.details.find((d) => d.label === "City")?.value,
+          venue: content.venue.details.find((d) => d.label === "Venue")?.value,
+        })}
+      />
     </ContentProvider>
   );
 }

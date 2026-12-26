@@ -3,14 +3,15 @@
 import * as React from "react";
 import Link from "next/link";
 import { clsx } from "clsx";
-import { m, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { m, useMotionValueEvent, useScroll, useTransform } from "motion/react";
+import { useReducedMotion } from "@/components/providers/use-reduced-motion";
 import { AirplaneTiltIcon } from "@phosphor-icons/react";
 import {
+  Accessibility,
   ArrowRight,
   Banknote,
   CarTaxiFront,
   Clock,
-  CloudSun,
   FileCheck2,
   Hotel,
   MapPinned,
@@ -25,12 +26,12 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 // Route stop labels, in the same order as TRAVEL.
 const STOPS = ["Land", "Check in", "Arrive ready"];
 
-// Boarding-pass fields. Times come from the Day 1 agenda (registration 08:30, opening keynote 09:30).
+// Boarding-pass fields. Times come from the Day 1 agenda (registration 8:30 AM, opening keynote 9:30 AM).
 const FIELDS = [
   { label: "Passenger", value: "You" },
-  { label: "Date", value: "18 Nov 2026" },
-  { label: "Boarding", value: "08:30 IST" },
-  { label: "Departs", value: "09:30 · Keynote" },
+  { label: "Date", value: "[EVENT DATES]" },
+  { label: "Boarding", value: "8:30 AM" },
+  { label: "Departs", value: "9:30 AM · Keynote" },
 ];
 
 /** Deterministic barcode bars built from a string, so it renders the same on server and client. */
@@ -48,7 +49,7 @@ function Barcode({ seed }: { seed: string }) {
   );
 }
 
-/** ANY → HYD with a plane flying the arc between them. */
+/** ANY → USA with a plane flying the arc between them. */
 function FlightArc({ reduce }: { reduce: boolean }) {
   const arc = "M 8 70 Q 150 -20 292 70";
   return (
@@ -104,7 +105,7 @@ function BoardingPass({ reduce }: { reduce: boolean }) {
         />
         <div className="relative">
           <div className="flex items-center justify-between font-mono text-[12px] font-semibold uppercase tracking-[0.2em]">
-            <span className="text-white/70">Atlas Global 2026</span>
+            <span className="text-white/70">Atlas Global Summit</span>
             <span className="inline-flex items-center gap-2 text-white">
               <AirplaneTiltIcon weight="fill" size={14} /> Boarding pass
             </span>
@@ -119,8 +120,8 @@ function BoardingPass({ reduce }: { reduce: boolean }) {
               <FlightArc reduce={reduce} />
             </div>
             <div className="text-right">
-              <p className="font-heading text-[clamp(2.4rem,11vw,4.5rem)] font-extrabold leading-none tracking-tight text-primary">HYD</p>
-              <p className="mt-2 font-mono text-[12px] uppercase tracking-widest text-white/60">Hyderabad, India</p>
+              <p className="font-heading text-[clamp(2.4rem,11vw,4.5rem)] font-extrabold leading-none tracking-tight text-primary">USA</p>
+              <p className="mt-2 font-mono text-[12px] uppercase tracking-widest text-white/60">[US CITY], [STATE]</p>
             </div>
           </div>
 
@@ -147,16 +148,16 @@ function BoardingPass({ reduce }: { reduce: boolean }) {
       <div className="flex origin-top-left flex-col justify-between gap-6 bg-primary p-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:translate-x-2 md:group-hover:rotate-[2deg] sm:p-7">
         <div>
           <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.2em] text-white">Admit one</p>
-          <p className="mt-2 font-heading text-4xl font-extrabold leading-none">HYD</p>
+          <p className="mt-2 font-heading text-4xl font-extrabold leading-none">USA</p>
           <p className="mt-2 text-sm text-white">Seat: your pick of five tracks</p>
         </div>
         <div>
-          <Barcode seed="ATLASGLOBAL2026HYD" />
+          <Barcode seed="ATLASGLOBALSUMMITUSA" />
           <Link
             href="/#tickets"
             className="group/cta mt-5 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-white"
           >
-            Get your pass
+            Register now
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/cta:translate-x-1" />
           </Link>
         </div>
@@ -253,7 +254,7 @@ export default function Travel({ id = "travel", className = "", icons }: { id?: 
             </h2>
           </div>
           <p className="max-w-sm text-base leading-relaxed text-muted-foreground">
-            Wherever you fly in from, here is everything you need to get to Hyderabad and settle in.
+            Airport, hotels, ground transportation, parking, accessibility and information for international visitors traveling to [US CITY].
           </p>
         </div>
 
@@ -275,17 +276,17 @@ const FACT_ICONS: Record<(typeof TRAVEL_FACTS)[number]["icon"], LucideIcon> = {
   hotel: Hotel,
   visa: FileCheck2,
   clock: Clock,
-  weather: CloudSun,
+  access: Accessibility,
   money: Banknote,
 };
 
-/** Practical answers for planning the trip: airport, transfers, visas, hotels, time zone, weather, money. */
+/** Practical answers for planning the trip: airport, transfers, parking, hotels, visas, time zone, accessibility, money. */
 function PracticalInfo() {
   return (
     <div className="mt-16 md:mt-20">
       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <h3 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Practical information</h3>
-        <p className="text-sm text-muted-foreground">Venue details are added as soon as the venue is confirmed.</p>
+        <p className="text-sm text-muted-foreground">Venue-specific details are added as soon as the venue is confirmed.</p>
       </div>
       <dl className="mt-6 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
         {TRAVEL_FACTS.map((f) => {

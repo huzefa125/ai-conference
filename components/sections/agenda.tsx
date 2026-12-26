@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import { clsx } from "clsx";
-import { AnimatePresence, m, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, m, useScroll, useTransform } from "motion/react";
+import { useReducedMotion } from "@/components/providers/use-reduced-motion";
 import { MapPinIcon, MicrophoneStageIcon } from "@phosphor-icons/react";
 import { type AgendaDay, type Session, type TrackId } from "@/lib/data/agenda";
 import { useContent } from "@/components/providers/content-provider";
@@ -17,10 +18,19 @@ const KIND_LABEL: Record<Session["kind"], string> = {
   break: "Break",
 };
 
+/** "13:30" -> "1:30 PM" (US 12-hour clock). Anything that is not HH:MM is shown as written. */
+function usTime(hhmm: string) {
+  const match = hhmm.match(/^(\d{1,2}):(\d{2})$/);
+  if (!match) return hhmm;
+  const h = Number(match[1]) % 24;
+  return `${h % 12 || 12}:${match[2]} ${h < 12 ? "AM" : "PM"}`;
+}
+
 function endTime(start: string, minutes: number) {
   const [h, m] = start.split(":").map(Number);
+  if (Number.isNaN(h) || Number.isNaN(m)) return "";
   const total = h * 60 + m + minutes;
-  return `${String(Math.floor(total / 60) % 24).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+  return usTime(`${Math.floor(total / 60) % 24}:${String(total % 60).padStart(2, "0")}`);
 }
 
 export interface AgendaProps {
@@ -36,7 +46,7 @@ export default function Agenda({
   className = "",
   days: daysProp,
   title = "Agenda",
-  subtitle = "Three days, five tracks. Pick a day, then filter by the track you care about.",
+  subtitle = "Three days of keynotes, scientific sessions, panel discussions and clinical workshops. Pick a day, then filter by track.",
 }: AgendaProps) {
   const { agenda, trackLabels: TRACK_LABELS } = useContent();
   const days = daysProp ?? agenda;
@@ -125,7 +135,7 @@ export default function Agenda({
 
         {/* Track filter */}
         <div
-          className="mx-auto mt-6 flex max-w-4xl flex-wrap justify-center gap-2"
+          className="-mx-4 mt-6 flex snap-x gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-auto sm:max-w-4xl sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden"
           role="group"
           aria-label="Filter by track"
         >
@@ -137,7 +147,7 @@ export default function Agenda({
                 onClick={() => setFilter(f)}
                 aria-pressed={active}
                 className={clsx(
-                  "cursor-pointer border px-3 py-1.5 font-mono text-sm font-medium transition-colors",
+                  "shrink-0 snap-start cursor-pointer whitespace-nowrap border px-3 py-1.5 font-mono text-sm font-medium transition-colors",
                   active
                     ? "border-primary bg-primary/10 text-tertiary-strong"
                     : "border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground"
@@ -188,7 +198,7 @@ export default function Agenda({
         </div>
 
         <p className="mx-auto mt-4 max-w-4xl text-center font-mono text-sm text-muted-foreground">
-          Times are India Standard Time (IST). The program is subject to change.
+          All times are [LOCAL TIME ZONE] (local time in [US CITY]). Program subject to change.
         </p>
       </div>
     </section>
@@ -202,7 +212,7 @@ function SessionRow({ session: s, first, last }: { session: Session; first: bool
   return (
     <li
       className={clsx(
-        "group relative grid grid-cols-[4.5rem_1fr] gap-x-4 gap-y-1 py-5 pl-11 pr-4 sm:grid-cols-[7rem_1fr_auto] sm:pl-14 sm:pr-6",
+        "group relative grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-1 py-5 pl-11 pr-4 sm:grid-cols-[7rem_1fr_auto] sm:pl-14 sm:pr-6",
         isBreak ? "bg-secondary/60" : "transition-colors hover:bg-secondary/40"
       )}
     >
@@ -225,8 +235,8 @@ function SessionRow({ session: s, first, last }: { session: Session; first: bool
         )}
       />
       {/* Time */}
-      <div className="font-mono text-sm tabular-nums">
-        <div className="text-base font-bold text-foreground">{s.time}</div>
+      <div className="whitespace-nowrap font-mono text-sm tabular-nums">
+        <div className="text-base font-bold text-foreground">{usTime(s.time)}</div>
         <div className="text-sm text-muted-foreground">{endTime(s.time, s.duration)}</div>
       </div>
 

@@ -21,7 +21,7 @@ export default function Tickets({
   className = "",
   tickets: ticketsProp,
   title = "Tickets",
-  subtitle = "Choose how you attend. Every pass includes the full program for your access level.",
+  subtitle = "Register in person or online. Early-bird, standard and on-site rates will be published once confirmed.",
 }: TicketsProps) {
   const content = useContent();
   const tickets = ticketsProp ?? content.tickets;
@@ -44,7 +44,7 @@ export default function Tickets({
         </div>
 
         <p className="mt-10 text-center font-mono text-xs text-muted-foreground lg:mt-14">
-          Prices in USD. Taxes calculated at checkout.
+          All prices in US dollars (USD). Student and early-career rates: [TO BE CONFIRMED].
         </p>
       </div>
     </section>
@@ -85,7 +85,7 @@ const KINDS = {
 } as const;
 
 function TicketCard({ ticket: t, index }: { ticket: Ticket; index: number }) {
-  const kind = t.featured ? KINDS.featured : t.price === null ? KINDS.group : KINDS.plain;
+  const kind = t.featured ? KINDS.featured : t.price === null && !t.priceLabel ? KINDS.group : KINDS.plain;
 
   return (
     <m.div
@@ -135,7 +135,7 @@ function TicketCard({ ticket: t, index }: { ticket: Ticket; index: number }) {
               {t.priceNote}
             </span>
             <span className="font-heading text-4xl font-extrabold leading-none tracking-tight">
-              {t.price !== null ? `$${t.price}` : "Custom"}
+              {t.price !== null ? `$${t.price.toLocaleString("en-US")}` : t.priceLabel || "Custom"}
             </span>
           </p>
           <a

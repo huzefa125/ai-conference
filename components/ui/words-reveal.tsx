@@ -1,6 +1,7 @@
 "use client";
 
-import { m, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
+import { useReducedMotion } from "@/components/providers/use-reduced-motion";
 
 /**
  * A sentence whose words rise and fade in one after another, once, when it scrolls into view.

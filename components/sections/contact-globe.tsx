@@ -2,30 +2,31 @@
 
 import * as React from "react";
 import type { Arc, Marker } from "cobe";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "@/components/providers/use-reduced-motion";
 
 type CreateGlobe = typeof import("cobe").default;
 
 /*
- * A dotted WebGL globe (cobe) centred on Hyderabad, with arcs flying in from cities researchers travel from.
- * It sways gently around India, can be dragged, pauses while off screen, and stays still for reduced motion.
+ * A dotted WebGL globe (cobe) centered on the United States, with arcs flying in from cities researchers travel from.
+ * It sways gently around North America, can be dragged, pauses while off screen, and stays still for reduced motion.
  */
 
 type LatLon = [number, number];
 
-const HYDERABAD: LatLon = [17.385, 78.4867];
+// Geographic center of the contiguous United States. Swap for the host city's coordinates once confirmed.
+const HOST: LatLon = [39.8283, -98.5795];
 
-// Cities on the India-facing side of the globe, so the arcs stay visible while it sways.
+// Cities on the Americas-facing side of the globe, so the arcs stay visible while it sways.
 const ORIGINS: LatLon[] = [
   [51.5072, -0.1276], // London
-  [52.52, 13.405], // Berlin
-  [30.0444, 31.2357], // Cairo
-  [-1.2921, 36.8219], // Nairobi
-  [25.2048, 55.2708], // Dubai
-  [1.3521, 103.8198], // Singapore
-  [35.6762, 139.6503], // Tokyo
-  [-33.8688, 151.2093], // Sydney
-  [-26.2041, 28.0473], // Johannesburg
+  [43.6532, -79.3832], // Toronto
+  [49.2827, -123.1207], // Vancouver
+  [19.4326, -99.1332], // Mexico City
+  [4.711, -74.0721], // Bogotá
+  [-12.0464, -77.0428], // Lima
+  [-23.5505, -46.6333], // São Paulo
+  [-34.6037, -58.3816], // Buenos Aires
+  [21.3069, -157.8583], // Honolulu
 ];
 
 // Site blue (#0052ff) as 0–1 RGB, as cobe expects.
@@ -34,16 +35,16 @@ const BLUE: [number, number, number] = [0, 0.322, 1];
 const CYAN: [number, number, number] = [0, 0.722, 0.851];
 
 const MARKERS: Marker[] = [
-  { location: HYDERABAD, size: 0.1, color: BLUE },
+  { location: HOST, size: 0.1, color: BLUE },
   ...ORIGINS.map((location) => ({ location, size: 0.035 })),
 ];
-const ARCS: Arc[] = ORIGINS.map((from) => ({ from, to: HYDERABAD }));
+const ARCS: Arc[] = ORIGINS.map((from) => ({ from, to: HOST }));
 
 /** cobe's rotation for a longitude: puts that meridian facing the viewer. */
 const phiFor = (lon: number) => Math.PI - ((lon * Math.PI) / 180 - Math.PI / 2);
-const BASE_PHI = phiFor(HYDERABAD[1]);
-const THETA = 0.28; // tilt so the northern hemisphere (and Hyderabad) sits a little higher
-const SWAY = 0.55; // radians either side of Hyderabad
+const BASE_PHI = phiFor(HOST[1]);
+const THETA = 0.28; // tilt so the northern hemisphere (and the host) sits a little higher
+const SWAY = 0.55; // radians either side of the host
 const SWAY_SPEED = 0.18; // radians of sway phase per second
 
 export default function ContactGlobe({ className }: { className?: string }) {
@@ -113,7 +114,7 @@ export default function ContactGlobe({ className }: { className?: string }) {
     const render = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      // While dragging, hold the sway; otherwise ease the drag offset back toward Hyderabad.
+      // While dragging, hold the sway; otherwise ease the drag offset back toward the host.
       if (!drag.current) {
         if (!reduce) swayPhase += dt * SWAY_SPEED * Math.PI * 2 * 0.25;
         dragOffset.current *= 0.96;
@@ -181,7 +182,7 @@ export default function ContactGlobe({ className }: { className?: string }) {
     <div ref={wrapRef} className={`relative aspect-square w-full ${className ?? ""}`}>
       <canvas
         ref={canvasRef}
-        aria-label="Globe with flight paths from cities around the world to Hyderabad"
+        aria-label="Globe with flight paths from cities around the world to the United States"
         role="img"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}

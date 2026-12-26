@@ -7,8 +7,8 @@ import type { ConferenceSettings } from "@/lib/data/conference-settings";
 import type { SiteConference } from "./theme";
 
 const contactLink = (topic: string) => `/contact?topic=${encodeURIComponent(topic)}`;
-export const SUBMIT = contactLink("Posters and abstracts");
-export const REGISTER = contactLink("Tickets");
+export const SUBMIT = contactLink("Abstract submission");
+export const REGISTER = contactLink("Registration");
 export const NOTIFY = contactLink("Something else");
 export const TBA = "To be announced";
 

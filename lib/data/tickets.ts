@@ -1,10 +1,13 @@
-// SAMPLE DATA: prices, tiers and inclusions are placeholders. Replace with the real offer before launch.
+// Registration passes. Prices are NOT confirmed: `price` stays null and `priceLabel` shows a placeholder
+// until real USD pricing is set. To publish a price, set `price` (a number, in USD) and remove `priceLabel`.
 
 export interface Ticket {
   id: string;
   name: string;
   tagline: string;
-  price: number | null; // USD; null shows "Contact us"
+  price: number | null; // USD; null shows `priceLabel`, or "Custom" without one
+  /** Shown instead of a price while pricing is not confirmed, e.g. "$[PRICE]". */
+  priceLabel?: string;
   priceNote: string;
   features: string[];
   cta: string;
@@ -16,50 +19,52 @@ export const TICKETS: Ticket[] = [
   {
     id: "virtual",
     name: "Virtual",
-    tagline: "Follow the main stage from anywhere.",
-    price: 149,
-    priceNote: "per person",
+    tagline: "Join the general sessions live from anywhere.",
+    price: null,
+    priceLabel: "$[PRICE]",
+    priceNote: "per person · USD",
     features: [
-      "Live stream of the plenary and grand-rounds talks",
-      "Session recordings for 90 days",
-      "Slides and e-posters",
-      "Attendee Q&A chat",
-      "Certificate of attendance for sessions watched live",
+      "Live stream of keynotes and general sessions",
+      "On-demand session recordings",
+      "Digital abstract book and e-posters",
+      "Live Q&A with speakers",
+      "Certificate of attendance",
     ],
-    cta: "Get virtual pass",
-    href: "#register",
+    cta: "Register virtual",
+    href: "/contact?topic=Registration",
   },
   {
     id: "full",
-    name: "Full Access",
-    tagline: "Three days in Hyderabad, all five tracks.",
-    price: 699,
-    priceNote: "per person",
+    name: "Full Conference",
+    tagline: "All three days in [US CITY], across all five tracks.",
+    price: null,
+    priceLabel: "$[PRICE]",
+    priceNote: "per person · USD",
     features: [
-      "All sessions across five tracks",
-      "Case-based workshops and skills sessions",
-      "Lunch and refreshments, all days",
-      "Poster sessions and networking evenings",
-      "Session recordings for one year",
-      "Certificate of attendance listing contact hours",
+      "All keynotes, scientific sessions and panels",
+      "Clinical and research-methods workshops",
+      "Poster presentations and exhibitor showcase",
+      "Breakfast, lunch and refreshments on all days",
+      "Welcome reception and networking events",
+      "Certificate of attendance listing sessions and hours",
     ],
-    cta: "Get full access",
-    href: "#register",
+    cta: "Register now",
+    href: "/contact?topic=Registration",
     featured: true,
   },
   {
     id: "team",
-    name: "Team & Department",
-    tagline: "For wards, departments and hospitals sending five or more people.",
+    name: "Group & Institutional",
+    tagline: "For hospitals, universities and departments registering five or more people.",
     price: null,
-    priceNote: "volume pricing",
+    priceNote: "group rate",
     features: [
-      "Everything in Full Access",
-      "Group discount from five seats",
+      "Everything in Full Conference",
+      "Group discount from five registrations",
       "Group check-in and reserved seating",
       "Invoice and purchase-order billing",
     ],
-    cta: "Talk to us",
-    href: "#contact",
+    cta: "Contact us",
+    href: "/contact?topic=Group%20registration",
   },
 ];

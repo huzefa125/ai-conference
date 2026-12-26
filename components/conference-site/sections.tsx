@@ -105,7 +105,7 @@ function body(id: Exclude<SiteSectionId, "stats" | "next">, ctx: Ctx, label: str
     case "dates":
       return (
         <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-          <Head title="Important dates" text="Deadlines for abstracts and registration. Dates are confirmed with the programme." />
+          <Head title="Important dates" text="Deadlines for abstracts and registration. Dates are confirmed with the program." />
           <dl className={rows}>
             {c.importantDates.map((d, i) => (
               <div key={`${d.label}-${i}`} className="flex items-baseline justify-between gap-6 py-4">
@@ -149,12 +149,12 @@ function body(id: Exclude<SiteSectionId, "stats" | "next">, ctx: Ctx, label: str
       );
 
     case "program": {
-      const days = [...new Set(c.program.map((x) => x.day || "Programme"))];
+      const days = [...new Set(c.program.map((x) => x.day || "Program"))];
       return (
         <>
           <Head
-            title="Scientific programme"
-            text={concluded ? "The sessions presented at this edition." : "The programme is confirmed after abstract review. Speakers are added as they are confirmed."}
+            title="Scientific program"
+            text={concluded ? "The sessions presented at this edition." : "The program is confirmed after abstract review. Speakers are added as they are confirmed."}
           />
           <div className={cn("mt-10 grid grid-cols-1 gap-x-10 gap-y-10", days.length > 1 && "lg:grid-cols-3")}>
             {days.map((day) => (
@@ -162,7 +162,7 @@ function body(id: Exclude<SiteSectionId, "stats" | "next">, ctx: Ctx, label: str
                 <h3 className="border-b-2 border-primary pb-3 text-base font-semibold text-foreground">{day}</h3>
                 <ol className="divide-y divide-border">
                   {c.program
-                    .filter((x) => (x.day || "Programme") === day)
+                    .filter((x) => (x.day || "Program") === day)
                     .map((x, i) => (
                       <li key={`${x.title}-${i}`} className="flex gap-4 py-4">
                         {x.time && <span className="w-14 shrink-0 pt-0.5 text-sm tabular-nums text-muted-foreground">{x.time}</span>}
@@ -223,7 +223,7 @@ function body(id: Exclude<SiteSectionId, "stats" | "next">, ctx: Ctx, label: str
     case "committee":
       return (
         <>
-          <Head title="Scientific committee" text="Reviews abstracts, shapes the programme and judges the awards." />
+          <Head title="Scientific committee" text="Reviews abstracts, shapes the program and judges the awards." />
           <ViewAll items={c.committee} limit={9} noun="members" className="mt-10 grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
             {(p, i) => (
               <li key={`${p.name}-${p.role}-${i}`} className="flex items-center gap-4 border-t border-border py-5">
@@ -389,7 +389,7 @@ function body(id: Exclude<SiteSectionId, "stats" | "next">, ctx: Ctx, label: str
         <>
           <Head
             title="Registration"
-            text={concluded ? "Fees and deadlines for the next edition are announced with its programme." : "Fees are announced with the programme. Register early for the lowest rate."}
+            text={concluded ? "Fees and deadlines for the next edition are announced with its program." : "Fees are announced with the program. Register early for the lowest rate."}
             aside={<Btn href={cta.href}>{cta.label}</Btn>}
           />
           {r.categories?.length > 0 && tiers.length > 0 && c.pricing.length === 0 && (

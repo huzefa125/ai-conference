@@ -19,11 +19,19 @@ export function breadcrumbs(items: Crumb[]) {
 /** Several nodes in one script tag. */
 export const graph = (...nodes: (object | null | false | undefined)[]) => ({ "@context": CONTEXT, "@graph": nodes.filter(Boolean) });
 
-/** The organisation and website, on every page (root layout). */
+/** The organization and website, on every page (root layout). */
 export function siteGraph() {
   return graph(
-    { "@type": "Organization", "@id": ORGANIZATION_ID, name: SITE_NAME, url: SITE_URL, logo: absoluteUrl("/icon-512.png") },
-    { "@type": "WebSite", "@id": WEBSITE_ID, name: SITE_NAME, url: SITE_URL, inLanguage: "en", publisher: { "@id": ORGANIZATION_ID } },
+    {
+      "@type": "Organization",
+      "@id": ORGANIZATION_ID,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: absoluteUrl("/icon-512.png"),
+      description: "International conference and scientific events organization connecting healthcare professionals, researchers, academics and industry leaders.",
+      areaServed: "US",
+    },
+    { "@type": "WebSite", "@id": WEBSITE_ID, name: SITE_NAME, url: SITE_URL, inLanguage: "en-US", publisher: { "@id": ORGANIZATION_ID } },
   );
 }
 
@@ -115,26 +123,37 @@ export function conferenceGraph(c: Conference) {
   return graph(event, breadcrumbs([{ name: "Home", path: "/" }, { name: "Conferences", path: "/conferences" }, { name: c.name, path }]));
 }
 
-/** The flagship summit and its FAQ. No prices or street address: those are not confirmed yet. */
-export function homeGraph({ summary, faqs }: { summary: string; faqs: { q: string; a: string }[] }) {
+/**
+ * The flagship summit and its FAQ. The Event node is output only once the dates parse and the city is confirmed
+ * (no [PLACEHOLDER]); until then only the FAQ is published, so search engines never see an invented date or place.
+ */
+export function homeGraph({ summary, faqs, dates, city, venue }: { summary: string; faqs: { q: string; a: string }[]; dates?: string; city?: string; venue?: string }) {
+  const confirmed = (v?: string) => !!v && !/\[|to be announced/i.test(v);
+  const when = confirmed(dates) ? parseDateRange(dates!) : null;
+  const [locality, region] = (city ?? "").split(",").map((x) => x.trim());
+  const event = when && confirmed(city) && {
+    "@type": "Event",
+    "@id": `${SITE_URL}/#event`,
+    name: "Atlas Global Healthcare Summit",
+    description: summary,
+    startDate: when.start,
+    endDate: when.end,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode",
+    location: [
+      {
+        "@type": "Place",
+        name: confirmed(venue) ? venue : locality,
+        address: { "@type": "PostalAddress", addressLocality: locality, ...(region ? { addressRegion: region } : {}), addressCountry: "US" },
+      },
+      { "@type": "VirtualLocation", url: SITE_URL },
+    ],
+    image: [absoluteUrl("/og.jpg")],
+    url: SITE_URL,
+    organizer: { "@id": ORGANIZATION_ID },
+  };
   return graph(
-    {
-      "@type": "Event",
-      "@id": `${SITE_URL}/#event`,
-      name: "Atlas Global Summit 2026",
-      description: summary,
-      startDate: "2026-11-18T09:00:00+05:30",
-      endDate: "2026-11-20T18:00:00+05:30",
-      eventStatus: "https://schema.org/EventScheduled",
-      eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode",
-      location: [
-        { "@type": "Place", name: "Hyderabad", address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" } },
-        { "@type": "VirtualLocation", url: SITE_URL },
-      ],
-      image: [absoluteUrl("/og.jpg")],
-      url: SITE_URL,
-      organizer: { "@id": ORGANIZATION_ID },
-    },
+    event,
     faqs.length > 0 && {
       "@type": "FAQPage",
       mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),

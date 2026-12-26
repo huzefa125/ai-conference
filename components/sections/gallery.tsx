@@ -15,7 +15,7 @@ export default function Gallery({ id = "gallery", className = "" }: { id?: strin
             THE EXPERIENCE
           </h2>
           <p className="mt-4 text-base sm:text-lg leading-relaxed text-balance text-muted-foreground">
-            Main stage, workshops and the conversations in between.
+            Keynote presentations, scientific sessions, clinical workshops, networking and the exhibitor showcase.
           </p>
         </div>
 

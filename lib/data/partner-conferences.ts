@@ -185,7 +185,7 @@ function toConference(r: RawPartnerConference, group: PartnerGroup, order: numbe
     })),
     gallery: gallery.length ? gallery : base.gallery,
     videos: (r.videos ?? []).map((v) => ({ title: v.title ?? "", url: v.url })),
-    // A book or programme without its own PDF link points to the conference's past-conferences page.
+    // A book or program without its own PDF link points to the conference's past-conferences page.
     downloads: (r.downloads ?? [])
       .map((d) => ({ label: d.label ?? "Download", url: d.url || r.sourceUrl || "", cover: d.cover ?? "" }))
       .filter((d) => d.url),

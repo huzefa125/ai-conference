@@ -19,9 +19,9 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const post = await getPost(slug);
-  if (!post) return { title: "Post not found | Atlas Global 2026" };
+  if (!post) return { title: "Post not found | Atlas Global" };
   return pageMeta({
-    title: `${post.title} | Atlas Global 2026`,
+    title: `${post.title} | Atlas Global`,
     description: post.excerpt,
     path: `/blog/${slug}`,
     image: post.image || undefined,

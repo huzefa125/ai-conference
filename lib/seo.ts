@@ -6,11 +6,11 @@ export const SITE_URL = (
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://ai-conference-website.vercel.app")
 ).replace(/\/$/, "");
 
-export const SITE_NAME = "Atlas Conferences & Events";
+export const SITE_NAME = "Atlas Global";
 
 export const absoluteUrl = (path: string) => new URL(path, SITE_URL).toString();
 
-const OG_IMAGE = { url: "/og.jpg", width: 1200, height: 630, alt: "Atlas Global Summit 2026, Hyderabad" };
+const OG_IMAGE = { url: "/og.jpg", width: 1200, height: 630, alt: "Atlas Global Healthcare Summit, United States" };
 
 /** Title, description, canonical URL and social cards for one page. */
 export function pageMeta({

@@ -48,7 +48,7 @@ export default function Team({
           <Marquee pauseOnHover className="py-4 [--duration:45s] [--gap:1.5rem]">
             {members.map((m, i) => (
               <figure
-                key={m.name}
+                key={`${m.name}-${i}`}
                 className="group w-60 shrink-0 border border-border bg-card p-2.5 shadow-[var(--shadow-subtle)] transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[var(--shadow-hover)] sm:w-64 rounded-2xl"
               >
                 <div className="relative aspect-[4/5] overflow-hidden bg-muted">

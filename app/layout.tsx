@@ -40,7 +40,7 @@ const mono = IBM_Plex_Mono({
 });
 
 // Optional display font, currently unused: Franie by ThatThatType, Regular to Black. To change it, swap the files here.
-// These are the "Franie Test" trial files: check the licence (ThatThatType.com) before launch.
+// These are the "Franie Test" trial files: check the license (ThatThatType.com) before launch.
 // The files lack some punctuation (: ; ' " & ( ) /), which falls back to Plus Jakarta Sans (see --font-heading).
 const display = localFont({
   src: [
@@ -77,9 +77,9 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   ...pageMeta({
-    title: "Atlas Global Summit 2026 | Medical & Health Sciences, Hyderabad",
+    title: "Atlas Global Healthcare Summit | Medical & Scientific Research Conference in the USA",
     description:
-      "Three days of talks, workshops and poster sessions for clinicians, nurses, midwives and researchers. 18–20 November 2026, Hyderabad and online.",
+      "An international healthcare summit in the United States for physicians, nurses, allied health professionals and researchers: keynotes, clinical workshops, research presentations and abstract submission.",
     path: "/",
   }),
   applicationName: SITE_NAME,

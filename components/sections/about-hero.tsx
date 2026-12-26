@@ -32,7 +32,7 @@ function Line({ children, delay }: { children: React.ReactNode; delay: number })
 export default function AboutHero({ eyebrow, lines, note, text, stats, image, caption, link }: AboutHeroProps) {
 
   return (
-    <section className="flex flex-col lg:h-[calc(100svh-8.75rem)] lg:min-h-[560px]">
+    <section className="flex flex-col lg:min-h-[calc(100svh-8.75rem)]">
       <div className="container mx-auto grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] gap-8 px-4 pb-8 pt-4 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:pb-10">
         {/* Left: type */}
         <div className="relative isolate flex min-h-0 flex-col justify-center">
@@ -41,7 +41,7 @@ export default function AboutHero({ eyebrow, lines, note, text, stats, image, ca
             {eyebrow}
           </span>
 
-          <h1 className="mt-4 font-heading text-[clamp(2.6rem,11.5vw,5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-foreground lg:text-[clamp(3.2rem,min(5.6vw,10vh),6.5rem)]">
+          <h1 className="mt-4 font-heading text-[clamp(2.6rem,11.5vw,5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-foreground lg:text-[clamp(3rem,min(4.9vw,9vh),6rem)]">
             {lines.map((l, i) => (
               <Line key={l} delay={i * 0.05}>
                 <span className={i === lines.length - 1 ? "text-primary" : undefined}>{l}</span>
@@ -56,14 +56,14 @@ export default function AboutHero({ eyebrow, lines, note, text, stats, image, ca
             </span>
           </p>
 
-          <div className="mt-[clamp(1.25rem,4vh,3rem)] flex flex-col gap-6 sm:flex-row sm:items-center">
+          <div className="mt-[clamp(1rem,3.5vh,2.5rem)] flex flex-col gap-5 sm:flex-row sm:items-center lg:flex-col lg:items-start 2xl:flex-row 2xl:items-center">
             {/* Blue stats block */}
             <dl
               // Sized by its content so "1,000+" never clips.
-              className="atlas-enter grid shrink-0 grid-cols-3 overflow-hidden rounded-2xl bg-primary text-white sm:w-auto"
+              className="atlas-enter grid w-full shrink-0 grid-cols-3 overflow-hidden rounded-2xl bg-primary text-white sm:w-auto"
             >
               {stats.map((s, i) => (
-                <div key={s.label} className={`whitespace-nowrap px-5 py-5 ${i > 0 ? "border-l border-white/20" : ""}`}>
+                <div key={s.label} className={`whitespace-nowrap px-4 py-3.5 sm:px-5 sm:py-4 ${i > 0 ? "border-l border-white/20" : ""}`}>
                   <dt className="font-heading text-[1.7rem] font-bold leading-none tracking-tight">{s.value}</dt>
                   <dd className="mt-2 font-mono text-[12px] font-semibold uppercase tracking-widest text-white">{s.label}</dd>
                 </div>
@@ -72,7 +72,7 @@ export default function AboutHero({ eyebrow, lines, note, text, stats, image, ca
 
             {/* Copy + link */}
             <div className="flex flex-col justify-between gap-4">
-              <p className="max-w-sm text-[15px] leading-relaxed text-muted-foreground">
+              <p className="max-w-xl text-[15px] leading-relaxed text-muted-foreground">
                 {text}
               </p>
               <div>
@@ -89,12 +89,12 @@ export default function AboutHero({ eyebrow, lines, note, text, stats, image, ca
         </div>
 
         {/* Right: photo fills the column height, wipes up on load */}
-        <figure className="relative h-[60vw] max-h-[480px] min-h-0 overflow-hidden rounded-3xl bg-[var(--atlas-navy)] lg:h-full lg:max-h-none">
+        <figure className="relative h-[60vw] max-h-[480px] min-h-0 overflow-hidden rounded-3xl bg-[var(--atlas-navy)] lg:h-auto lg:min-h-[420px] lg:max-h-none">
           <SmartImage src={image} alt={caption} fill preload fetchPriority="high" sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" />
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/55 to-transparent" />
           <figcaption className="absolute inset-x-5 bottom-5 flex items-center justify-between font-mono text-[12px] uppercase tracking-widest text-white">
             <span>{caption}</span>
-            <span className="text-white/70">Est. Hyderabad</span>
+            <span className="text-white/70">Atlas Global · USA</span>
           </figcaption>
         </figure>
       </div>

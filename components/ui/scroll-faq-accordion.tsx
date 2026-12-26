@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import * as Accordion from "@radix-ui/react-accordion";
-import { m, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
+import { useReducedMotion } from "@/components/providers/use-reduced-motion";
 import { Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 

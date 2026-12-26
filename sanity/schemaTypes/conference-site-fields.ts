@@ -31,7 +31,7 @@ export const CONFERENCE_SITE_GROUPS = [
 export const conferenceIdentityFields = [
   defineField({
     name: "partner",
-    title: "Organised by (partner)",
+    title: "Organized by (partner)",
     type: "object",
     group: "main",
     description: "Credit shown on the page, e.g. Magnus Group, with a link to the event's original website.",
@@ -110,7 +110,7 @@ export const conferenceSiteFields = [
           options: {
             list: [
               { title: "Classic: logo left, links right", value: "classic" },
-              { title: "Centered: info strip, logo centred, links below", value: "centered" },
+              { title: "Centered: info strip, logo centered, links below", value: "centered" },
               { title: "Dark: dark bar", value: "dark" },
             ],
           },
@@ -168,7 +168,7 @@ export const conferenceSiteFields = [
       title: "Welcome message",
       type: "object",
       group: "extras",
-      description: "A short message from the chair or organiser.",
+      description: "A short message from the chair or organizer.",
       fields: [
         defineField({ name: "title", type: "string", description: "Empty uses \"Welcome message\"." }),
         defineField({ name: "message", type: "text", rows: 6 }),
@@ -309,7 +309,7 @@ export const conferenceSiteFields = [
     }),
     defineField({
       name: "downloads",
-      title: "Downloads (abstract book, programme…)",
+      title: "Downloads (abstract book, program…)",
       type: "array",
       group: "extras",
       of: [
@@ -365,7 +365,7 @@ export const conferenceSiteFields = [
     }),
     defineField({
       name: "program",
-      title: "Scientific programme (presentations)",
+      title: "Scientific program (presentations)",
       type: "array",
       group: "extras",
       of: [

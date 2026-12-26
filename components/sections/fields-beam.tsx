@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "@/components/providers/use-reduced-motion";
 import { Activity, HeartHandshake, Microscope, MonitorSmartphone, Stethoscope, Users, type LucideIcon } from "lucide-react";
 import { AnimatedBeam } from "@/components/ui/animated-beam";
 import { SmartImage } from "@/components/ui/smart-image";
@@ -9,10 +9,10 @@ import { SmartImage } from "@/components/ui/smart-image";
 // The five tracks, in the same order as the tracks section.
 const FIELDS: { label: string; icon: LucideIcon }[] = [
   { label: "Clinical Medicine", icon: Stethoscope },
-  { label: "Nursing & Midwifery", icon: HeartHandshake },
+  { label: "Nursing & APPs", icon: HeartHandshake },
   { label: "Public Health", icon: Activity },
-  { label: "Biomedical Research", icon: Microscope },
-  { label: "Digital Health", icon: MonitorSmartphone },
+  { label: "Translational Research", icon: Microscope },
+  { label: "Digital Health & AI", icon: MonitorSmartphone },
 ];
 
 // Beams bend toward the hub: top nodes curve down, bottom nodes curve up.
@@ -72,13 +72,13 @@ export default function FieldsBeam({ id = "fields" }: { id?: string }) {
     <section id={id} className="w-full py-14 md:py-20">
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">One programme</span>
+          <span className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">One program</span>
           <h2 className="mt-3 font-heading text-3xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-4xl md:text-5xl">
-            Five disciplines. <span className="text-primary">One room.</span>
+            Five tracks. <span className="text-primary">One community.</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Clinicians, nurses and midwives, epidemiologists, lab researchers and digital-health teams share the same
-            sessions, so what one team learned on the ward, in the community or in the lab reaches the people who can use it.
+            Physicians, nurses and advanced practice providers, physical therapists, public health professionals,
+            researchers and digital-health teams share the same sessions, so what one discipline learns reaches the people who can use it.
           </p>
         </div>
 
@@ -102,7 +102,7 @@ export default function FieldsBeam({ id = "fields" }: { id?: string }) {
               <SmartImage src="/atlas-logo.png" alt="Atlas Global" width={128} height={72} className="h-full w-full object-contain" />
             </div>
             <span className="font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink sm:text-xs">
-              Atlas Global 2026
+              Atlas Global
             </span>
           </div>
 

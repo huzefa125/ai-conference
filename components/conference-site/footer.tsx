@@ -11,7 +11,7 @@ function Organiser({ c }: { c: SiteConference }) {
     <p className="text-sm opacity-70">
       {c.partner?.name && (
         <>
-          Organised by{" "}
+          Organized by{" "}
           {c.partner.url ? (
             <a href={c.partner.url} target="_blank" rel="noopener" className="font-semibold underline-offset-4 hover:underline">
               {c.partner.name}

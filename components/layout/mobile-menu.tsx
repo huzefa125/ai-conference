@@ -44,7 +44,7 @@ export default function MobileMenu({
         {/* Header: logo (the sheet's own close button sits top right) */}
         <div className="flex h-20 shrink-0 items-center border-b border-border px-5">
           <Link href="/" onClick={close} className="relative h-12 w-40">
-            <Image src={logo.src || "/atlas-logo.png"} alt={logo.alt || "Atlas Conferences & Events"} fill className="object-contain object-left" sizes="160px" />
+            <Image src={logo.src || "/atlas-logo.png"} alt={logo.alt || "Atlas Global"} fill className="object-contain object-left" sizes="160px" />
           </Link>
         </div>
 
@@ -134,7 +134,7 @@ export default function MobileMenu({
         <div className="shrink-0 border-t border-border p-5">
           {ctaHref ? (
             <Link href={ctaHref} onClick={close} className="atlas-btn flex w-full">
-              {ctaButton.text || "Get tickets"} <ArrowRight className="h-4 w-4" />
+              {ctaButton.text || "Register now"} <ArrowRight className="h-4 w-4" />
             </Link>
           ) : (
             <Button
@@ -144,7 +144,7 @@ export default function MobileMenu({
               }}
               className="atlas-btn flex w-full"
             >
-              {ctaButton.text || "Get tickets"} <ArrowRight className="h-4 w-4" />
+              {ctaButton.text || "Register now"} <ArrowRight className="h-4 w-4" />
             </Button>
           )}
         </div>

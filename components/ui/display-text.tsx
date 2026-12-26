@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { m, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
+import { useReducedMotion } from "@/components/providers/use-reduced-motion";
 import { cn } from "@/lib/utils";
 import { DISPLAY_FONT } from "@/components/ui/display-font";
 

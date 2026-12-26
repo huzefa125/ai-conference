@@ -39,7 +39,7 @@ export default function ContactForm() {
     setErrors(next);
     if (Object.keys(next).length) return;
 
-    const subject = `Atlas Global enquiry: ${topic}`;
+    const subject = `Atlas Global inquiry: ${topic}`;
     const body = `${message}\n\nName: ${name}\nEmail: ${email}`;
     window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
