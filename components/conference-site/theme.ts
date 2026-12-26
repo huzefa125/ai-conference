@@ -106,7 +106,7 @@ export function visibleSections(c: SiteConference, s: ConferenceSettings): SiteS
     next: Boolean(c.nextEdition?.title || c.nextEdition?.url),
   };
   // A concluded edition has no registration or deadlines to show.
-  if (c.status === "concluded") has.registration = has.pricing = has.dates = false;
+  if (c.status === "concluded") has.registration = has.pricing = has.dates = has.abstracts = has.faq = false;
   return [...new Set(c.layout.sections)].filter((id): id is SiteSectionId => id in has && has[id]);
 }
 

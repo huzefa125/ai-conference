@@ -43,9 +43,12 @@ export default function AboutHero({ eyebrow, lines, note, text, stats, image, ca
 
           <h1 className="mt-4 font-heading text-[clamp(2.6rem,11.5vw,5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-foreground lg:text-[clamp(3rem,min(4.9vw,9vh),6rem)]">
             {lines.map((l, i) => (
-              <Line key={l} delay={i * 0.05}>
-                <span className={i === lines.length - 1 ? "text-primary" : undefined}>{l}</span>
-              </Line>
+              <React.Fragment key={l}>
+                {i > 0 && " "}
+                <Line delay={i * 0.05}>
+                  <span className={i === lines.length - 1 ? "text-primary" : undefined}>{l}</span>
+                </Line>
+              </React.Fragment>
             ))}
           </h1>
 

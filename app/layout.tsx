@@ -77,9 +77,9 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   ...pageMeta({
-    title: "Atlas Global Healthcare Summit | Medical & Scientific Research Conference in the USA",
+    title: "Atlas Global Healthcare Summit | Medical Conference in the USA",
     description:
-      "An international healthcare summit in the United States for physicians, nurses, allied health professionals and researchers: keynotes, clinical workshops, research presentations and abstract submission.",
+      "A US healthcare summit for physicians, nurses, allied health professionals and researchers: keynotes, clinical workshops, research presentations and abstracts.",
     path: "/",
   }),
   applicationName: SITE_NAME,

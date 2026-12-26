@@ -58,7 +58,9 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
   const post = await getPost(slug);
   if (!post) notFound();
 
-  const more = (await getContent()).posts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const { posts, conferences } = await getContent();
+  const more = posts.filter((p) => p.slug !== post.slug).sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category)).slice(0, 3);
+  const related = conferences.filter((c) => c.published && c.field && `${post.title} ${post.category}`.toLowerCase().includes(c.field.toLowerCase())).slice(0, 3);
 
   return (
     <>
@@ -83,7 +85,7 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
           </div>
 
           <div className="relative mx-auto mt-10 aspect-[16/8] max-w-5xl overflow-hidden border border-border bg-secondary">
-            <SmartImage src={post.image} alt="" fill preload fetchPriority="high" sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" />
+            <SmartImage src={post.image} alt={`Featured image for ${post.title}`} fill preload fetchPriority="high" sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" />
           </div>
 
           <div className="mx-auto mt-10 max-w-3xl space-y-6">
@@ -92,6 +94,7 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
                 {para}
               </p>
             ))}
+            {related.length > 0 && <div><h2 className="text-xl font-semibold">Related conferences</h2><ul className="mt-3 space-y-2">{related.map((c) => <li key={c.slug}><Link className="text-primary underline" href={`/conferences/${c.slug}`}>{c.name}</Link></li>)}</ul></div>}
           </div>
         </div>
       </article>

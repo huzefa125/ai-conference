@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ConferenceSite } from "@/components/conference-site/site";
-import { pageMeta } from "@/lib/seo";
+import { conferenceMeta } from "@/lib/conference-seo";
 import { conferenceGraph } from "@/lib/structured-data";
 import { getContent } from "@/lib/content";
 import { ORGANIZER } from "@/lib/data/conference-common";
@@ -29,7 +29,7 @@ export async function generateMetadata(props: PageProps<"/conferences/[slug]">):
   const { slug } = await props.params;
   const c = (await publishedConferences()).find((x) => x.slug === slug);
   if (!c) return { title: `Conference not found | ${ORGANIZER}` };
-  return pageMeta({ title: c.seo.title, description: c.seo.description, keywords: c.seo.keywords, path: `/conferences/${slug}`, image: c.image || undefined });
+  return conferenceMeta(c);
 }
 
 /** The browser bar takes the conference's own background colour, so the tab feels like a separate site. */
@@ -56,7 +56,7 @@ async function ConferenceContent({ params }: { params: PageProps<"/conferences/[
 
   return (
     <>
-      <ConferenceSite conference={c} settings={conferenceSettings} />
+      <ConferenceSite conference={c} settings={conferenceSettings} related={conferences.filter((other) => other.published && other.slug !== c.slug && c.field && other.field.toLowerCase() === c.field.toLowerCase()).slice(0, 4)} />
       <JsonLd data={conferenceGraph(c)} />
     </>
   );

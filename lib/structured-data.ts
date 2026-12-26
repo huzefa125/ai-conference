@@ -71,7 +71,7 @@ export function parseDateRange(text: string): { start: string; end: string } | n
 
 /* Events ----------------------------------------------------------------------------------------------- */
 
-const isOnline = (city: string) => !city || /^(online|virtual)$/i.test(city.trim());
+const isOnline = (city: string) => /^(online|virtual)$/i.test(city.trim());
 
 function attendanceMode(format: string, city: string) {
   if (/hybrid/i.test(format)) return "https://schema.org/MixedEventAttendanceMode";
@@ -93,19 +93,20 @@ export function conferenceGraph(c: Conference) {
         name: c.venue?.name && !/to be announced/i.test(c.venue.name) ? c.venue.name : c.city,
         address: { "@type": "PostalAddress", addressLocality: c.city, ...(c.venue?.address ? { streetAddress: c.venue.address } : {}) },
       };
-  const virtual = { "@type": "VirtualLocation", url };
-  const location = mode.includes("Mixed") && place ? [place, virtual] : place ?? virtual;
+  // The public page URL is not necessarily an online attendance URL. Do not invent one.
+  const location = place;
   const performers = c.speakers
-    .filter((p) => p.name && !/to be announced/i.test(p.name))
+    .filter((p) => p.name && !/\[|to be announced/i.test(p.name))
     .slice(0, 25)
     .map((p) => ({ "@type": "Person", name: p.name, ...(p.affiliation ? { affiliation: { "@type": "Organization", name: p.affiliation } } : {}) }));
 
   // Event rich results need a start date and a location; without a parseable date, only the breadcrumb is output.
-  const event = when && {
+  const confirmedPlace = Boolean(c.city && !/\[|to be announced|to be confirmed|\btba\b/i.test(c.city));
+  const event = when && confirmedPlace && location && /in[ -]?person|on[ -]?site|offline/i.test(c.format) && mode.includes("Offline") && c.status && {
     "@type": "Event",
     "@id": `${url}#event`,
     name: c.year && !c.name.includes(String(c.year)) ? `${c.name} ${c.year}` : c.name,
-    description: c.seo.description || c.about,
+    description: c.about,
     url,
     startDate: when.start,
     endDate: when.end,
@@ -139,15 +140,12 @@ export function homeGraph({ summary, faqs, dates, city, venue }: { summary: stri
     startDate: when.start,
     endDate: when.end,
     eventStatus: "https://schema.org/EventScheduled",
-    eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode",
-    location: [
+    location:
       {
         "@type": "Place",
         name: confirmed(venue) ? venue : locality,
         address: { "@type": "PostalAddress", addressLocality: locality, ...(region ? { addressRegion: region } : {}), addressCountry: "US" },
       },
-      { "@type": "VirtualLocation", url: SITE_URL },
-    ],
     image: [absoluteUrl("/og.jpg")],
     url: SITE_URL,
     organizer: { "@id": ORGANIZATION_ID },
@@ -175,10 +173,9 @@ export function blogPostGraph(post: Post) {
       headline: post.title,
       description: post.excerpt,
       datePublished: post.date,
-      dateModified: post.date,
       ...(post.image ? { image: [absoluteUrl(post.image)] } : {}),
       ...(post.category ? { articleSection: post.category } : {}),
-      author: { "@type": "Person", name: post.author.name, ...(post.author.role ? { jobTitle: post.author.role } : {}) },
+      author: /team|editorial/i.test(post.author.name) ? { "@type": "Organization", name: post.author.name } : { "@type": "Person", name: post.author.name, ...(post.author.role ? { jobTitle: post.author.role } : {}) },
       publisher: { "@id": ORGANIZATION_ID },
       isPartOf: { "@id": WEBSITE_ID },
       mainEntityOfPage: url,

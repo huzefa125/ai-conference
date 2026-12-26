@@ -38,10 +38,10 @@ function Digit({ value, delay }: { value: number; delay: number }) {
         className="atlas-reel flex flex-col items-center tabular-nums"
         style={{ "--reel-end": `-${reel.length - 1}em`, animationDelay: `${delay}s` } as React.CSSProperties}
       >
+        {/* Digits are drawn with CSS content so they never become page text (search engines would read
+            "2026012345…" in the H1 otherwise). */}
         {reel.map((n, i) => (
-          <span key={i} className="block h-[1em] leading-none">
-            {n}
-          </span>
+          <span key={i} data-n={n} className="block h-[1em] leading-none before:content-[attr(data-n)]" />
         ))}
       </span>
     </span>
@@ -86,8 +86,8 @@ export default async function AtlasHero() {
         {/* Left: type */}
         <div className="relative isolate flex min-h-0 flex-col justify-center">
           <h1 className="font-heading text-[clamp(2.3rem,10vw,4.5rem)] font-bold lg:text-[clamp(3rem,min(4.9vw,10vh),6rem)] leading-[0.98] tracking-[-0.02em] text-foreground">
-            <Line delay={0}>Atlas Conference</Line>
-            <Line delay={0.05}>Global Summit</Line>
+            <Line delay={0}>Atlas Conference</Line>{" "}
+            <Line delay={0.05}>Global Summit</Line>{" "}
             <Line delay={0.1}>
               {/* Odometer roll. The reels are hidden from copy, selection and screen readers; the sr-only "2026"
                   is what gets copied and read, so the text stays clean. */}

@@ -9,7 +9,7 @@ import Faq from "@/components/sections/faq";
 import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = pageMeta({
-  title: "Contact Atlas Global | Healthcare Conference Registration, Abstracts & Sponsorship",
+  title: "Contact Atlas Global | Registration, Abstracts & Sponsorship",
   description: "Contact the Atlas Global team about conference registration, abstract submission, speaking, sponsorship, exhibiting or group registration for our US healthcare summit.",
   path: "/contact",
 });

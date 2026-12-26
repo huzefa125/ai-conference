@@ -150,7 +150,7 @@ export const FOOTER = {
       title: "Event",
       links: [
         { label: "About", href: "/about" },
-        { label: "Tracks", href: "/#tracks" },
+        { label: "Fields", href: "/#fields" },
         { label: "Agenda", href: "/#agenda" },
         { label: "Speakers", href: "/#speakers" },
       ],

@@ -59,7 +59,7 @@ export default async function ConferencesPage() {
         <div className="container mx-auto px-4">
           <div className="grid overflow-hidden rounded-3xl border border-border bg-card lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
             <div className="relative aspect-[16/10] bg-secondary lg:aspect-auto lg:min-h-[26rem]">
-              <SmartImage src={flagship.image} alt="" fill preload fetchPriority="high" sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover" />
+              <SmartImage src={flagship.image} alt={flagship.name} fill preload fetchPriority="high" sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover" />
             </div>
             <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-12">
               <p className="atlas-eyebrow font-mono text-xs font-semibold uppercase tracking-widest text-tertiary-ink">{flagship.label}</p>
@@ -150,7 +150,7 @@ export default async function ConferencesPage() {
                           className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-200 hover:border-primary"
                         >
                           <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
-                            <SmartImage src={c.image} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+                            <SmartImage src={c.image} alt={c.name} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover" />
                           </div>
                           <div className="flex flex-1 flex-col p-6">
                             <p className="inline-flex items-center gap-2 font-mono text-[12px] font-semibold uppercase tracking-widest text-tertiary-ink">

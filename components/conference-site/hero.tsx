@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { Btn, SUBMIT, TBA, W, heading, isTba, radius, type Ctx } from "./ui";
 
 const badge = ({ c, concluded }: Ctx) =>
-  [c.edition || (concluded ? "Past edition" : `${c.field} conference`), c.year ? String(c.year) : "", concluded && c.edition ? "Concluded" : ""].filter(Boolean).join(" · ");
+  [c.edition || (c.field ? `${c.field} conference` : "Conference"), c.year ? String(c.year) : "", concluded ? "Concluded" : c.status === "upcoming" ? "Upcoming" : ""].filter(Boolean).join(" · ");
 
 function Facts({ ctx, inverted = false }: { ctx: Ctx; inverted?: boolean }) {
   const { c, concluded } = ctx;
